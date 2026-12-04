@@ -913,6 +913,8 @@
 				<connect2 to="Employment.total_non_exploratory_defaults" from="Finance.total_risky_asset_defaults"/>
 				<connect to="GDP.total_risky_asset_defaults" from="Finance.total_risky_asset_defaults"/>
 				<connect2 to="GDP.total_risky_asset_defaults" from="Finance.total_risky_asset_defaults"/>
+				<connect to="Income_Inequality.unemployment_rate_2" from="Finance.unemployment_rate"/>
+				<connect2 to="Income_Inequality.unemployment_rate_2" from="Finance.unemployment_rate"/>
 				<connect to='CCS."UNIT_c$_per_Bc$"' from='Finance."UNIT_c$_per_Bc$"'/>
 				<connect2 to='CCS."UNIT_c$_per_Bc$"' from='Finance."UNIT_c$_per_Bc$"'/>
 				<connect to='Inflation."UNIT_c$_per_Bc$"' from='Finance."UNIT_c$_per_Bc$"'/>
@@ -1022,6 +1024,8 @@
 				<connect2 to="Inflation.productivity_growth_1" from="Employment.realised_productivity_growth"/>
 				<connect to="Circular_Flow.rent_3" from="Employment.rent"/>
 				<connect2 to="Circular_Flow.rent_3" from="Employment.rent"/>
+				<connect to="Income_Inequality.share_of_employment_in_industry" from="Employment.share_of_employment_in_industry"/>
+				<connect2 to="Income_Inequality.share_of_employment_in_industry" from="Employment.share_of_employment_in_industry"/>
 				<connect to="Government.Unemployed" from="Employment.Unemployed"/>
 				<connect2 to="Government.Unemployed" from="Employment.Unemployed"/>
 				<connect to="Finance.unemployment_rate" from="Employment.unemployment_rate"/>
@@ -3898,7 +3902,7 @@ Portion of insurance premiums that are costs paid to workers eventually</doc>
 				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
 				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="770" page_height="559" isee:page_cols="6" isee:page_rows="8" isee:scroll_x="1489.17" isee:scroll_y="777.5" zoom="120" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="1123" page_height="793" isee:page_cols="6" isee:page_rows="8" isee:scroll_x="3808.33" isee:scroll_y="1400" zoom="120" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
 					<stock color="blue" background="white" font_color="blue" font_size="11pt" label_side="top">
 						<shape type="rectangle" width="45" height="35"/>
@@ -6444,7 +6448,7 @@ EXP(share_of_employment_in_agriculture_slope*real_GDP_per_person)
 )</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="raw share of\nemployment\nin industry" ai_state="B">
+			<aux name="raw share of\nemployment\nin industry" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -6541,7 +6545,7 @@ share_of_employment_in_services_intercept+share_of_employment_in_services_slope*
 				<eqn>raw_share_of_employment_in_agriculture/(raw_share_of_employment_in_agriculture+raw_share_of_employment_in_industry+raw_share_of_employment_in_services)</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="share of\nemployment\nin industry" ai_state="B">
+			<aux name="share of\nemployment\nin industry" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Calibrated Output}
 </doc>
 				<dimensions>
@@ -7411,7 +7415,7 @@ ELSE
 				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
 				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="770" page_height="559" isee:page_cols="6" isee:page_rows="7" isee:scroll_x="2419.17" isee:scroll_y="115.833" zoom="120" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="770" page_height="559" isee:page_cols="6" isee:page_rows="7" isee:scroll_x="1521.67" isee:scroll_y="1822.5" zoom="120" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
 					<stock color="blue" background="white" font_color="blue" font_size="11pt" label_side="top">
 						<shape type="rectangle" width="45" height="35"/>
@@ -10549,7 +10553,7 @@ This is realistic: entire value chains collapse when fossil infrastructure is st
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>bc$/year</units>
 			</aux>
-			<aux name="unemployment rate" ai_state="B" access="input">
+			<aux name="unemployment rate" ai_state="B" access="output" throughput="true" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -11566,7 +11570,7 @@ average_private_debt_safe_interest</eqn>
 				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
 				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="770" page_height="559" isee:page_cols="7" isee:page_rows="10" isee:scroll_x="880" isee:scroll_y="1931" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="770" page_height="559" isee:page_cols="7" isee:page_rows="10" isee:scroll_x="1563" isee:scroll_y="2055" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
 					<stock color="blue" background="white" font_color="blue" font_size="11pt" label_side="top">
 						<shape type="rectangle" width="45" height="35"/>
@@ -14630,7 +14634,7 @@ ELSE 0</eqn>
 				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
 				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="1097" page_height="767" isee:page_cols="4" isee:page_rows="5" isee:scroll_y="821" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="1123" page_height="793" isee:page_cols="4" isee:page_rows="5" isee:scroll_x="244" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
 					<stock color="blue" background="white" font_color="blue" font_size="11pt" label_side="top">
 						<shape type="rectangle" width="45" height="35"/>
@@ -14976,8 +14980,8 @@ ELSE 0</eqn>
 					<from>real_GDP_growth_rate</from>
 					<to>real_GDP_growth_rate_previous_year</to>
 				</connector>
-				<aux color="black" background="#00F900" font_color="black" x="967.38" y="265.6" name="nominal GDP growth rate\nprevious year"/>
-				<connector uid="95" angle="87.3849">
+				<aux color="black" background="#00F900" font_color="black" x="958.804" y="268.058" name="nominal GDP growth rate\nprevious year"/>
+				<connector uid="95" angle="90">
 					<from>
 						<alias uid="85"/>
 					</from>
@@ -22046,7 +22050,7 @@ ELSE
 				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
 				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="770" page_height="559" isee:page_cols="3" isee:page_rows="5" isee:scroll_x="1157" isee:scroll_y="602" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="1123" page_height="793" isee:page_cols="3" isee:page_rows="5" isee:scroll_y="523" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
 					<stock color="blue" background="white" font_color="blue" font_size="11pt" label_side="top">
 						<shape type="rectangle" width="45" height="35"/>

@@ -1014,6 +1014,24 @@ Corresponding author: Axel Eriksson, ax3635er-s@student.lu.se or j.axel.e.erikss
 
 </doc>
 				<format scale_by="auto"/>
+				<connect to="Income_Inequality.Fraction_forest_removed" from="Biosphere_Indicators.Fraction_forest_removed"/>
+				<connect2 to="Income_Inequality.Fraction_forest_removed" from="Biosphere_Indicators.Fraction_forest_removed"/>
+				<connect to="Income_Inequality.Fraction_forest_removed_Boundary_value" from="Biosphere_Indicators.Fraction_forest_removed_Boundary_value"/>
+				<connect2 to="Income_Inequality.Fraction_forest_removed_Boundary_value" from="Biosphere_Indicators.Fraction_forest_removed_Boundary_value"/>
+				<connect to="Income_Inequality.Fraction_forest_removed_High_risk_boundary_value" from="Biosphere_Indicators.Fraction_forest_removed_High_risk_boundary_value"/>
+				<connect2 to="Income_Inequality.Fraction_forest_removed_High_risk_boundary_value" from="Biosphere_Indicators.Fraction_forest_removed_High_risk_boundary_value"/>
+				<connect to="Income_Inequality.HANPP_as_fraction_of_Holocene_net_primary_production" from="Biosphere_Indicators.HANPP_as_fraction_of_Holocene_net_primary_production"/>
+				<connect2 to="Income_Inequality.HANPP_as_fraction_of_Holocene_net_primary_production" from="Biosphere_Indicators.HANPP_as_fraction_of_Holocene_net_primary_production"/>
+				<connect to="Income_Inequality.HANPP_as_fraction_of_Holocene_net_primary_production_Boundary_value" from="Biosphere_Indicators.HANPP_as_fraction_of_Holocene_net_primary_production_Boundary_value"/>
+				<connect2 to="Income_Inequality.HANPP_as_fraction_of_Holocene_net_primary_production_Boundary_value" from="Biosphere_Indicators.HANPP_as_fraction_of_Holocene_net_primary_production_Boundary_value"/>
+				<connect to="Income_Inequality.HANPP_as_fraction_of_Holocene_net_primary_production_High_risk_boundary_value" from="Biosphere_Indicators.HANPP_as_fraction_of_Holocene_net_primary_production_High_risk_boundary_value"/>
+				<connect2 to="Income_Inequality.HANPP_as_fraction_of_Holocene_net_primary_production_High_risk_boundary_value" from="Biosphere_Indicators.HANPP_as_fraction_of_Holocene_net_primary_production_High_risk_boundary_value"/>
+				<connect to="Income_Inequality.Maximum_amount_of_consumptive_blue_water_use" from="Biosphere_Indicators.Maximum_amount_of_consumptive_blue_water_use"/>
+				<connect2 to="Income_Inequality.Maximum_amount_of_consumptive_blue_water_use" from="Biosphere_Indicators.Maximum_amount_of_consumptive_blue_water_use"/>
+				<connect to="Income_Inequality.Maximum_amount_of_consumptive_blue_water_use_Boundary_value" from="Biosphere_Indicators.Maximum_amount_of_consumptive_blue_water_use_Boundary_value"/>
+				<connect2 to="Income_Inequality.Maximum_amount_of_consumptive_blue_water_use_Boundary_value" from="Biosphere_Indicators.Maximum_amount_of_consumptive_blue_water_use_Boundary_value"/>
+				<connect to="Income_Inequality.Maximum_amount_of_consumptive_blue_water_use_High_risk_boundary_value" from="Biosphere_Indicators.Maximum_amount_of_consumptive_blue_water_use_High_risk_boundary_value"/>
+				<connect2 to="Income_Inequality.Maximum_amount_of_consumptive_blue_water_use_High_risk_boundary_value" from="Biosphere_Indicators.Maximum_amount_of_consumptive_blue_water_use_High_risk_boundary_value"/>
 				<connect to="Biosphere_Indicators.Anthropogenic_Effective_Radiative_Forcing" from="Forcing.Anthropogenic_Effective_Radiative_Forcing"/>
 				<connect2 to="Biosphere_Indicators.Anthropogenic_Effective_Radiative_Forcing" from="Forcing.Anthropogenic_Effective_Radiative_Forcing"/>
 				<connect to="Biosphere_Indicators.Atmospheric_CO2_concentration_1" from="CO2_Forcing.Atmospheric_CO2_Concentration"/>

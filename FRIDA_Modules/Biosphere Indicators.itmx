@@ -369,7 +369,7 @@ Source: Richardson et al., 2023 (https://www.science.org/doi/10.1126/sciadv.adh2
 				<eqn>55.9</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="HANPP as fraction of\nHolocene net primary production">
+			<aux name="HANPP as fraction of\nHolocene net primary production" access="output" isee:autocreated="true">
 				<doc>${Explanatory Variable}
 Control variable for the functional Biosphere Integrity planetary boundary, defined as human appropriation of net primary production as a fraction of the Holocene net primary production.
 
@@ -413,7 +413,7 @@ Source: Steffen et al., 2015 (https://www.science.org/doi/10.1126/science.125985
 				<eqn>6387</eqn>
 				<units>Mha</units>
 			</aux>
-			<aux name="Fraction\nforest removed">
+			<aux name="Fraction\nforest removed" access="output" isee:autocreated="true">
 				<doc>Control variable for the global Land System Change planetary boundary, defined as the global forest removed as a fraction of the Holocene global forest cover.
 
 Source: Richardson et al., 2023 (https://www.science.org/doi/10.1126/sciadv.adh2458)</doc>
@@ -423,7 +423,7 @@ Source: Richardson et al., 2023 (https://www.science.org/doi/10.1126/sciadv.adh2
 				<eqn>(Holocene_forested_area - Forested_area) / Holocene_forested_area * UNIT_Percent_to_decimal</eqn>
 				<units>%</units>
 			</aux>
-			<aux name="HANPP as fraction of\nHolocene net primary production Boundary value">
+			<aux name="HANPP as fraction of\nHolocene net primary production Boundary value" access="output" isee:autocreated="true">
 				<doc>${No Sensi}
 Boundary value of the control variable for the functional Biosphere Integrity planetary boundary.
 
@@ -432,7 +432,7 @@ Source: Richardson et al., 2023 (https://www.science.org/doi/10.1126/sciadv.adh2
 				<eqn>10</eqn>
 				<units>%</units>
 			</aux>
-			<aux name="HANPP as fraction of\nHolocene net primary production High risk\nboundary value">
+			<aux name="HANPP as fraction of\nHolocene net primary production High risk\nboundary value" access="output" isee:autocreated="true">
 				<doc>${No Sensi}
 High risk boundary value of the control variable for the functional Biosphere Integrity planetary boundary.
 
@@ -441,7 +441,7 @@ Source: Richardson et al., 2023 (https://www.science.org/doi/10.1126/sciadv.adh2
 				<eqn>20</eqn>
 				<units>%</units>
 			</aux>
-			<aux name="Fraction\nforest removed Boundary value">
+			<aux name="Fraction\nforest removed Boundary value" access="output" isee:autocreated="true">
 				<doc>${No Sensi}
 Boundary value of the control variable for the global Land System Change planetary boundary.
 
@@ -455,7 +455,7 @@ Source: Richardson et al., 2023 (https://www.science.org/doi/10.1126/sciadv.adh2
 				<eqn>&quot;Total_NPP_consumed_by_human-induced_fires_2000&quot; / Total_actual_NPP_2000</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Fraction\nforest removed High risk\nboundary value">
+			<aux name="Fraction\nforest removed High risk\nboundary value" access="output" isee:autocreated="true">
 				<doc>${No Sensi}
 High risk boundary value of the control variable for the global Land System Change planetary boundary.
 
@@ -478,7 +478,7 @@ Assumptions: This fraction is constant over time.</doc>
 				<eqn>&quot;Total_consumptive_blue_water_use_2000-2020&quot; / &quot;Total_blue_water_extraction_2000-2020&quot;</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Maximum amount of\nconsumptive blue water use">
+			<aux name="Maximum amount of\nconsumptive blue water use" access="output" isee:autocreated="true">
 				<doc>${Explanatory Variable}
 Control variable for the Freshwater Use planetary boundary (2015 definition by Steffen et al.), defined as the global consumptive blue water use.
 
@@ -489,7 +489,7 @@ Source: Steffen et al., 2015 (https://www.science.org/doi/10.1126/science.125985
 				<eqn>Fraction_of_total_water_withdrawal_for_consumption * total_water_withdrawal * UNIT_km3_to_m3</eqn>
 				<units>km^3/Year</units>
 			</aux>
-			<aux name="Maximum amount of\nconsumptive blue water use Boundary value">
+			<aux name="Maximum amount of\nconsumptive blue water use Boundary value" access="output" isee:autocreated="true">
 				<doc>${No Sensi}
 Boundary value of the control variable for the Freshwater Use planetary boundary.
 
@@ -498,7 +498,7 @@ Source: Steffen et al., 2015 (https://www.science.org/doi/10.1126/science.125985
 				<eqn>4000</eqn>
 				<units>km^3/Year</units>
 			</aux>
-			<aux name="Maximum amount of\nconsumptive blue water use High risk\nboundary value">
+			<aux name="Maximum amount of\nconsumptive blue water use High risk\nboundary value" access="output" isee:autocreated="true">
 				<doc>${No Sensi}
 High risk boundary value of the control variable for the Freshwater Use planetary boundary.
 
@@ -1113,7 +1113,7 @@ Value: 100</doc>
 				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
 				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="770" page_height="559" isee:page_cols="6" isee:page_rows="2" isee:scroll_x="1309" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="770" page_height="559" isee:page_cols="6" isee:page_rows="2" isee:scroll_x="17" isee:scroll_y="195" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
 					<stock color="black" background="white" label_side="top">
 						<shape type="rectangle" width="45" height="35"/>

@@ -485,6 +485,8 @@
 				<connect2 to="Transportation_Energy_Demand.Clean_energy_Output_share" from="Energy_supply.Clean_energy_Output_share"/>
 				<connect to="Energy_demand.DACC_Energy_Source_Output" from="Energy_supply.DACC_Energy_Source_Output"/>
 				<connect2 to="Energy_demand.DACC_Energy_Source_Output" from="Energy_supply.DACC_Energy_Source_Output"/>
+				<connect to="Income_Inequality.Renewable_Energy_Output_Share" from="Energy_supply.Renewable_Energy_Output_Share"/>
+				<connect2 to="Income_Inequality.Renewable_Energy_Output_Share" from="Energy_supply.Renewable_Energy_Output_Share"/>
 				<connect to="Energy_supply_vs_demand.Total_Energy_Output" from="Energy_supply.Total_Energy_Output"/>
 				<connect2 to="Energy_supply_vs_demand.Total_Energy_Output" from="Energy_supply.Total_Energy_Output"/>
 				<connect to="Inflation.Total_Energy_Output" from="Energy_supply.Total_Energy_Output"/>
