@@ -738,6 +738,8 @@
 				<connect2 to="Finance.Worker_Savings_1" from="Circular_Flow.Worker_Savings"/>
 				<connect to="GDP.worker_consumption" from="Circular_Flow.worker_consumption"/>
 				<connect2 to="GDP.worker_consumption" from="Circular_Flow.worker_consumption"/>
+				<connect to="Income_Inequality.worker_share_of_net_income" from="Circular_Flow.worker_share_of_net_income"/>
+				<connect2 to="Income_Inequality.worker_share_of_net_income" from="Circular_Flow.worker_share_of_net_income"/>
 				<connect to="Circular_Flow.annual_wages_by_income_group" from="Employment.annual_wages_by_income_group"/>
 				<connect2 to="Circular_Flow.annual_wages_by_income_group" from="Employment.annual_wages_by_income_group"/>
 				<connect to="Circular_Flow.average_private_debt_interest" from="Finance.average_private_debt_safe_interest"/>
@@ -3278,7 +3280,7 @@ ELSE wage_tax_rate[Run,Income_Group]</eqn>
 				<eqn>net_owner_income+SUM(net_worker_income[Run,*])</eqn>
 				<units>b$/year</units>
 			</aux>
-			<aux name="worker share of net income" ai_state="B">
+			<aux name="worker share of net income" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
