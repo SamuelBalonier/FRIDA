@@ -8,7 +8,7 @@
 		<product version="4.4" isee:build_number="4016" isee:saved_by_v1="true" lang="en">Stella Architect</product>
 	</header>
 	<ai_information>
-		<status verified="false" mixed="true" trusted="false" tampered="false" uses="true" analyzed="false" log_truncated="false" timestamp="1796896850" algorithm="ed25519" keyurl="https://iseesystems.com/keys/stella01.txt" want_var_info="true" want_var_status="true" want_log="true" sampling="10" signature="S3PC/IZNu0kA77s2hMKwn09X9OEEsDYAP/pFEaxHfy5cYs+kvujwSwBmz43kO+2VVJMnQhKHIOHw4ZW8n9JPAw=="/>
+		<status verified="false" mixed="true" trusted="false" tampered="false" uses="true" analyzed="false" log_truncated="false" timestamp="1797000493" algorithm="ed25519" keyurl="https://iseesystems.com/keys/stella01.txt" want_var_info="true" want_var_status="true" want_log="true" sampling="10" signature="uAImkn7f4oCIkWEJ0jIRb5T9o81B2EFOQou4NW1B58zsPz5Ohd81xZu/8XR6krfeGI1fDNJAl7fSRZ2GLwYNCQ=="/>
 	</ai_information>
 	<sim_specs isee:sim_duration="0" isee:run_prefix="Run" isee:simulation_delay="0" isee:restore_on_start="false" isee:save_interval="1" method="RK4" time_units="Year" isee:instantaneous_flows="false" isee:ignore_module_errors="false" isee:strict_units="false" isee:loop_scores="false" isee:loop_exhaustive_allowed="1000">
 		<start>1990</start>
@@ -130,6 +130,9 @@
 	<isee:number_format_extenders/>
 	<default_format scale_by="1"/>
 	<data>
+		<export resource="r../Data/sdg_data copy.csv" precomputed="false" isee:format="numbers">
+			<table name="SDG values" use_settings="true"/>
+		</export>
 		<import isee:overwrite="false" isee:timevarying="true" resource="r../Data/frida_input_data.csv"/>
 		<import isee:overwrite="false" isee:timevarying="true" orientation="horizontal" resource="r../Data/sdg_data.csv"/>
 		<import enabled="false" isee:overwrite="false" isee:timevarying="true" orientation="horizontal" resource="r../Data/Calibration_test.csv"/>
@@ -1957,6 +1960,12 @@
 				<connect2 to="Efficiency_reduction_in_power_plants.switch_energy_damage" from="Climate.switch_energy_damage"/>
 				<connect to="Efficiency_reduction_in_power_plants.today" from="Climate.climate_impact_stoptime"/>
 				<connect2 to="Efficiency_reduction_in_power_plants.today" from="Climate.climate_impact_stoptime"/>
+				<connect to='Income_Inequality."Primary_Fossil_Energy_(FUEL)_2"' from='Fossil_energy."Primary_Fossil_Energy_(FUEL)_2"'/>
+				<connect2 to='Income_Inequality."Primary_Fossil_Energy_(FUEL)_2"' from='Fossil_energy."Primary_Fossil_Energy_(FUEL)_2"'/>
+				<connect to='Income_Inequality."Primary_Fossil_Energy_(FUEL)_3"' from='Fossil_energy."Primary_Fossil_Energy_(FUEL)_3"'/>
+				<connect2 to='Income_Inequality."Primary_Fossil_Energy_(FUEL)_3"' from='Fossil_energy."Primary_Fossil_Energy_(FUEL)_3"'/>
+				<connect to="Income_Inequality.Primary_Fossil_Energy_FUEL_1" from="Fossil_energy.Primary_Fossil_Energy_FUEL_1"/>
+				<connect2 to="Income_Inequality.Primary_Fossil_Energy_FUEL_1" from="Fossil_energy.Primary_Fossil_Energy_FUEL_1"/>
 				<connect to="Finance.stranded_capital" from="Fossil_energy.stranded_capital"/>
 				<connect2 to="Finance.stranded_capital" from="Fossil_energy.stranded_capital"/>
 				<connect to="Emissions.Emissions_from_fossil_energy_coal" from="Fossil_energy_coal.Emissions_from_fossil_energy_coal"/>
@@ -2520,10 +2529,16 @@
 				<connect2 to="CCS.CO2_emissions_from_burning_biofuels" from="Emissions.CO2_emissions_from_burning_biofuels"/>
 				<connect to="CCS.CO2_emissions_from_coal" from="Emissions.CO2_emissions_from_coal"/>
 				<connect2 to="CCS.CO2_emissions_from_coal" from="Emissions.CO2_emissions_from_coal"/>
+				<connect to="Income_Inequality.CO2_emissions_from_coal" from="Emissions.CO2_emissions_from_coal"/>
+				<connect2 to="Income_Inequality.CO2_emissions_from_coal" from="Emissions.CO2_emissions_from_coal"/>
 				<connect to="CCS.CO2_emissions_from_gas" from="Emissions.CO2_emissions_from_gas"/>
 				<connect2 to="CCS.CO2_emissions_from_gas" from="Emissions.CO2_emissions_from_gas"/>
+				<connect to="Income_Inequality.CO2_emissions_from_gas" from="Emissions.CO2_emissions_from_gas"/>
+				<connect2 to="Income_Inequality.CO2_emissions_from_gas" from="Emissions.CO2_emissions_from_gas"/>
 				<connect to="CCS.CO2_emissions_from_oil" from="Emissions.CO2_emissions_from_oil"/>
 				<connect2 to="CCS.CO2_emissions_from_oil" from="Emissions.CO2_emissions_from_oil"/>
+				<connect to="Income_Inequality.CO2_emissions_from_oil" from="Emissions.CO2_emissions_from_oil"/>
+				<connect2 to="Income_Inequality.CO2_emissions_from_oil" from="Emissions.CO2_emissions_from_oil"/>
 				<connect to="Bio_fuel_energy.coupling_factor_of_fossil_fuels_and_CH4_emissions" from="Emissions.coupling_factor_of_fossil_fuels_and_CH4_emissions"/>
 				<connect2 to="Bio_fuel_energy.coupling_factor_of_fossil_fuels_and_CH4_emissions" from="Emissions.coupling_factor_of_fossil_fuels_and_CH4_emissions"/>
 				<connect to="Fossil_energy_coal.coupling_factor_of_fossil_fuels_and_CH4_emissions" from="Emissions.coupling_factor_of_fossil_fuels_and_CH4_emissions"/>
@@ -2570,6 +2585,8 @@
 				<connect2 to="Bio_fuel_energy.share_of_total_carbon_from_biofuels_that_is_process_emissions" from="Emissions.share_of_total_carbon_from_biofuels_that_is_process_emissions"/>
 				<connect to="Coastal_sea_level_rise.Total_CO2_Emissions" from="Emissions.Total_CO2_Emissions"/>
 				<connect2 to="Coastal_sea_level_rise.Total_CO2_Emissions" from="Emissions.Total_CO2_Emissions"/>
+				<connect to="Income_Inequality.Total_CO2_Emissions" from="Emissions.Total_CO2_Emissions"/>
+				<connect2 to="Income_Inequality.Total_CO2_Emissions" from="Emissions.Total_CO2_Emissions"/>
 				<connect to="Emissions.Carbon_content_of_crops_going_into_biofuel_production" from="Bio_fuel_energy.Carbon_content_of_crops_going_into_biofuel_production"/>
 				<connect2 to="Emissions.Carbon_content_of_crops_going_into_biofuel_production" from="Bio_fuel_energy.Carbon_content_of_crops_going_into_biofuel_production"/>
 				<connect to="Emissions.CDD" from="Energy_demand.CDD"/>
@@ -2901,6 +2918,8 @@
 				<connect2 to="Income_Inequality.HANPP_as_fraction_of_Holocene_net_primary_production_Boundary_value" from="Biosphere_Indicators.HANPP_as_fraction_of_Holocene_net_primary_production_Boundary_value"/>
 				<connect to="Income_Inequality.HANPP_as_fraction_of_Holocene_net_primary_production_High_risk_boundary_value" from="Biosphere_Indicators.HANPP_as_fraction_of_Holocene_net_primary_production_High_risk_boundary_value"/>
 				<connect2 to="Income_Inequality.HANPP_as_fraction_of_Holocene_net_primary_production_High_risk_boundary_value" from="Biosphere_Indicators.HANPP_as_fraction_of_Holocene_net_primary_production_High_risk_boundary_value"/>
+				<connect to="Income_Inequality.HANPP_from_harvest_or_destruction" from="Biosphere_Indicators.HANPP_from_harvest_or_destruction"/>
+				<connect2 to="Income_Inequality.HANPP_from_harvest_or_destruction" from="Biosphere_Indicators.HANPP_from_harvest_or_destruction"/>
 				<connect to="Income_Inequality.Maximum_amount_of_consumptive_blue_water_use" from="Biosphere_Indicators.Maximum_amount_of_consumptive_blue_water_use"/>
 				<connect2 to="Income_Inequality.Maximum_amount_of_consumptive_blue_water_use" from="Biosphere_Indicators.Maximum_amount_of_consumptive_blue_water_use"/>
 				<connect to="Income_Inequality.Maximum_amount_of_consumptive_blue_water_use_Boundary_value" from="Biosphere_Indicators.Maximum_amount_of_consumptive_blue_water_use_Boundary_value"/>
@@ -2921,6 +2940,8 @@
 				<connect2 to="Inflation.crop_production" from="Crop.crop_production"/>
 				<connect to="Terrestrial_Carbon_Balance.crop_production_1" from="Crop.crop_production"/>
 				<connect2 to="Terrestrial_Carbon_Balance.crop_production_1" from="Crop.crop_production"/>
+				<connect to="Income_Inequality.crop_residue_litter" from="Crop.crop_residue_litter"/>
+				<connect2 to="Income_Inequality.crop_residue_litter" from="Crop.crop_residue_litter"/>
 				<connect to="Cropland_Carbon_Balance.crop_residue_other_use_1" from="Crop.crop_residue_other_use"/>
 				<connect2 to="Cropland_Carbon_Balance.crop_residue_other_use_1" from="Crop.crop_residue_other_use"/>
 				<connect to="Terrestrial_Carbon_Balance.crop_residue_other_use" from="Crop.crop_residue_other_use"/>
@@ -3568,8 +3589,6 @@
 				<format scale_by="auto"/>
 				<connect to="Food_Demand.average_yearly_demand_per_capita" from="Animal_Products_Demand.average_yearly_demand_per_capita"/>
 				<connect2 to="Food_Demand.average_yearly_demand_per_capita" from="Animal_Products_Demand.average_yearly_demand_per_capita"/>
-				<connect to="Income_Inequality.producer_waste_fraction" from="Animal_Products_Demand.producer_waste_fraction"/>
-				<connect2 to="Income_Inequality.producer_waste_fraction" from="Animal_Products_Demand.producer_waste_fraction"/>
 				<connect to="Hunger.real_GDP_per_person_1" from="Animal_Products_Demand.real_GDP_per_person_1"/>
 				<connect2 to="Hunger.real_GDP_per_person_1" from="Animal_Products_Demand.real_GDP_per_person_1"/>
 				<connect to='Poverty."UNIT_c$_per_billion_c$"' from='Animal_Products_Demand."UNIT_c$_per_billion_c$"'/>
@@ -3747,6 +3766,8 @@
 				<connect2 to="Housing.actual_useful_floor_area" from="Concrete.actual_useful_floor_area"/>
 				<connect to="Emissions.CO2_emissions" from="Concrete.CO2_emissions"/>
 				<connect2 to="Emissions.CO2_emissions" from="Concrete.CO2_emissions"/>
+				<connect to="Income_Inequality.total_yearly_concrete_use" from="Concrete.total_yearly_concrete_use"/>
+				<connect2 to="Income_Inequality.total_yearly_concrete_use" from="Concrete.total_yearly_concrete_use"/>
 				<connect to="Concrete.Absolute_Surface_Temperature" from="Energy_Balance_Model.Absolute_Surface_Temperature"/>
 				<connect2 to="Concrete.Absolute_Surface_Temperature" from="Energy_Balance_Model.Absolute_Surface_Temperature"/>
 				<connect to="Concrete.All_storm_damage" from="Coastal_Assets.Asset_storm_damage_because_of_SLR"/>
@@ -3898,6 +3919,8 @@
 				<connect2 to="Income_Inequality.unemployment_rate_2" from="Finance.unemployment_rate"/>
 				<connect to='CCS."UNIT_c$_per_Bc$"' from='Finance."UNIT_c$_per_Bc$"'/>
 				<connect2 to='CCS."UNIT_c$_per_Bc$"' from='Finance."UNIT_c$_per_Bc$"'/>
+				<connect to='Income_Inequality."UNIT_c$_per_Bc$"' from='Finance."UNIT_c$_per_Bc$"'/>
+				<connect2 to='Income_Inequality."UNIT_c$_per_Bc$"' from='Finance."UNIT_c$_per_Bc$"'/>
 				<connect to="Finance.Energy_Investments_with_Taxes_and_Subsidies" from="Energy_investments.Energy_Investments_with_Taxes_and_Subsidies"/>
 				<connect2 to="Finance.Energy_Investments_with_Taxes_and_Subsidies" from="Energy_investments.Energy_Investments_with_Taxes_and_Subsidies"/>
 				<connect to="Finance.fraction_of_loans_insured" from="Government_Regulations.fraction_of_loans_insured"/>
@@ -3922,6 +3945,8 @@
 				<connect2 to='Energy_investments."Real_GDP_in_2021c$"' from='GDP."Real_GDP_in_2021c$"'/>
 				<connect to='Energy_investments."Real_GDP_in_2021c$_1"' from='GDP."Real_GDP_in_2021c$"'/>
 				<connect2 to='Energy_investments."Real_GDP_in_2021c$_1"' from='GDP."Real_GDP_in_2021c$"'/>
+				<connect to='Income_Inequality."Real_GDP_in_2021c$"' from='GDP."Real_GDP_in_2021c$"'/>
+				<connect2 to='Income_Inequality."Real_GDP_in_2021c$"' from='GDP."Real_GDP_in_2021c$"'/>
 				<connect to="GDP.Population" from="Demographics.Population"/>
 				<connect2 to="GDP.Population" from="Demographics.Population"/>
 				<connect to="GDP.start_year" from="Government_Regulations.start_year"/>
@@ -3930,20 +3955,32 @@
 				<connect2 to="Energy_investments.expenditure_on_subsidies_for_investments_in_bio_fuel_energy_capacity" from="Government.expenditure_on_subsidies_for_investments_in_bio_fuel_energy_capacity"/>
 				<connect to="Energy_investments.expenditure_on_subsidies_for_investments_in_coal_energy_conversion" from="Government.expenditure_on_subsidies_for_investments_in_coal_energy_conversion"/>
 				<connect2 to="Energy_investments.expenditure_on_subsidies_for_investments_in_coal_energy_conversion" from="Government.expenditure_on_subsidies_for_investments_in_coal_energy_conversion"/>
+				<connect to="Income_Inequality.expenditure_on_subsidies_for_investments_in_coal_energy_conversion" from="Government.expenditure_on_subsidies_for_investments_in_coal_energy_conversion"/>
+				<connect2 to="Income_Inequality.expenditure_on_subsidies_for_investments_in_coal_energy_conversion" from="Government.expenditure_on_subsidies_for_investments_in_coal_energy_conversion"/>
 				<connect to="Energy_investments.expenditure_on_subsidies_for_investments_in_coal_extraction" from="Government.expenditure_on_subsidies_for_investments_in_coal_extraction"/>
 				<connect2 to="Energy_investments.expenditure_on_subsidies_for_investments_in_coal_extraction" from="Government.expenditure_on_subsidies_for_investments_in_coal_extraction"/>
+				<connect to="Income_Inequality.expenditure_on_subsidies_for_investments_in_coal_extraction" from="Government.expenditure_on_subsidies_for_investments_in_coal_extraction"/>
+				<connect2 to="Income_Inequality.expenditure_on_subsidies_for_investments_in_coal_extraction" from="Government.expenditure_on_subsidies_for_investments_in_coal_extraction"/>
 				<connect to="Energy_investments.expenditure_on_subsidies_for_investments_in_gas_energy_conversion" from="Government.expenditure_on_subsidies_for_investments_in_gas_energy_conversion"/>
 				<connect2 to="Energy_investments.expenditure_on_subsidies_for_investments_in_gas_energy_conversion" from="Government.expenditure_on_subsidies_for_investments_in_gas_energy_conversion"/>
+				<connect to="Income_Inequality.expenditure_on_subsidies_for_investments_in_gas_energy_conversion" from="Government.expenditure_on_subsidies_for_investments_in_gas_energy_conversion"/>
+				<connect2 to="Income_Inequality.expenditure_on_subsidies_for_investments_in_gas_energy_conversion" from="Government.expenditure_on_subsidies_for_investments_in_gas_energy_conversion"/>
 				<connect to="Energy_investments.expenditure_on_subsidies_for_investments_in_gas_extraction" from="Government.expenditure_on_subsidies_for_investments_in_gas_extraction"/>
 				<connect2 to="Energy_investments.expenditure_on_subsidies_for_investments_in_gas_extraction" from="Government.expenditure_on_subsidies_for_investments_in_gas_extraction"/>
+				<connect to="Income_Inequality.expenditure_on_subsidies_for_investments_in_gas_extraction" from="Government.expenditure_on_subsidies_for_investments_in_gas_extraction"/>
+				<connect2 to="Income_Inequality.expenditure_on_subsidies_for_investments_in_gas_extraction" from="Government.expenditure_on_subsidies_for_investments_in_gas_extraction"/>
 				<connect to="Energy_investments.expenditure_on_subsidies_for_investments_in_hydropower_energy_capacity" from="Government.expenditure_on_subsidies_for_investments_in_hydropower_energy_capacity"/>
 				<connect2 to="Energy_investments.expenditure_on_subsidies_for_investments_in_hydropower_energy_capacity" from="Government.expenditure_on_subsidies_for_investments_in_hydropower_energy_capacity"/>
 				<connect to="Energy_investments.expenditure_on_subsidies_for_investments_in_nuclear_energy_capacity" from="Government.expenditure_on_subsidies_for_investments_in_nuclear_energy_capacity"/>
 				<connect2 to="Energy_investments.expenditure_on_subsidies_for_investments_in_nuclear_energy_capacity" from="Government.expenditure_on_subsidies_for_investments_in_nuclear_energy_capacity"/>
 				<connect to="Energy_investments.expenditure_on_subsidies_for_investments_in_oil_energy_conversion" from="Government.expenditure_on_subsidies_for_investments_in_oil_energy_conversion"/>
 				<connect2 to="Energy_investments.expenditure_on_subsidies_for_investments_in_oil_energy_conversion" from="Government.expenditure_on_subsidies_for_investments_in_oil_energy_conversion"/>
+				<connect to="Income_Inequality.expenditure_on_subsidies_for_investments_in_oil_energy_conversion" from="Government.expenditure_on_subsidies_for_investments_in_oil_energy_conversion"/>
+				<connect2 to="Income_Inequality.expenditure_on_subsidies_for_investments_in_oil_energy_conversion" from="Government.expenditure_on_subsidies_for_investments_in_oil_energy_conversion"/>
 				<connect to="Energy_investments.expenditure_on_subsidies_for_investments_in_oil_extraction" from="Government.expenditure_on_subsidies_for_investments_in_oil_extraction"/>
 				<connect2 to="Energy_investments.expenditure_on_subsidies_for_investments_in_oil_extraction" from="Government.expenditure_on_subsidies_for_investments_in_oil_extraction"/>
+				<connect to="Income_Inequality.expenditure_on_subsidies_for_investments_in_oil_extraction" from="Government.expenditure_on_subsidies_for_investments_in_oil_extraction"/>
+				<connect2 to="Income_Inequality.expenditure_on_subsidies_for_investments_in_oil_extraction" from="Government.expenditure_on_subsidies_for_investments_in_oil_extraction"/>
 				<connect to="Energy_investments.expenditure_on_subsidies_for_investments_in_Solar_energy_capacity" from="Government.expenditure_on_subsidies_for_investments_in_solar_energy_capacity"/>
 				<connect2 to="Energy_investments.expenditure_on_subsidies_for_investments_in_Solar_energy_capacity" from="Government.expenditure_on_subsidies_for_investments_in_solar_energy_capacity"/>
 				<connect to="Energy_investments.expenditure_on_subsidies_for_investments_in_wind_energy_capacity" from="Government.expenditure_on_subsidies_for_investments_in_wind_energy_capacity"/>
@@ -4268,6 +4305,26 @@ This is what determines when the model stops calculating</doc>
 				<connect2 to="Hunger.switch_food_demand_policy" from="Behavioral_Choices.switch_food_demand_policy"/>
 				<connect to="Income_Inequality.bank_profits" from="Circular_Flow.bank_profits"/>
 				<connect2 to="Income_Inequality.bank_profits" from="Circular_Flow.bank_profits"/>
+				<connect to="Income_Inequality.CO2_emissions_from_coal" from="Emissions.CO2_emissions_from_coal"/>
+				<connect2 to="Income_Inequality.CO2_emissions_from_coal" from="Emissions.CO2_emissions_from_coal"/>
+				<connect to="Income_Inequality.CO2_emissions_from_gas" from="Emissions.CO2_emissions_from_gas"/>
+				<connect2 to="Income_Inequality.CO2_emissions_from_gas" from="Emissions.CO2_emissions_from_gas"/>
+				<connect to="Income_Inequality.CO2_emissions_from_oil" from="Emissions.CO2_emissions_from_oil"/>
+				<connect2 to="Income_Inequality.CO2_emissions_from_oil" from="Emissions.CO2_emissions_from_oil"/>
+				<connect to="Income_Inequality.crop_residue_litter" from="Crop.crop_residue_litter"/>
+				<connect2 to="Income_Inequality.crop_residue_litter" from="Crop.crop_residue_litter"/>
+				<connect to="Income_Inequality.expenditure_on_subsidies_for_investments_in_coal_energy_conversion" from="Government.expenditure_on_subsidies_for_investments_in_coal_energy_conversion"/>
+				<connect2 to="Income_Inequality.expenditure_on_subsidies_for_investments_in_coal_energy_conversion" from="Government.expenditure_on_subsidies_for_investments_in_coal_energy_conversion"/>
+				<connect to="Income_Inequality.expenditure_on_subsidies_for_investments_in_coal_extraction" from="Government.expenditure_on_subsidies_for_investments_in_coal_extraction"/>
+				<connect2 to="Income_Inequality.expenditure_on_subsidies_for_investments_in_coal_extraction" from="Government.expenditure_on_subsidies_for_investments_in_coal_extraction"/>
+				<connect to="Income_Inequality.expenditure_on_subsidies_for_investments_in_gas_energy_conversion" from="Government.expenditure_on_subsidies_for_investments_in_gas_energy_conversion"/>
+				<connect2 to="Income_Inequality.expenditure_on_subsidies_for_investments_in_gas_energy_conversion" from="Government.expenditure_on_subsidies_for_investments_in_gas_energy_conversion"/>
+				<connect to="Income_Inequality.expenditure_on_subsidies_for_investments_in_gas_extraction" from="Government.expenditure_on_subsidies_for_investments_in_gas_extraction"/>
+				<connect2 to="Income_Inequality.expenditure_on_subsidies_for_investments_in_gas_extraction" from="Government.expenditure_on_subsidies_for_investments_in_gas_extraction"/>
+				<connect to="Income_Inequality.expenditure_on_subsidies_for_investments_in_oil_energy_conversion" from="Government.expenditure_on_subsidies_for_investments_in_oil_energy_conversion"/>
+				<connect2 to="Income_Inequality.expenditure_on_subsidies_for_investments_in_oil_energy_conversion" from="Government.expenditure_on_subsidies_for_investments_in_oil_energy_conversion"/>
+				<connect to="Income_Inequality.expenditure_on_subsidies_for_investments_in_oil_extraction" from="Government.expenditure_on_subsidies_for_investments_in_oil_extraction"/>
+				<connect2 to="Income_Inequality.expenditure_on_subsidies_for_investments_in_oil_extraction" from="Government.expenditure_on_subsidies_for_investments_in_oil_extraction"/>
 				<connect to="Income_Inequality.female_population_literacy_percentage" from="Demographics.female_population_literacy_percentage"/>
 				<connect2 to="Income_Inequality.female_population_literacy_percentage" from="Demographics.female_population_literacy_percentage"/>
 				<connect to="Income_Inequality.Fraction_forest_removed" from="Biosphere_Indicators.Fraction_forest_removed"/>
@@ -4292,6 +4349,8 @@ This is what determines when the model stops calculating</doc>
 				<connect2 to="Income_Inequality.HANPP_as_fraction_of_Holocene_net_primary_production_Boundary_value" from="Biosphere_Indicators.HANPP_as_fraction_of_Holocene_net_primary_production_Boundary_value"/>
 				<connect to="Income_Inequality.HANPP_as_fraction_of_Holocene_net_primary_production_High_risk_boundary_value" from="Biosphere_Indicators.HANPP_as_fraction_of_Holocene_net_primary_production_High_risk_boundary_value"/>
 				<connect2 to="Income_Inequality.HANPP_as_fraction_of_Holocene_net_primary_production_High_risk_boundary_value" from="Biosphere_Indicators.HANPP_as_fraction_of_Holocene_net_primary_production_High_risk_boundary_value"/>
+				<connect to="Income_Inequality.HANPP_from_harvest_or_destruction" from="Biosphere_Indicators.HANPP_from_harvest_or_destruction"/>
+				<connect2 to="Income_Inequality.HANPP_from_harvest_or_destruction" from="Biosphere_Indicators.HANPP_from_harvest_or_destruction"/>
 				<connect to="Income_Inequality.Health_risk_from_pm25_emissions_exposure" from="Transportation_Energy_Demand.Health_risk_from_pm25_emissions_exposure"/>
 				<connect2 to="Income_Inequality.Health_risk_from_pm25_emissions_exposure" from="Transportation_Energy_Demand.Health_risk_from_pm25_emissions_exposure"/>
 				<connect to='Income_Inequality."inflation_adjustment_b$_per_bc$"' from='Inflation."inflation_adjustment_b$_per_bc$"'/>
@@ -4320,8 +4379,14 @@ This is what determines when the model stops calculating</doc>
 				<connect2 to="Income_Inequality.Population_1" from="Demographics.Population"/>
 				<connect to="Income_Inequality.Population_2" from="Demographics.Population"/>
 				<connect2 to="Income_Inequality.Population_2" from="Demographics.Population"/>
-				<connect to="Income_Inequality.producer_waste_fraction" from="Animal_Products_Demand.producer_waste_fraction"/>
-				<connect2 to="Income_Inequality.producer_waste_fraction" from="Animal_Products_Demand.producer_waste_fraction"/>
+				<connect to='Income_Inequality."Primary_Fossil_Energy_(FUEL)_2"' from='Fossil_energy."Primary_Fossil_Energy_(FUEL)_2"'/>
+				<connect2 to='Income_Inequality."Primary_Fossil_Energy_(FUEL)_2"' from='Fossil_energy."Primary_Fossil_Energy_(FUEL)_2"'/>
+				<connect to='Income_Inequality."Primary_Fossil_Energy_(FUEL)_3"' from='Fossil_energy."Primary_Fossil_Energy_(FUEL)_3"'/>
+				<connect2 to='Income_Inequality."Primary_Fossil_Energy_(FUEL)_3"' from='Fossil_energy."Primary_Fossil_Energy_(FUEL)_3"'/>
+				<connect to="Income_Inequality.Primary_Fossil_Energy_FUEL_1" from="Fossil_energy.Primary_Fossil_Energy_FUEL_1"/>
+				<connect2 to="Income_Inequality.Primary_Fossil_Energy_FUEL_1" from="Fossil_energy.Primary_Fossil_Energy_FUEL_1"/>
+				<connect to='Income_Inequality."Real_GDP_in_2021c$"' from='GDP."Real_GDP_in_2021c$"'/>
+				<connect2 to='Income_Inequality."Real_GDP_in_2021c$"' from='GDP."Real_GDP_in_2021c$"'/>
 				<connect to="Income_Inequality.Realized_CO2_emissions_from_Energy" from="Emissions.Realized_CO2_emissions_from_Energy"/>
 				<connect2 to="Income_Inequality.Realized_CO2_emissions_from_Energy" from="Emissions.Realized_CO2_emissions_from_Energy"/>
 				<connect to="Income_Inequality.relative_productivity_growth" from="Circular_Flow.relative_productivity_growth"/>
@@ -4338,12 +4403,18 @@ This is what determines when the model stops calculating</doc>
 				<connect2 to="Income_Inequality.share_of_employment_in_industry" from="Employment.share_of_employment_in_industry"/>
 				<connect to="Income_Inequality.Surface_Temperature_Anomaly" from="Climate_Risk_Perception.Surface_Temperature_Anomaly"/>
 				<connect2 to="Income_Inequality.Surface_Temperature_Anomaly" from="Climate_Risk_Perception.Surface_Temperature_Anomaly"/>
+				<connect to="Income_Inequality.Total_CO2_Emissions" from="Emissions.Total_CO2_Emissions"/>
+				<connect2 to="Income_Inequality.Total_CO2_Emissions" from="Emissions.Total_CO2_Emissions"/>
+				<connect to="Income_Inequality.total_yearly_concrete_use" from="Concrete.total_yearly_concrete_use"/>
+				<connect2 to="Income_Inequality.total_yearly_concrete_use" from="Concrete.total_yearly_concrete_use"/>
 				<connect to="Income_Inequality.unemployment_rate" from="Employment.unemployment_rate"/>
 				<connect2 to="Income_Inequality.unemployment_rate" from="Employment.unemployment_rate"/>
 				<connect to="Income_Inequality.unemployment_rate_1" from="Employment.unemployment_rate"/>
 				<connect2 to="Income_Inequality.unemployment_rate_1" from="Employment.unemployment_rate"/>
 				<connect to="Income_Inequality.unemployment_rate_2" from="Finance.unemployment_rate"/>
 				<connect2 to="Income_Inequality.unemployment_rate_2" from="Finance.unemployment_rate"/>
+				<connect to='Income_Inequality."UNIT_c$_per_Bc$"' from='Finance."UNIT_c$_per_Bc$"'/>
+				<connect2 to='Income_Inequality."UNIT_c$_per_Bc$"' from='Finance."UNIT_c$_per_Bc$"'/>
 				<connect to='Income_Inequality."Wage_Rate_in_2021c$"' from='Employment."Wage_Rate_in_2021c$"'/>
 				<connect2 to='Income_Inequality."Wage_Rate_in_2021c$"' from='Employment."Wage_Rate_in_2021c$"'/>
 				<connect to="Income_Inequality.wages" from="Circular_Flow.wages"/>
@@ -4418,7 +4489,7 @@ This is what determines when the model stops calculating</doc>
 				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
 				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="770" page_height="559" isee:page_cols="5" isee:page_rows="9" isee:scroll_x="25" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="824" page_height="577" isee:page_cols="5" isee:page_rows="9" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
 					<stock color="blue" background="white" font_color="blue" font_size="11pt" label_side="top">
 						<shape type="rectangle" width="45" height="35"/>
@@ -4457,8 +4528,8 @@ This is what determines when the model stops calculating</doc>
 					<table color="black" background="#E0E0E0" text_align="right" font_size="12pt" orientation="vertical" wrap_text="false" isee:auto_fit="true" isee:use_alternate_row_colors="false" isee:unlimited_table_length="false" blank_column_width="80" column_width="160" interval="1" report_balances="beginning" report_flows="instantaneous" header_font_style="normal" header_font_weight="normal" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="12pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 				</style>
 				<module label_side="center" x="570.25" y="377" width="67" height="52.5" name="Energy"/>
-				<stacked_container uid="58" x="67.5833" y="543.833" width="751" height="735">
-					<graph font_size="14pt" axis_title_font_size="14pt" axis_label_font_size="12pt" width="751" height="735" comparative="true" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="6" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
+				<stacked_container uid="58" x="67.5833" y="543.833" width="863.961" height="800.914">
+					<graph font_size="14pt" axis_title_font_size="14pt" axis_label_font_size="12pt" width="863.961" height="800.914" comparative="true" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="6" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
 						<plot color="blue" isee:keep_zero_visible="false" pen_width="1" index="0" show_y_axis="true">
 							<entity name="Calibrated_Variables"/>
 						</plot>
@@ -5406,6 +5477,26 @@ Lorem ipsum dolor sit amet</text_box>
 				<format scale_by="auto"/>
 				<connect to="Income_Inequality.bank_profits" from="Circular_Flow.bank_profits"/>
 				<connect2 to="Income_Inequality.bank_profits" from="Circular_Flow.bank_profits"/>
+				<connect to="Income_Inequality.CO2_emissions_from_coal" from="Emissions.CO2_emissions_from_coal"/>
+				<connect2 to="Income_Inequality.CO2_emissions_from_coal" from="Emissions.CO2_emissions_from_coal"/>
+				<connect to="Income_Inequality.CO2_emissions_from_gas" from="Emissions.CO2_emissions_from_gas"/>
+				<connect2 to="Income_Inequality.CO2_emissions_from_gas" from="Emissions.CO2_emissions_from_gas"/>
+				<connect to="Income_Inequality.CO2_emissions_from_oil" from="Emissions.CO2_emissions_from_oil"/>
+				<connect2 to="Income_Inequality.CO2_emissions_from_oil" from="Emissions.CO2_emissions_from_oil"/>
+				<connect to="Income_Inequality.crop_residue_litter" from="Crop.crop_residue_litter"/>
+				<connect2 to="Income_Inequality.crop_residue_litter" from="Crop.crop_residue_litter"/>
+				<connect to="Income_Inequality.expenditure_on_subsidies_for_investments_in_coal_energy_conversion" from="Government.expenditure_on_subsidies_for_investments_in_coal_energy_conversion"/>
+				<connect2 to="Income_Inequality.expenditure_on_subsidies_for_investments_in_coal_energy_conversion" from="Government.expenditure_on_subsidies_for_investments_in_coal_energy_conversion"/>
+				<connect to="Income_Inequality.expenditure_on_subsidies_for_investments_in_coal_extraction" from="Government.expenditure_on_subsidies_for_investments_in_coal_extraction"/>
+				<connect2 to="Income_Inequality.expenditure_on_subsidies_for_investments_in_coal_extraction" from="Government.expenditure_on_subsidies_for_investments_in_coal_extraction"/>
+				<connect to="Income_Inequality.expenditure_on_subsidies_for_investments_in_gas_energy_conversion" from="Government.expenditure_on_subsidies_for_investments_in_gas_energy_conversion"/>
+				<connect2 to="Income_Inequality.expenditure_on_subsidies_for_investments_in_gas_energy_conversion" from="Government.expenditure_on_subsidies_for_investments_in_gas_energy_conversion"/>
+				<connect to="Income_Inequality.expenditure_on_subsidies_for_investments_in_gas_extraction" from="Government.expenditure_on_subsidies_for_investments_in_gas_extraction"/>
+				<connect2 to="Income_Inequality.expenditure_on_subsidies_for_investments_in_gas_extraction" from="Government.expenditure_on_subsidies_for_investments_in_gas_extraction"/>
+				<connect to="Income_Inequality.expenditure_on_subsidies_for_investments_in_oil_energy_conversion" from="Government.expenditure_on_subsidies_for_investments_in_oil_energy_conversion"/>
+				<connect2 to="Income_Inequality.expenditure_on_subsidies_for_investments_in_oil_energy_conversion" from="Government.expenditure_on_subsidies_for_investments_in_oil_energy_conversion"/>
+				<connect to="Income_Inequality.expenditure_on_subsidies_for_investments_in_oil_extraction" from="Government.expenditure_on_subsidies_for_investments_in_oil_extraction"/>
+				<connect2 to="Income_Inequality.expenditure_on_subsidies_for_investments_in_oil_extraction" from="Government.expenditure_on_subsidies_for_investments_in_oil_extraction"/>
 				<connect to="Income_Inequality.female_population_literacy_percentage" from="Demographics.female_population_literacy_percentage"/>
 				<connect2 to="Income_Inequality.female_population_literacy_percentage" from="Demographics.female_population_literacy_percentage"/>
 				<connect to="Income_Inequality.Fraction_forest_removed" from="Biosphere_Indicators.Fraction_forest_removed"/>
@@ -5430,6 +5521,8 @@ Lorem ipsum dolor sit amet</text_box>
 				<connect2 to="Income_Inequality.HANPP_as_fraction_of_Holocene_net_primary_production_Boundary_value" from="Biosphere_Indicators.HANPP_as_fraction_of_Holocene_net_primary_production_Boundary_value"/>
 				<connect to="Income_Inequality.HANPP_as_fraction_of_Holocene_net_primary_production_High_risk_boundary_value" from="Biosphere_Indicators.HANPP_as_fraction_of_Holocene_net_primary_production_High_risk_boundary_value"/>
 				<connect2 to="Income_Inequality.HANPP_as_fraction_of_Holocene_net_primary_production_High_risk_boundary_value" from="Biosphere_Indicators.HANPP_as_fraction_of_Holocene_net_primary_production_High_risk_boundary_value"/>
+				<connect to="Income_Inequality.HANPP_from_harvest_or_destruction" from="Biosphere_Indicators.HANPP_from_harvest_or_destruction"/>
+				<connect2 to="Income_Inequality.HANPP_from_harvest_or_destruction" from="Biosphere_Indicators.HANPP_from_harvest_or_destruction"/>
 				<connect to="Income_Inequality.Health_risk_from_pm25_emissions_exposure" from="Transportation_Energy_Demand.Health_risk_from_pm25_emissions_exposure"/>
 				<connect2 to="Income_Inequality.Health_risk_from_pm25_emissions_exposure" from="Transportation_Energy_Demand.Health_risk_from_pm25_emissions_exposure"/>
 				<connect to='Income_Inequality."inflation_adjustment_b$_per_bc$"' from='Inflation."inflation_adjustment_b$_per_bc$"'/>
@@ -5458,8 +5551,14 @@ Lorem ipsum dolor sit amet</text_box>
 				<connect2 to="Income_Inequality.Population_1" from="Demographics.Population"/>
 				<connect to="Income_Inequality.Population_2" from="Demographics.Population"/>
 				<connect2 to="Income_Inequality.Population_2" from="Demographics.Population"/>
-				<connect to="Income_Inequality.producer_waste_fraction" from="Animal_Products_Demand.producer_waste_fraction"/>
-				<connect2 to="Income_Inequality.producer_waste_fraction" from="Animal_Products_Demand.producer_waste_fraction"/>
+				<connect to='Income_Inequality."Primary_Fossil_Energy_(FUEL)_2"' from='Fossil_energy."Primary_Fossil_Energy_(FUEL)_2"'/>
+				<connect2 to='Income_Inequality."Primary_Fossil_Energy_(FUEL)_2"' from='Fossil_energy."Primary_Fossil_Energy_(FUEL)_2"'/>
+				<connect to='Income_Inequality."Primary_Fossil_Energy_(FUEL)_3"' from='Fossil_energy."Primary_Fossil_Energy_(FUEL)_3"'/>
+				<connect2 to='Income_Inequality."Primary_Fossil_Energy_(FUEL)_3"' from='Fossil_energy."Primary_Fossil_Energy_(FUEL)_3"'/>
+				<connect to="Income_Inequality.Primary_Fossil_Energy_FUEL_1" from="Fossil_energy.Primary_Fossil_Energy_FUEL_1"/>
+				<connect2 to="Income_Inequality.Primary_Fossil_Energy_FUEL_1" from="Fossil_energy.Primary_Fossil_Energy_FUEL_1"/>
+				<connect to='Income_Inequality."Real_GDP_in_2021c$"' from='GDP."Real_GDP_in_2021c$"'/>
+				<connect2 to='Income_Inequality."Real_GDP_in_2021c$"' from='GDP."Real_GDP_in_2021c$"'/>
 				<connect to="Income_Inequality.Realized_CO2_emissions_from_Energy" from="Emissions.Realized_CO2_emissions_from_Energy"/>
 				<connect2 to="Income_Inequality.Realized_CO2_emissions_from_Energy" from="Emissions.Realized_CO2_emissions_from_Energy"/>
 				<connect to="Income_Inequality.relative_productivity_growth" from="Circular_Flow.relative_productivity_growth"/>
@@ -5476,12 +5575,18 @@ Lorem ipsum dolor sit amet</text_box>
 				<connect2 to="Income_Inequality.share_of_employment_in_industry" from="Employment.share_of_employment_in_industry"/>
 				<connect to="Income_Inequality.Surface_Temperature_Anomaly" from="Climate_Risk_Perception.Surface_Temperature_Anomaly"/>
 				<connect2 to="Income_Inequality.Surface_Temperature_Anomaly" from="Climate_Risk_Perception.Surface_Temperature_Anomaly"/>
+				<connect to="Income_Inequality.Total_CO2_Emissions" from="Emissions.Total_CO2_Emissions"/>
+				<connect2 to="Income_Inequality.Total_CO2_Emissions" from="Emissions.Total_CO2_Emissions"/>
+				<connect to="Income_Inequality.total_yearly_concrete_use" from="Concrete.total_yearly_concrete_use"/>
+				<connect2 to="Income_Inequality.total_yearly_concrete_use" from="Concrete.total_yearly_concrete_use"/>
 				<connect to="Income_Inequality.unemployment_rate" from="Employment.unemployment_rate"/>
 				<connect2 to="Income_Inequality.unemployment_rate" from="Employment.unemployment_rate"/>
 				<connect to="Income_Inequality.unemployment_rate_1" from="Employment.unemployment_rate"/>
 				<connect2 to="Income_Inequality.unemployment_rate_1" from="Employment.unemployment_rate"/>
 				<connect to="Income_Inequality.unemployment_rate_2" from="Finance.unemployment_rate"/>
 				<connect2 to="Income_Inequality.unemployment_rate_2" from="Finance.unemployment_rate"/>
+				<connect to='Income_Inequality."UNIT_c$_per_Bc$"' from='Finance."UNIT_c$_per_Bc$"'/>
+				<connect2 to='Income_Inequality."UNIT_c$_per_Bc$"' from='Finance."UNIT_c$_per_Bc$"'/>
 				<connect to='Income_Inequality."Wage_Rate_in_2021c$"' from='Employment."Wage_Rate_in_2021c$"'/>
 				<connect2 to='Income_Inequality."Wage_Rate_in_2021c$"' from='Employment."Wage_Rate_in_2021c$"'/>
 				<connect to="Income_Inequality.wages" from="Circular_Flow.wages"/>
@@ -5538,7 +5643,7 @@ Lorem ipsum dolor sit amet</text_box>
 				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
 				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="770" page_height="559" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="824" page_height="577" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
 					<stock color="blue" background="white" font_color="blue" font_size="11pt" label_side="top">
 						<shape type="rectangle" width="45" height="35"/>
@@ -7384,8 +7489,8 @@ ELSE average_daily_demand_per_capita_1</eqn>
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>female_population_literacy_percentage</eqn>
-				<units>dmnl</units>
+				<eqn>female_population_literacy_percentage*unit_percent/100</eqn>
+				<units>percent</units>
 			</aux>
 			<aux name="female population\nliteracy percentage" ai_state="F" access="input">
 				<dimensions>
@@ -7515,6 +7620,7 @@ ELSE average_daily_demand_per_capita_1</eqn>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>unemployment_rate_2*unit_percent</eqn>
+				<units>percent</units>
 			</aux>
 			<aux name="unemployment rate 2" ai_state="F" access="input">
 				<dimensions>
@@ -7523,19 +7629,20 @@ ELSE average_daily_demand_per_capita_1</eqn>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="9 yellow" ai_state="F">
+			<aux name="9b yellow" ai_state="F">
 				<eqn>0</eqn>
 				<units>percent</units>
 			</aux>
-			<aux name="9 green" ai_state="F">
+			<aux name="9b green" ai_state="F">
 				<eqn>22.4</eqn>
 				<units>percent</units>
 			</aux>
-			<aux name="SDG 9" ai_state="F">
+			<aux name="SDG 9b" ai_state="F">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>share_of_employment_in_industry*unit_percent</eqn>
+				<units>percent</units>
 			</aux>
 			<aux name="share of\nemployment\nin industry" ai_state="F" access="input">
 				<dimensions>
@@ -7544,12 +7651,12 @@ ELSE average_daily_demand_per_capita_1</eqn>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="SDG 10a" ai_state="F">
+			<aux name="SDG 10a old" ai_state="F">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>IF TIME &lt; 2000 THEN 0
-ELSE Bottom_40_growth_rate - Total_income_growth_rate</eqn>
+				<eqn>IF TIME &lt; 2000 THEN 0 
+ELSE (Bottom_40_growth_rate - Total_income_growth_rate + DELAY(Bottom_40_growth_rate - Total_income_growth_rate, 1) + DELAY(Bottom_40_growth_rate - Total_income_growth_rate, 2) + DELAY(Bottom_40_growth_rate - Total_income_growth_rate, 3) + DELAY(Bottom_40_growth_rate - Total_income_growth_rate, 4)) / 5</eqn>
 				<units>dmnl</units>
 			</aux>
 			<aux name="SDG 10b" ai_state="F">
@@ -7559,7 +7666,7 @@ ELSE Bottom_40_growth_rate - Total_income_growth_rate</eqn>
 				<eqn>Gini</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="SDG 10c" ai_state="F">
+			<aux name="SDG 10c old" ai_state="F">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -7588,11 +7695,11 @@ ELSE (Bottom_40_income_share - DELAY(Bottom_40_income_share, 1, Bottom_40_income
 				<eqn>IF TIME = STARTTIME THEN 0 ELSE (&quot;total_income_in_2021c$&quot; - DELAY(&quot;total_income_in_2021c$&quot;, 1, &quot;total_income_in_2021c$&quot;)) / DELAY(&quot;total_income_in_2021c$&quot;, 1, &quot;total_income_in_2021c$&quot;)</eqn>
 				<units>1/year</units>
 			</aux>
-			<aux name="10a green" ai_state="F">
+			<aux name="10a old green" ai_state="F">
 				<eqn>0.5</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="10a yellow" ai_state="F">
+			<aux name="10a old yellow" ai_state="F">
 				<eqn>-1</eqn>
 				<units>dmnl</units>
 			</aux>
@@ -7604,11 +7711,11 @@ ELSE (Bottom_40_income_share - DELAY(Bottom_40_income_share, 1, Bottom_40_income
 				<eqn>0.4</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="10c green" ai_state="F">
+			<aux name="10c old green" ai_state="F">
 				<eqn>1</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="10c yellow" ai_state="F">
+			<aux name="10c old yellow" ai_state="F">
 				<eqn>1.3</eqn>
 				<units>dmnl</units>
 			</aux>
@@ -7767,12 +7874,281 @@ ELSE (Bottom_40_income_share - DELAY(Bottom_40_income_share, 1, Bottom_40_income
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>%</units>
 			</aux>
-			<aux name="producer waste fraction" ai_state="F" access="input">
+			<aux name="SDG 9" ai_state="F">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>Total_CO2_Emissions*Carbon_intensity_unit/&quot;Real_GDP_in_2021c$&quot;</eqn>
+				<units>kgCO2/c$</units>
+			</aux>
+			<aux name="Real GDP in 2021c$" ai_state="F" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
+				<units>bc$/year</units>
+			</aux>
+			<aux name="Total CO2 Emissions" ai_state="F" access="input">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
+				<units>MtCO2/Year</units>
+			</aux>
+			<aux name="Carbon intensity\nunit" ai_state="F">
+				<eqn>1</eqn>
+				<units>(kgCO2/c$)/(Million*tCO2/bc$)</units>
+			</aux>
+			<aux name="9 yellow" ai_state="F">
+				<eqn>0.11</eqn>
+				<units>kgCO2/c$</units>
+			</aux>
+			<aux name="9 green" ai_state="F">
+				<eqn>0.2</eqn>
+				<units>kgCO2/c$</units>
+			</aux>
+			<aux name="Worker income\ngrowth rate" ai_state="F">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>IF TIME &lt; 1990 THEN 0 ELSE worker_share_of_net_income - DELAY(worker_share_of_net_income, 1, worker_share_of_net_income)</eqn>
+				<units>%</units>
+			</aux>
+			<aux name="Smoothed worker\nincome growth" ai_state="F">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>(Worker_income_growth_rate + DELAY(Worker_income_growth_rate, 1) + DELAY(Worker_income_growth_rate, 2) + DELAY(Worker_income_growth_rate, 3) + DELAY(Worker_income_growth_rate, 4)) / 5</eqn>
+				<units>%</units>
+			</aux>
+			<aux name="10a green" ai_state="F">
+				<eqn>0.1</eqn>
+				<units>%</units>
+			</aux>
+			<aux name="10a yellow" ai_state="F">
+				<eqn>-0.1</eqn>
+				<units>%</units>
+			</aux>
+			<aux name="SDG 10a" ai_state="F">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>Smoothed_worker_income_growth</eqn>
+				<units>%</units>
+			</aux>
+			<aux name="expenditure on subsidies for investments in\ncoal extraction" ai_state="F" access="input">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
+				<units>c$/Year</units>
+			</aux>
+			<aux name="expenditure on subsidies for investments in\ncoal energy conversion" ai_state="F" access="input">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
+				<units>c$/Year</units>
+			</aux>
+			<aux name="expenditure on subsidies for investments in\noil energy conversion" ai_state="F" access="input">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
+				<units>c$/Year</units>
+			</aux>
+			<aux name="expenditure on subsidies for investments in\noil extraction" ai_state="F" access="input">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
+				<units>c$/Year</units>
+			</aux>
+			<aux name="expenditure on subsidies for investments in\ngas energy conversion" ai_state="F" access="input">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
+				<units>c$/Year</units>
+			</aux>
+			<aux name="expenditure on subsidies for investments in\ngas extraction" ai_state="F" access="input">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
+				<units>c$/Year</units>
+			</aux>
+			<aux name="UNIT c$ per Bc$" ai_state="F" access="input">
+				<eqn>1000000000</eqn>
+				<units>c$/bc$</units>
+			</aux>
+			<aux name="total fossil fuel subsidies" ai_state="F">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>expenditure_on_subsidies_for_investments_in_coal_extraction+expenditure_on_subsidies_for_investments_in_coal_energy_conversion+expenditure_on_subsidies_for_investments_in_oil_energy_conversion+expenditure_on_subsidies_for_investments_in_oil_extraction+expenditure_on_subsidies_for_investments_in_gas_energy_conversion+expenditure_on_subsidies_for_investments_in_gas_extraction</eqn>
+				<units>c$/Year</units>
+			</aux>
+			<aux name="fossil fuel subsidies\nas proportion of GDP" ai_state="F">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>total_fossil_fuel_subsidies/&quot;Real_GDP_in_2021c$&quot;</eqn>
+			</aux>
+			<aux name="total yearly concrete use" ai_state="F" access="input">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
+				<units>Mtonne/year</units>
+			</aux>
+			<aux name="HANPP from harvest or destruction" ai_state="F" access="input">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
+				<units>GtC/year</units>
+			</aux>
+			<aux name="crop residue litter" ai_state="F" access="input">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
+				<units>GtC/Year</units>
+			</aux>
+			<aux name="Carbon to dry biomass" ai_state="F">
+				<eqn>2.17</eqn>
 				<units>dmnl</units>
+			</aux>
+			<aux name="Dry to wet biomass" ai_state="F">
+				<eqn>1.22</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="Biomass footprint" ai_state="F">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>HANPP_from_harvest_or_destruction-crop_residue_litter</eqn>
+				<units>gtC/Year</units>
+			</aux>
+			<aux name="Dry biomass\nmaterial footprint" ai_state="F">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>Biomass_footprint*Carbon_to_dry_biomass</eqn>
+				<units>gtC/Year</units>
+			</aux>
+			<aux name="Wet biomass\nmaterial footprint" ai_state="F">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>Dry_biomass_material_footprint*Dry_to_wet_biomass</eqn>
+				<units>gtC/Year</units>
+			</aux>
+			<aux name="Non-metallic\nmaterial footprint" ai_state="F">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>total_yearly_concrete_use*Mtonne_to_Gt</eqn>
+				<units>Gt/Year</units>
+			</aux>
+			<aux name="Fossil fuel\nmaterial footprint" ai_state="F">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>(&quot;Primary_Fossil_Energy_(FUEL)_3&quot;*&quot;Coal_ZJ_to_Gt(C)&quot;)+(Primary_Fossil_Energy_FUEL_1*&quot;Oil_ZJ_to_Gt(C)&quot;)+(&quot;Primary_Fossil_Energy_(FUEL)_2&quot;*&quot;Gas_ZJ_to_Gt(C)&quot;)</eqn>
+				<units>Gt/Year</units>
+			</aux>
+			<aux name="CO2 emissions from coal" ai_state="F" access="input">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
+				<units>MtCO2/Year</units>
+			</aux>
+			<aux name="CO2 emissions from gas" ai_state="F" access="input">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
+				<units>MtCO2/Year</units>
+			</aux>
+			<aux name="CO2 emissions from oil" ai_state="F" access="input">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
+				<units>MtCO2/Year</units>
+			</aux>
+			<aux name="Primary Fossil Energy (FUEL) 3" ai_state="F" access="input">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
+				<units>zJ/Year</units>
+			</aux>
+			<aux name="Primary Fossil Energy FUEL 1" ai_state="F" access="input">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
+				<units>zJ/Year</units>
+			</aux>
+			<aux name="Primary Fossil Energy (FUEL) 2" ai_state="F" access="input">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
+				<units>zJ/Year</units>
+			</aux>
+			<aux name="Oil ZJ to Gt(C)" ai_state="F">
+				<eqn>23.8</eqn>
+				<units>Gt/ZJ</units>
+			</aux>
+			<aux name="Coal ZJ to Gt(C)" ai_state="F">
+				<eqn>40</eqn>
+				<units>Gt/ZJ</units>
+			</aux>
+			<aux name="Gas ZJ to Gt(C)" ai_state="F">
+				<eqn>20</eqn>
+				<units>Gt/ZJ</units>
+			</aux>
+			<aux name="Total material\nfootprint" ai_state="F">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>Biomass_material_footprint+&quot;Non-metallic_material_footprint&quot;+Fossil_fuel_material_footprint</eqn>
+				<units>Gt/Year</units>
+			</aux>
+			<aux name="Biomass\nmaterial footprint" ai_state="F">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>GtC_to_Gt*Biomass_footprint</eqn>
+				<units>Gt/Year</units>
+			</aux>
+			<aux name="GtC to Gt" ai_state="F">
+				<eqn>1</eqn>
+				<units>Gt/GtC</units>
+			</aux>
+			<aux name="Mtonne to Gt" ai_state="F">
+				<eqn>1/1000</eqn>
+				<units>Gt/Mtonne</units>
+			</aux>
+			<aux name="SDG 12" ai_state="F">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>Total_material_footprint</eqn>
+				<units>Gt/Year</units>
+			</aux>
+			<aux name="12 green" ai_state="F">
+				<eqn>100</eqn>
+				<units>Gt/Year</units>
+			</aux>
+			<aux name="12 yellow" ai_state="F">
+				<eqn>200</eqn>
+				<units>Gt/Year</units>
 			</aux>
 		</variables>
 		<views>
@@ -7823,7 +8199,7 @@ ELSE (Bottom_40_income_share - DELAY(Bottom_40_income_share, 1, Bottom_40_income
 				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
 				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="770" page_height="559" isee:page_cols="10" isee:page_rows="3" isee:scroll_x="1039.17" isee:scroll_y="823.333" zoom="120" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="824" page_height="577" isee:page_cols="10" isee:page_rows="3" isee:scroll_x="5773.75" isee:scroll_y="46.25" zoom="80" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
 					<stock color="blue" background="white" font_color="blue" font_size="11pt" label_side="top">
 						<shape type="rectangle" width="45" height="35"/>
@@ -8552,7 +8928,7 @@ s(t) = s_1980 * rel_innovation^S1 * rel_unempl^S2</text_box>
 					</from>
 					<to>SDG_6a</to>
 				</connector>
-				<stacked_container uid="168" x="3943.74" y="396.872" width="196.194" height="219.807">
+				<stacked_container uid="168" x="3930.27" y="409.807" width="196.194" height="219.807">
 					<graph width="196.194" height="219.807" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
 						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
 							<entity name="SDG_6a[*]"/>
@@ -8567,15 +8943,15 @@ s(t) = s_1980 * rel_innovation^S1 * rel_unempl^S2</text_box>
 				</stacked_container>
 				<aux x="4181.84" y="880.017" name="SDG 6b"/>
 				<aux font_style="italic" font_weight="bold" x="4181.68" y="959.985" name="Maximum amount of\nconsumptive blue water use"/>
-				<aux font_style="italic" font_weight="bold" x="4300.89" y="703.594" name="Maximum amount of\nconsumptive blue water use High risk\nboundary value"/>
-				<aux font_style="italic" font_weight="bold" x="4302.32" y="807.896" name="Maximum amount of\nconsumptive blue water use Boundary value"/>
-				<aux x="4163.84" y="799.653" name="6b green"/>
-				<aux x="4163.84" y="697.497" name="6b yellow"/>
-				<connector uid="169" angle="183.578">
+				<aux font_style="italic" font_weight="bold" x="4308.7" y="697.497" name="Maximum amount of\nconsumptive blue water use High risk\nboundary value"/>
+				<aux font_style="italic" font_weight="bold" x="4294.76" y="821.714" name="Maximum amount of\nconsumptive blue water use Boundary value"/>
+				<aux x="4193.14" y="799.653" name="6b green"/>
+				<aux x="4196.21" y="707.513" name="6b yellow"/>
+				<connector uid="169" angle="185.088">
 					<from>Maximum_amount_of_consumptive_blue_water_use_High_risk_boundary_value</from>
 					<to>&quot;6b_yellow&quot;</to>
 				</connector>
-				<connector uid="170" angle="173.46">
+				<connector uid="170" angle="167.751">
 					<from>Maximum_amount_of_consumptive_blue_water_use_Boundary_value</from>
 					<to>&quot;6b_green&quot;</to>
 				</connector>
@@ -8630,7 +9006,7 @@ s(t) = s_1980 * rel_innovation^S1 * rel_unempl^S2</text_box>
 					<from>Realized_CO2_emissions_from_Energy</from>
 					<to>SDG_7b</to>
 				</connector>
-				<stacked_container uid="177" x="4464.82" y="371.903" width="216.455" height="247.126">
+				<stacked_container uid="177" x="4472.44" y="373.667" width="216.455" height="247.126">
 					<graph width="216.455" height="247.126" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
 						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
 							<entity name="SDG_7b[*]"/>
@@ -8652,7 +9028,7 @@ s(t) = s_1980 * rel_innovation^S1 * rel_unempl^S2</text_box>
 					</from>
 					<to>SDG_7c</to>
 				</connector>
-				<stacked_container uid="180" x="4698.15" y="392.938" width="160.841" height="225.355">
+				<stacked_container uid="180" x="4688.89" y="379.266" width="160.841" height="225.355">
 					<graph width="160.841" height="225.355" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
 						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
 							<entity name="SDG_7c[*]"/>
@@ -8692,58 +9068,58 @@ s(t) = s_1980 * rel_innovation^S1 * rel_unempl^S2</text_box>
 						</plot>
 					</graph>
 				</stacked_container>
-				<aux x="5115.56" y="733.497" name="9 yellow"/>
-				<aux x="5109.78" y="835.653" name="9 green"/>
-				<aux x="5102.13" y="930.53" name="SDG 9"/>
+				<aux x="5115.56" y="733.497" name="9b yellow"/>
+				<aux x="5109.78" y="835.653" name="9b green"/>
+				<aux x="5102.13" y="930.53" name="SDG 9b"/>
 				<connector uid="185" angle="15.0479">
 					<from>
 						<alias uid="182"/>
 					</from>
-					<to>SDG_9</to>
+					<to>SDG_9b</to>
 				</connector>
 				<stacked_container uid="187" x="5010.54" y="398.643" width="156.284" height="213.946">
 					<graph width="156.284" height="213.946" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
 						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
-							<entity name="SDG_9[*]"/>
+							<entity name="SDG_9b[*]"/>
 						</plot>
 						<plot color="red" isee:keep_zero_visible="true" pen_width="1" index="1" show_y_axis="true">
-							<entity name='"9_yellow"'/>
+							<entity name='"9b_yellow"'/>
 						</plot>
 						<plot color="#008F44" isee:keep_zero_visible="true" pen_width="1" index="2" show_y_axis="true">
-							<entity name='"9_green"'/>
+							<entity name='"9b_green"'/>
 						</plot>
 					</graph>
 				</stacked_container>
 				<aux font_style="italic" font_weight="bold" x="5087.76" y="1001.02" name="share of\nemployment\nin industry"/>
 				<connector uid="188" angle="35.6415">
 					<from>share_of_employment_in_industry</from>
-					<to>SDG_9</to>
+					<to>SDG_9b</to>
 				</connector>
-				<aux x="5294.35" y="932.271" name="SDG 10a"/>
-				<aux x="5380.24" y="932.271" name="SDG 10b"/>
-				<aux x="5482.2" y="937.49" name="SDG 10c"/>
-				<aux x="5318.57" y="1099.57" name="Bottom 40\nincome share"/>
-				<aux x="5318.57" y="1024.08" name="Bottom 40\ngrowth rate"/>
-				<aux x="5226.78" y="1024.08" name="Total income\ngrowth rate"/>
+				<aux x="5668.33" y="1415.59" name="SDG 10a old"/>
+				<aux x="5728.36" y="901.479" name="SDG 10b"/>
+				<aux x="5881.7" y="1468.05" name="SDG 10c old"/>
+				<aux x="5692.55" y="1582.89" name="Bottom 40\nincome share"/>
+				<aux x="5692.55" y="1507.4" name="Bottom 40\ngrowth rate"/>
+				<aux x="5600.76" y="1507.4" name="Total income\ngrowth rate"/>
 				<connector uid="189" angle="90">
 					<from>Bottom_40_income_share</from>
 					<to>Bottom_40_growth_rate</to>
 				</connector>
 				<connector uid="190" angle="104.778">
 					<from>Bottom_40_growth_rate</from>
-					<to>SDG_10a</to>
+					<to>SDG_10a_old</to>
 				</connector>
 				<connector uid="191" angle="42.1487">
 					<from>Total_income_growth_rate</from>
-					<to>SDG_10a</to>
+					<to>SDG_10a_old</to>
 				</connector>
-				<aux x="5284" y="843.896" name="10a green"/>
-				<aux x="5276.35" y="739.594" name="10a yellow"/>
-				<aux x="5380.24" y="848.73" name="10b green"/>
-				<aux x="5375.14" y="743.513" name="10b yellow"/>
-				<aux x="5474.99" y="853.653" name="10c green"/>
-				<aux x="5471.91" y="743.513" name="10c yellow"/>
-				<connector uid="194" angle="150.595">
+				<aux x="5657.98" y="1327.21" name="10a old green"/>
+				<aux x="5650.33" y="1222.91" name="10a old yellow"/>
+				<aux x="5728.36" y="817.938" name="10b green"/>
+				<aux x="5729.69" y="738.181" name="10b yellow"/>
+				<aux x="5874.49" y="1384.21" name="10c old green"/>
+				<aux x="5871.41" y="1274.07" name="10c old yellow"/>
+				<connector uid="194" angle="178.049">
 					<from>
 						<alias uid="192"/>
 					</from>
@@ -8761,26 +9137,13 @@ s(t) = s_1980 * rel_innovation^S1 * rel_unempl^S2</text_box>
 					</from>
 					<to>SDG_10b</to>
 				</connector>
-				<connector uid="198" angle="35.4131">
+				<connector uid="198" angle="12.1998">
 					<from>
 						<alias uid="192"/>
 					</from>
-					<to>SDG_10c</to>
+					<to>SDG_10c_old</to>
 				</connector>
-				<stacked_container uid="199" x="5166.82" y="402.766" width="150.121" height="213.902">
-					<graph width="150.121" height="213.902" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
-						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
-							<entity name="SDG_10a[*]"/>
-						</plot>
-						<plot color="red" isee:keep_zero_visible="true" pen_width="1" index="1" show_y_axis="true">
-							<entity name='"10a_yellow"'/>
-						</plot>
-						<plot color="#008F44" isee:keep_zero_visible="true" pen_width="1" index="2" show_y_axis="true">
-							<entity name='"10a_green"'/>
-						</plot>
-					</graph>
-				</stacked_container>
-				<stacked_container uid="200" x="5325.21" y="408.982" width="140.777" height="201.471">
+				<stacked_container uid="200" x="5691.33" y="403.65" width="140.777" height="201.471">
 					<graph width="140.777" height="201.471" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
 						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
 							<entity name="SDG_10b[*]"/>
@@ -8793,31 +9156,18 @@ s(t) = s_1980 * rel_innovation^S1 * rel_unempl^S2</text_box>
 						</plot>
 					</graph>
 				</stacked_container>
-				<stacked_container uid="201" x="5459.64" y="415.028" width="160.158" height="197.367">
-					<graph width="160.158" height="197.367" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
-						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
-							<entity name="SDG_10c[*]"/>
-						</plot>
-						<plot color="red" isee:keep_zero_visible="true" pen_width="1" index="1" show_y_axis="true">
-							<entity name='"10c_yellow"'/>
-						</plot>
-						<plot color="#008F44" isee:keep_zero_visible="true" pen_width="1" index="2" show_y_axis="true">
-							<entity name='"10c_green"'/>
-						</plot>
-					</graph>
-				</stacked_container>
-				<aux x="5732.97" y="751.497" name="11a yellow"/>
-				<aux x="5732.97" y="853.653" name="11a green"/>
-				<aux x="5847.82" y="853.653" name="11b green"/>
-				<aux x="5839.89" y="751.497" name="11b yellow"/>
-				<aux x="5732.97" y="950.271" name="SDG 11a"/>
+				<aux x="6099.09" y="746.165" name="11a yellow"/>
+				<aux x="6099.09" y="848.321" name="11a green"/>
+				<aux x="6213.94" y="848.321" name="11b green"/>
+				<aux x="6206.01" y="746.165" name="11b yellow"/>
+				<aux x="6099.09" y="944.939" name="SDG 11a"/>
 				<connector uid="202" angle="103.722">
 					<from>
 						<alias uid="203"/>
 					</from>
 					<to>SDG_11a</to>
 				</connector>
-				<stacked_container uid="204" x="5640.4" y="422.609" width="152.205" height="182.205">
+				<stacked_container uid="204" x="6006.52" y="417.277" width="152.205" height="182.205">
 					<graph width="152.205" height="182.205" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
 						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
 							<entity name="SDG_11a[*]"/>
@@ -8830,14 +9180,14 @@ s(t) = s_1980 * rel_innovation^S1 * rel_unempl^S2</text_box>
 						</plot>
 					</graph>
 				</stacked_container>
-				<aux x="5843.36" y="950.271" name="SDG 11b"/>
-				<aux font_style="italic" font_weight="bold" x="5837.47" y="1057.05" name="pm25 emissions"/>
-				<aux font_style="italic" font_weight="bold" x="5900.07" y="1148.18" name="Health risk from pm25\nemissions exposure"/>
+				<aux x="6209.48" y="944.939" name="SDG 11b"/>
+				<aux font_style="italic" font_weight="bold" x="6203.59" y="1051.72" name="pm25 emissions"/>
+				<aux font_style="italic" font_weight="bold" x="6180.87" y="1214.25" name="Health risk from pm25\nemissions exposure"/>
 				<connector uid="205" angle="83.2093">
 					<from>pm25_emissions</from>
 					<to>SDG_11b</to>
 				</connector>
-				<stacked_container uid="206" x="5812.54" y="403.801" width="163.728" height="211.831">
+				<stacked_container uid="206" x="6178.66" y="398.469" width="163.728" height="211.831">
 					<graph width="163.728" height="211.831" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
 						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
 							<entity name="SDG_11b[*]"/>
@@ -8850,31 +9200,31 @@ s(t) = s_1980 * rel_innovation^S1 * rel_unempl^S2</text_box>
 						</plot>
 					</graph>
 				</stacked_container>
-				<aux x="6448.68" y="746.86" name="13 yellow"/>
-				<aux x="6439.65" y="853.653" name="13 green"/>
-				<aux x="6641.09" y="746.86" name="14 yellow"/>
-				<aux x="6632.07" y="863.56" name="14 green"/>
-				<aux x="6841.75" y="746.86" name="15a yellow"/>
-				<aux x="6841.75" y="871.653" name="15a green"/>
-				<aux x="6925.25" y="746.86" name="15b yellow"/>
-				<aux x="6925.25" y="875.361" name="15b green"/>
-				<aux x="6434.24" y="973.628" name="SDG 13"/>
-				<aux x="6632.07" y="973.628" name="SDG 14"/>
-				<aux x="6833.16" y="979.81" name="SDG 15a"/>
-				<aux x="6921.24" y="979.81" name="SDG 15b"/>
-				<aux font_style="italic" font_weight="bold" x="6421.1" y="1093.77" name="Surface Temperature Anomaly"/>
+				<aux x="6814.8" y="741.528" name="13 yellow"/>
+				<aux x="6805.77" y="848.321" name="13 green"/>
+				<aux x="7007.21" y="741.528" name="14 yellow"/>
+				<aux x="6998.19" y="858.228" name="14 green"/>
+				<aux x="7207.87" y="741.528" name="15a yellow"/>
+				<aux x="7207.87" y="866.321" name="15a green"/>
+				<aux x="7291.37" y="741.528" name="15b yellow"/>
+				<aux x="7291.37" y="870.029" name="15b green"/>
+				<aux x="6800.36" y="968.296" name="SDG 13"/>
+				<aux x="6998.19" y="968.296" name="SDG 14"/>
+				<aux x="7199.28" y="974.478" name="SDG 15a"/>
+				<aux x="7287.36" y="974.478" name="SDG 15b"/>
+				<aux font_style="italic" font_weight="bold" x="6787.22" y="1088.44" name="Surface Temperature Anomaly"/>
 				<connector uid="207" angle="46.4104">
 					<from>Surface_Temperature_Anomaly</from>
 					<to>SDG_13</to>
 				</connector>
-				<aux font_style="italic" font_weight="bold" x="6628.95" y="1101.49" name="pH"/>
+				<aux font_style="italic" font_weight="bold" x="6995.07" y="1096.16" name="pH"/>
 				<connector uid="209" angle="85.697">
 					<from>pH</from>
 					<to>SDG_14</to>
 				</connector>
-				<aux font_style="italic" font_weight="bold" x="6994.32" y="1088.07" name="Fraction\nforest removed"/>
-				<aux font_style="italic" font_weight="bold" x="7039.33" y="879.15" name="Fraction\nforest removed Boundary value"/>
-				<aux font_style="italic" font_weight="bold" x="7029.23" y="750.649" name="Fraction\nforest removed High risk\nboundary value"/>
+				<aux font_style="italic" font_weight="bold" x="7360.44" y="1082.74" name="Fraction\nforest removed"/>
+				<aux font_style="italic" font_weight="bold" x="7405.45" y="873.818" name="Fraction\nforest removed Boundary value"/>
+				<aux font_style="italic" font_weight="bold" x="7395.35" y="745.317" name="Fraction\nforest removed High risk\nboundary value"/>
 				<connector uid="210" angle="170.565">
 					<from>Fraction_forest_removed_High_risk_boundary_value</from>
 					<to>&quot;15b_yellow&quot;</to>
@@ -8887,9 +9237,9 @@ s(t) = s_1980 * rel_innovation^S1 * rel_unempl^S2</text_box>
 					<from>Fraction_forest_removed</from>
 					<to>SDG_15b</to>
 				</connector>
-				<aux font_style="italic" font_weight="bold" x="6826.38" y="1088.07" name="HANPP as fraction of\nHolocene net primary production"/>
-				<aux font_style="italic" font_weight="bold" x="6761.21" y="873.003" name="HANPP as fraction of\nHolocene net primary production Boundary value"/>
-				<aux font_style="italic" font_weight="bold" x="6757.14" y="751.064" name="HANPP as fraction of\nHolocene net primary production High risk\nboundary value"/>
+				<aux font_style="italic" font_weight="bold" x="7192.5" y="1082.74" name="HANPP as fraction of\nHolocene net primary production"/>
+				<aux font_style="italic" font_weight="bold" x="7127.33" y="867.671" name="HANPP as fraction of\nHolocene net primary production Boundary value"/>
+				<aux font_style="italic" font_weight="bold" x="7123.26" y="745.732" name="HANPP as fraction of\nHolocene net primary production High risk\nboundary value"/>
 				<connector uid="213" angle="10.5768">
 					<from>HANPP_as_fraction_of_Holocene_net_primary_production_High_risk_boundary_value</from>
 					<to>&quot;15a_yellow&quot;</to>
@@ -8902,7 +9252,7 @@ s(t) = s_1980 * rel_innovation^S1 * rel_unempl^S2</text_box>
 					<from>HANPP_as_fraction_of_Holocene_net_primary_production</from>
 					<to>SDG_15a</to>
 				</connector>
-				<stacked_container uid="216" x="6589.97" y="433.56" width="175.424" height="229.619">
+				<stacked_container uid="216" x="6956.09" y="428.228" width="175.424" height="229.619">
 					<graph width="175.424" height="229.619" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
 						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
 							<entity name="SDG_14[*]"/>
@@ -8915,7 +9265,7 @@ s(t) = s_1980 * rel_innovation^S1 * rel_unempl^S2</text_box>
 						</plot>
 					</graph>
 				</stacked_container>
-				<stacked_container uid="217" x="6796.57" y="434.399" width="177.319" height="227.939">
+				<stacked_container uid="217" x="7162.69" y="429.067" width="177.319" height="227.939">
 					<graph width="177.319" height="227.939" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
 						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
 							<entity name="SDG_15a[*]"/>
@@ -8928,7 +9278,7 @@ s(t) = s_1980 * rel_innovation^S1 * rel_unempl^S2</text_box>
 						</plot>
 					</graph>
 				</stacked_container>
-				<stacked_container uid="218" x="7003.32" y="439.57" width="198.745" height="230.425">
+				<stacked_container uid="218" x="7369.44" y="434.238" width="198.745" height="230.425">
 					<graph width="198.745" height="230.425" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
 						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
 							<entity name="SDG_15b[*]"/>
@@ -8941,7 +9291,7 @@ s(t) = s_1980 * rel_innovation^S1 * rel_unempl^S2</text_box>
 						</plot>
 					</graph>
 				</stacked_container>
-				<stacked_container uid="219" x="6366.97" y="429.783" width="199.59" height="237.173">
+				<stacked_container uid="219" x="6726.37" y="441.103" width="199.59" height="237.173">
 					<graph width="199.59" height="237.173" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
 						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
 							<entity name="SDG_13[*]"/>
@@ -8954,19 +9304,407 @@ s(t) = s_1980 * rel_innovation^S1 * rel_unempl^S2</text_box>
 						</plot>
 					</graph>
 				</stacked_container>
-				<text_box uid="220" x="6046.28" y="550.615" width="260" height="58">SDG 12 material footprint still missing</text_box>
-				<aux font_style="italic" font_weight="bold" x="5261.19" y="1231.69" name="worker share of net income"/>
-				<text_box uid="221" x="5327.57" y="1245.91" width="260" height="58">average over 5years and look at rate (SDG 10.4.1) + take Gini</text_box>
-				<text_box uid="222" x="5921.95" y="1032.11" width="290.589" height="86.9648">Translate to AOD and take PB thresholds --&gt; is very hard to do as abosulute emissions have to be translated to concentrations!
+				<aux font_style="italic" font_weight="bold" x="5508" y="1158.46" name="worker share of net income"/>
+				<text_box uid="222" x="6022.87" y="1290.55" width="290.589" height="86.9648">Translate to AOD and take PB thresholds --&gt; is very hard to do as abosulute emissions have to be translated to concentrations!
 
 Better go with SDG 11.6.2 Population weighted annual mean PM2.5 concentration</text_box>
-				<aux font_style="italic" font_weight="bold" x="6143.81" y="882.135" name="producer waste fraction"/>
-				<text_box uid="223" x="6013.81" y="1136.71" width="298.167" height="156.245">Problem: Is a decreasing trend with these global values from 2010 to 2023 (neglect the N):
+				<text_box uid="223" x="6027.76" y="1398.24" width="298.167" height="156.245">Problem: Air pollution concentration Is a decreasing trend with these global values from 2010 to 2023 (neglect the N):
 34.3915, 33.7764, 33.7600, 33.8461, 32.4096, 32.6070, 31.6880, 30.7428, 29.1659, 27.6689, 25.3556, 25.6870, 24.8855, 26.0586
 
 Similarly, the concentration in cities (again global) has decreased from 37 to 28 over this period
 
 --&gt; emission in FRIDA have grown by 40% in this time!</text_box>
+				<stacked_container uid="224" x="6805.77" y="223.902">
+					<table width="350" height="250" isee:export_name="SDG values" isee:mark_for_export="true" title="SDG values">
+						<item type="time"/>
+						<item>
+							<entity name='"1_yellow"'/>
+						</item>
+						<item>
+							<entity name='"1_green"'/>
+						</item>
+						<item>
+							<entity name='"2_yellow"'/>
+						</item>
+						<item>
+							<entity name='"2_green"'/>
+						</item>
+						<item>
+							<entity name="SDG_1a[*]"/>
+						</item>
+						<item>
+							<entity name="SDG_1b[*]"/>
+						</item>
+						<item>
+							<entity name="SDG_2[*]"/>
+						</item>
+						<item>
+							<entity name='"3_yellow"'/>
+						</item>
+						<item>
+							<entity name='"3_green"'/>
+						</item>
+						<item>
+							<entity name='"4_yellow"'/>
+						</item>
+						<item>
+							<entity name='"4_green"'/>
+						</item>
+						<item>
+							<entity name="SDG_4[*]"/>
+						</item>
+						<item>
+							<entity name='"6a_yellow"'/>
+						</item>
+						<item>
+							<entity name='"6a_green"'/>
+						</item>
+						<item>
+							<entity name="SDG_6a[*]"/>
+						</item>
+						<item>
+							<entity name='"6b_yellow"'/>
+						</item>
+						<item>
+							<entity name='"6b_green"'/>
+						</item>
+						<item>
+							<entity name="SDG_6b[*]"/>
+						</item>
+						<item>
+							<entity name="SDG_3[*]"/>
+						</item>
+						<item>
+							<entity name='"7c_yellow"'/>
+						</item>
+						<item>
+							<entity name='"7c_green"'/>
+						</item>
+						<item>
+							<entity name="SDG_7c[*]"/>
+						</item>
+						<item>
+							<entity name='"7a_yellow"'/>
+						</item>
+						<item>
+							<entity name='"7a_green"'/>
+						</item>
+						<item>
+							<entity name="SDG_7a[*]"/>
+						</item>
+						<item>
+							<entity name='"8_yellow"'/>
+						</item>
+						<item>
+							<entity name='"8_green"'/>
+						</item>
+						<item>
+							<entity name="SDG_8[*]"/>
+						</item>
+						<item>
+							<entity name='"9_yellow"'/>
+						</item>
+						<item>
+							<entity name='"9_green"'/>
+						</item>
+						<item>
+							<entity name="SDG_9[*]"/>
+						</item>
+						<item>
+							<entity name='"10a_green"'/>
+						</item>
+						<item>
+							<entity name='"10a_yellow"'/>
+						</item>
+						<item>
+							<entity name="SDG_10a[*]"/>
+						</item>
+						<item>
+							<entity name="SDG_10b[*]"/>
+						</item>
+						<item>
+							<entity name='"10b_green"'/>
+						</item>
+						<item>
+							<entity name='"10b_yellow"'/>
+						</item>
+						<item>
+							<entity name='"11a_yellow"'/>
+						</item>
+						<item>
+							<entity name='"11a_green"'/>
+						</item>
+						<item>
+							<entity name="SDG_11a[*]"/>
+						</item>
+						<item>
+							<entity name='"13_green"'/>
+						</item>
+						<item>
+							<entity name='"13_yellow"'/>
+						</item>
+						<item>
+							<entity name="SDG_13[*]"/>
+						</item>
+						<item>
+							<entity name="SDG_14[*]"/>
+						</item>
+						<item>
+							<entity name='"14_green"'/>
+						</item>
+						<item>
+							<entity name='"14_yellow"'/>
+						</item>
+						<item>
+							<entity name='"15a_yellow"'/>
+						</item>
+						<item>
+							<entity name='"15a_green"'/>
+						</item>
+						<item>
+							<entity name='"15b_yellow"'/>
+						</item>
+						<item>
+							<entity name='"15b_green"'/>
+						</item>
+						<item>
+							<entity name="SDG_15a[*]"/>
+						</item>
+						<item>
+							<entity name="SDG_15b[*]"/>
+						</item>
+					</table>
+				</stacked_container>
+				<connector uid="228" angle="145.484">
+					<from>
+						<alias uid="229"/>
+					</from>
+					<to>SDG_4</to>
+				</connector>
+				<aux x="5249.35" y="938.936" name="SDG 9"/>
+				<aux font_style="italic" font_weight="bold" x="5255.13" y="1020.03" name="Real GDP in 2021c$"/>
+				<aux font_style="italic" font_weight="bold" x="5340.48" y="992.093" name="Total CO2 Emissions"/>
+				<connector uid="230" angle="86.6777">
+					<from>&quot;Real_GDP_in_2021c$&quot;</from>
+					<to>SDG_9</to>
+				</connector>
+				<connector uid="231" angle="152.333">
+					<from>Total_CO2_Emissions</from>
+					<to>SDG_9</to>
+				</connector>
+				<aux x="5340.48" y="930.69" name="Carbon intensity\nunit"/>
+				<connector uid="232" angle="181.239">
+					<from>Carbon_intensity_unit</from>
+					<to>SDG_9</to>
+				</connector>
+				<stacked_container uid="233" x="5213.44" y="397.412" width="254.085" height="237.682">
+					<graph width="254.085" height="237.682" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
+						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
+							<entity name="SDG_9[*]"/>
+						</plot>
+						<plot color="red" isee:keep_zero_visible="true" pen_width="1" index="1" show_y_axis="true">
+							<entity name='"9_green"'/>
+						</plot>
+						<plot color="#008F44" isee:keep_zero_visible="true" pen_width="1" index="2" show_y_axis="true">
+							<entity name='"9_yellow"'/>
+						</plot>
+					</graph>
+				</stacked_container>
+				<aux x="5301.65" y="733.497" name="9 yellow"/>
+				<aux x="5291.27" y="839.215" name="9 green"/>
+				<aux x="5508" y="1069.72" name="Worker income\ngrowth rate"/>
+				<connector uid="234" angle="90">
+					<from>worker_share_of_net_income</from>
+					<to>Worker_income_growth_rate</to>
+				</connector>
+				<aux x="5508" y="1018.75" name="Smoothed worker\nincome growth"/>
+				<connector uid="235" angle="100.6">
+					<from>Worker_income_growth_rate</from>
+					<to>Smoothed_worker_income_growth</to>
+				</connector>
+				<aux x="5526" y="848.321" name="10a green"/>
+				<aux x="5523.94" y="738.181" name="10a yellow"/>
+				<aux x="5526" y="944.939" name="SDG 10a"/>
+				<connector uid="236" angle="100.628">
+					<from>Smoothed_worker_income_growth</from>
+					<to>SDG_10a</to>
+				</connector>
+				<stacked_container uid="237" x="5493.57" y="399.828" width="178.227" height="232.85">
+					<graph width="178.227" height="232.85" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
+						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
+							<entity name="SDG_10a[*]"/>
+						</plot>
+						<plot color="red" isee:keep_zero_visible="true" pen_width="1" index="1" show_y_axis="true">
+							<entity name='"10a_green"'/>
+						</plot>
+						<plot color="#008F44" isee:keep_zero_visible="true" pen_width="1" index="2" show_y_axis="true">
+							<entity name='"10a_yellow"'/>
+						</plot>
+					</graph>
+				</stacked_container>
+				<aux font_style="italic" font_weight="bold" x="6517.99" y="1457.29" name="expenditure on subsidies for investments in\ncoal extraction"/>
+				<aux font_style="italic" font_weight="bold" x="6517.66" y="1533.24" name="expenditure on subsidies for investments in\ncoal energy conversion"/>
+				<aux font_style="italic" font_weight="bold" x="6615.82" y="1458.4" name="expenditure on subsidies for investments in\noil energy conversion"/>
+				<aux font_style="italic" font_weight="bold" x="6615.07" y="1537.96" name="expenditure on subsidies for investments in\noil extraction"/>
+				<aux font_style="italic" font_weight="bold" x="6698.63" y="1459.6" name="expenditure on subsidies for investments in\ngas energy conversion"/>
+				<aux font_style="italic" font_weight="bold" x="6702.87" y="1540.28" name="expenditure on subsidies for investments in\ngas extraction"/>
+				<aux font_style="italic" font_weight="bold" x="6743.1" y="1417.64" name="UNIT c$ per Bc$"/>
+				<aux x="6581.92" y="1399.64" name="total fossil fuel subsidies"/>
+				<connector uid="239" angle="39.096">
+					<from>expenditure_on_subsidies_for_investments_in_coal_extraction</from>
+					<to>total_fossil_fuel_subsidies</to>
+				</connector>
+				<connector uid="240" angle="75.3919">
+					<from>expenditure_on_subsidies_for_investments_in_coal_energy_conversion</from>
+					<to>total_fossil_fuel_subsidies</to>
+				</connector>
+				<connector uid="241" angle="114.355">
+					<from>expenditure_on_subsidies_for_investments_in_oil_energy_conversion</from>
+					<to>total_fossil_fuel_subsidies</to>
+				</connector>
+				<connector uid="242" angle="86.396">
+					<from>expenditure_on_subsidies_for_investments_in_oil_extraction</from>
+					<to>total_fossil_fuel_subsidies</to>
+				</connector>
+				<connector uid="243" angle="172.914">
+					<from>expenditure_on_subsidies_for_investments_in_gas_energy_conversion</from>
+					<to>total_fossil_fuel_subsidies</to>
+				</connector>
+				<connector uid="244" angle="151.022">
+					<from>expenditure_on_subsidies_for_investments_in_gas_extraction</from>
+					<to>total_fossil_fuel_subsidies</to>
+				</connector>
+				<aux x="6573.26" y="1337.21" name="fossil fuel subsidies\nas proportion of GDP"/>
+				<connector uid="245" angle="73.7099">
+					<from>total_fossil_fuel_subsidies</from>
+					<to>fossil_fuel_subsidies_as_proportion_of_GDP</to>
+				</connector>
+				<connector uid="246" angle="172.837">
+					<from>
+						<alias uid="238"/>
+					</from>
+					<to>fossil_fuel_subsidies_as_proportion_of_GDP</to>
+				</connector>
+				<text_box uid="247" x="6665" y="1599.02" width="260" height="58">Subsidies are all zero by default!</text_box>
+				<aux font_style="italic" font_weight="bold" x="6509.14" y="886.92" name="total yearly concrete use"/>
+				<aux font_style="italic" font_weight="bold" x="6353.8" y="1027.65" name="HANPP from harvest or destruction"/>
+				<aux font_style="italic" font_weight="bold" x="6327.62" y="1001.2" name="crop residue litter"/>
+				<aux x="6267.32" y="904.92" name="Carbon to dry biomass"/>
+				<aux x="6260.53" y="849.671" name="Dry to wet biomass"/>
+				<aux x="6384.62" y="914.157" name="Biomass footprint"/>
+				<connector uid="248" angle="74.8051">
+					<from>HANPP_from_harvest_or_destruction</from>
+					<to>Biomass_footprint</to>
+				</connector>
+				<connector uid="249" angle="56.7796">
+					<from>crop_residue_litter</from>
+					<to>Biomass_footprint</to>
+				</connector>
+				<aux x="6304.96" y="904.92" name="Dry biomass\nmaterial footprint"/>
+				<aux x="6309.62" y="848.321" name="Wet biomass\nmaterial footprint"/>
+				<connector uid="250" angle="173.386">
+					<from>Biomass_footprint</from>
+					<to>Dry_biomass_material_footprint</to>
+				</connector>
+				<connector uid="251" angle="85.2907">
+					<from>Dry_biomass_material_footprint</from>
+					<to>Wet_biomass_material_footprint</to>
+				</connector>
+				<connector uid="252" angle="345.662">
+					<from>Carbon_to_dry_biomass</from>
+					<to>Dry_biomass_material_footprint</to>
+				</connector>
+				<connector uid="253" angle="1.57525">
+					<from>Dry_to_wet_biomass</from>
+					<to>Wet_biomass_material_footprint</to>
+				</connector>
+				<aux x="6509.14" y="830.852" name="Non-metallic\nmaterial footprint"/>
+				<connector uid="254" angle="82.1878">
+					<from>total_yearly_concrete_use</from>
+					<to>&quot;Non-metallic_material_footprint&quot;</to>
+				</connector>
+				<aux x="6640.24" y="840.228" name="Fossil fuel\nmaterial footprint"/>
+				<aux font_style="italic" font_weight="bold" x="6669.72" y="1070.44" name="CO2 emissions from coal"/>
+				<aux font_style="italic" font_weight="bold" x="6563.92" y="1070.44" name="CO2 emissions from gas"/>
+				<aux font_style="italic" font_weight="bold" x="6615.82" y="1070.44" name="CO2 emissions from oil"/>
+				<aux font_style="italic" font_weight="bold" x="6563.92" y="974.478" name="Primary Fossil Energy (FUEL) 3"/>
+				<aux font_style="italic" font_weight="bold" x="6623.55" y="972.925" name="Primary Fossil Energy FUEL 1"/>
+				<aux font_style="italic" font_weight="bold" x="6677.42" y="976.621" name="Primary Fossil Energy (FUEL) 2"/>
+				<aux x="6623.55" y="939.546" name="Oil ZJ to Gt(C)"/>
+				<aux x="6560.54" y="939.546" name="Coal ZJ to Gt(C)"/>
+				<aux x="6677.42" y="939.546" name="Gas ZJ to Gt(C)"/>
+				<connector uid="255" angle="42.0866">
+					<from>&quot;Primary_Fossil_Energy_(FUEL)_3&quot;</from>
+					<to>Fossil_fuel_material_footprint</to>
+				</connector>
+				<connector uid="256" angle="63.5072">
+					<from>&quot;Coal_ZJ_to_Gt(C)&quot;</from>
+					<to>Fossil_fuel_material_footprint</to>
+				</connector>
+				<connector uid="257" angle="27.0889">
+					<from>Primary_Fossil_Energy_FUEL_1</from>
+					<to>Fossil_fuel_material_footprint</to>
+				</connector>
+				<connector uid="258" angle="80.4638">
+					<from>&quot;Oil_ZJ_to_Gt(C)&quot;</from>
+					<to>Fossil_fuel_material_footprint</to>
+				</connector>
+				<connector uid="259" angle="95.2842">
+					<from>&quot;Gas_ZJ_to_Gt(C)&quot;</from>
+					<to>Fossil_fuel_material_footprint</to>
+				</connector>
+				<connector uid="260" angle="33.836">
+					<from>&quot;Primary_Fossil_Energy_(FUEL)_2&quot;</from>
+					<to>Fossil_fuel_material_footprint</to>
+				</connector>
+				<aux x="6477.89" y="764.165" name="Total material\nfootprint"/>
+				<connector uid="262" angle="97.3247">
+					<from>&quot;Non-metallic_material_footprint&quot;</from>
+					<to>Total_material_footprint</to>
+				</connector>
+				<connector uid="263" angle="154.897">
+					<from>Fossil_fuel_material_footprint</from>
+					<to>Total_material_footprint</to>
+				</connector>
+				<aux x="6393.05" y="830.852" name="Biomass\nmaterial footprint"/>
+				<aux x="6340.76" y="803.77" name="GtC to Gt"/>
+				<connector uid="264" angle="67.6377">
+					<from>Biomass_footprint</from>
+					<to>Biomass_material_footprint</to>
+				</connector>
+				<connector uid="265" angle="354.19">
+					<from>GtC_to_Gt</from>
+					<to>Biomass_material_footprint</to>
+				</connector>
+				<connector uid="266" angle="67.7849">
+					<from>Biomass_material_footprint</from>
+					<to>Total_material_footprint</to>
+				</connector>
+				<aux x="6452.58" y="830.852" name="Mtonne to Gt"/>
+				<connector uid="267" angle="8.52441">
+					<from>Mtonne_to_Gt</from>
+					<to>&quot;Non-metallic_material_footprint&quot;</to>
+				</connector>
+				<aux x="6483.97" y="719.185" name="SDG 12"/>
+				<stacked_container uid="269" x="6415.46" y="417.871" width="238.693" height="250.332">
+					<graph width="238.693" height="250.332" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
+						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
+							<entity name="SDG_12[*]"/>
+						</plot>
+						<plot color="red" isee:keep_zero_visible="true" pen_width="1" index="1" show_y_axis="true">
+							<entity name='"12_green"'/>
+						</plot>
+						<plot color="#008F44" isee:keep_zero_visible="true" pen_width="1" index="2" show_y_axis="true">
+							<entity name='"12_yellow"'/>
+						</plot>
+					</graph>
+				</stacked_container>
+				<connector uid="270" angle="93.0447">
+					<from>Total_material_footprint</from>
+					<to>SDG_12</to>
+				</connector>
+				<aux x="6605.55" y="775.498" name="12 green"/>
+				<aux x="6605.55" y="723.528" name="12 yellow"/>
 				<alias color="blue" background="white" font_style="italic" uid="50" x="153.199" y="1321.53" width="18" height="18">
 					<shape type="circle" radius="18"/>
 					<of>&quot;unit_bc$/Mp_to_c$/p&quot;</of>
@@ -9002,17 +9740,23 @@ Similarly, the concentration in cities (again global) has decreased from 37 to 2
 					<shape type="circle" radius="18"/>
 					<of>unit_percent</of>
 				</alias>
-				<alias font_style="italic" uid="192" x="5409.62" y="1121.18" width="18" height="18">
+				<alias font_style="italic" uid="192" x="5788.25" y="1554.59" width="18" height="18">
 					<of>s_calibration</of>
 				</alias>
-				<alias font_style="italic" label_side="bottom" uid="193" x="5217.78" y="1094.05" width="18" height="18">
+				<alias font_style="italic" label_side="bottom" uid="193" x="5591.76" y="1577.37" width="18" height="18">
 					<of>&quot;total_income_in_2021c$&quot;</of>
 				</alias>
-				<alias font_style="italic" uid="197" x="5379.21" y="1012.47" width="18" height="18">
+				<alias font_style="italic" uid="197" x="5727.33" y="981.678" width="18" height="18">
 					<of>Gini</of>
 				</alias>
-				<alias font_style="italic" uid="203" x="5722.85" y="1044.7" width="18" height="18">
+				<alias font_style="italic" uid="203" x="6088.97" y="1039.37" width="18" height="18">
 					<of>SDG_11</of>
+				</alias>
+				<alias font_style="italic" uid="229" x="3841.33" y="887.374" width="18" height="18">
+					<of>unit_percent</of>
+				</alias>
+				<alias font_style="italic" font_weight="bold" uid="238" x="6714.62" y="1346.21" width="18" height="18">
+					<of>&quot;Real_GDP_in_2021c$&quot;</of>
 				</alias>
 			</view>
 		</views>

@@ -648,6 +648,8 @@ This isn&apos;t in the uncertainty analysis b/c it needs to be integrated with t
 				<connect2 to="Terrestrial_Carbon_Balance.crop_production_1" from="Crop.crop_production"/>
 				<connect to="cropland_soil_carbon.crop_residue_litter" from="Crop.crop_residue_litter"/>
 				<connect2 to="cropland_soil_carbon.crop_residue_litter" from="Crop.crop_residue_litter"/>
+				<connect to="Income_Inequality.crop_residue_litter" from="Crop.crop_residue_litter"/>
+				<connect2 to="Income_Inequality.crop_residue_litter" from="Crop.crop_residue_litter"/>
 				<connect to="Cropland_Carbon_Balance.crop_residue_other_use_1" from="Crop.crop_residue_other_use"/>
 				<connect2 to="Cropland_Carbon_Balance.crop_residue_other_use_1" from="Crop.crop_residue_other_use"/>
 				<connect to="Terrestrial_Carbon_Balance.crop_residue_other_use" from="Crop.crop_residue_other_use"/>
@@ -1026,6 +1028,8 @@ Corresponding author: Axel Eriksson, ax3635er-s@student.lu.se or j.axel.e.erikss
 				<connect2 to="Income_Inequality.HANPP_as_fraction_of_Holocene_net_primary_production_Boundary_value" from="Biosphere_Indicators.HANPP_as_fraction_of_Holocene_net_primary_production_Boundary_value"/>
 				<connect to="Income_Inequality.HANPP_as_fraction_of_Holocene_net_primary_production_High_risk_boundary_value" from="Biosphere_Indicators.HANPP_as_fraction_of_Holocene_net_primary_production_High_risk_boundary_value"/>
 				<connect2 to="Income_Inequality.HANPP_as_fraction_of_Holocene_net_primary_production_High_risk_boundary_value" from="Biosphere_Indicators.HANPP_as_fraction_of_Holocene_net_primary_production_High_risk_boundary_value"/>
+				<connect to="Income_Inequality.HANPP_from_harvest_or_destruction" from="Biosphere_Indicators.HANPP_from_harvest_or_destruction"/>
+				<connect2 to="Income_Inequality.HANPP_from_harvest_or_destruction" from="Biosphere_Indicators.HANPP_from_harvest_or_destruction"/>
 				<connect to="Income_Inequality.Maximum_amount_of_consumptive_blue_water_use" from="Biosphere_Indicators.Maximum_amount_of_consumptive_blue_water_use"/>
 				<connect2 to="Income_Inequality.Maximum_amount_of_consumptive_blue_water_use" from="Biosphere_Indicators.Maximum_amount_of_consumptive_blue_water_use"/>
 				<connect to="Income_Inequality.Maximum_amount_of_consumptive_blue_water_use_Boundary_value" from="Biosphere_Indicators.Maximum_amount_of_consumptive_blue_water_use_Boundary_value"/>
@@ -1108,7 +1112,7 @@ Corresponding author: Axel Eriksson, ax3635er-s@student.lu.se or j.axel.e.erikss
 				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
 				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="770" page_height="559" isee:page_cols="5" isee:page_rows="2" zoom="80" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="824" page_height="577" isee:page_cols="5" isee:page_rows="2" zoom="80" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
 					<stock color="blue" background="white" font_color="blue" font_size="12.51pt" label_side="top">
 						<shape type="rectangle" width="45" height="35"/>
@@ -5381,7 +5385,7 @@ harvest_index_for_food_crops * (1 - Fraction_of_crop_production_for_energy - Fra
 				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
 				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="770" page_height="559" isee:page_cols="5" isee:page_rows="6" isee:scroll_x="699.167" isee:scroll_y="628.333" zoom="120" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="824" page_height="577" isee:page_cols="5" isee:page_rows="6" isee:scroll_x="1564.17" isee:scroll_y="805.833" zoom="120" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
 					<stock color="blue" background="white" font_color="blue" font_size="11pt" label_side="top">
 						<shape type="rectangle" width="45" height="35"/>
@@ -5480,8 +5484,8 @@ harvest_index_for_food_crops * (1 - Fraction_of_crop_production_for_energy - Fra
 					<from>UNIT_GtC_per_PCal_crop</from>
 					<to>cropland_net_primary_production</to>
 				</connector>
-				<aux x="2008.47" y="1086.84" name="crop residue other use"/>
-				<connector uid="60" angle="1.73672">
+				<aux x="2060.17" y="1091.18" name="crop residue other use"/>
+				<connector uid="60" angle="0.750285">
 					<from>crop_residue_production</from>
 					<to>crop_residue_other_use</to>
 				</connector>
@@ -5849,7 +5853,7 @@ harvest_index_for_food_crops * (1 - Fraction_of_crop_production_for_energy - Fra
 					<from>crop_residue_on_field_fraction</from>
 					<to>crop_residue_litter</to>
 				</connector>
-				<connector uid="226" angle="213.454">
+				<connector uid="226" angle="228.31">
 					<from>crop_residue_on_field_fraction</from>
 					<to>crop_residue_other_use</to>
 				</connector>
@@ -5858,22 +5862,22 @@ harvest_index_for_food_crops * (1 - Fraction_of_crop_production_for_energy - Fra
 					<to>crop_residue_on_field_init_fraction</to>
 				</connector>
 				<aux font_style="italic" font_weight="bold" x="2527.43" y="603.401" name="sustainable farming policy"/>
-				<aux x="2494.17" y="732.829" name="sustainable farming fraction"/>
-				<connector uid="231" angle="268.086">
+				<aux x="2466.19" y="727.5" name="sustainable farming fraction"/>
+				<connector uid="231" angle="256.233">
 					<from>sustainable_farming_policy</from>
 					<to>sustainable_farming_fraction</to>
 				</connector>
 				<aux x="2406.19" y="641.402" name="historical sustainable farming fraction"/>
-				<connector uid="232" angle="313.899">
+				<connector uid="232" angle="304.872">
 					<from>historical_sustainable_farming_fraction</from>
 					<to>sustainable_farming_fraction</to>
 				</connector>
 				<aux font_style="italic" font_weight="bold" x="2448.19" y="573.059" name="start year"/>
-				<connector uid="233" angle="286.055">
+				<connector uid="233" angle="276.648">
 					<from>start_year</from>
 					<to>sustainable_farming_fraction</to>
 				</connector>
-				<connector uid="234" angle="222.802">
+				<connector uid="234" angle="227.231">
 					<from>sustainable_farming_fraction</from>
 					<to>crop_residue_on_field_init_fraction</to>
 				</connector>
@@ -5886,7 +5890,7 @@ harvest_index_for_food_crops * (1 - Fraction_of_crop_production_for_energy - Fra
 					<from>crop_residue_litter</from>
 					<to>Residue_coverage</to>
 				</connector>
-				<connector uid="239" angle="174.843">
+				<connector uid="239" angle="177.015">
 					<from>sustainable_farming_fraction</from>
 					<to>Residue_coverage</to>
 				</connector>
@@ -5910,7 +5914,7 @@ harvest_index_for_food_crops * (1 - Fraction_of_crop_production_for_energy - Fra
 					</from>
 					<to>Residue_coverage</to>
 				</connector>
-				<connector uid="246" angle="164.815">
+				<connector uid="246" angle="170.524">
 					<from>
 						<alias uid="241"/>
 					</from>
@@ -5945,7 +5949,7 @@ harvest_index_for_food_crops * (1 - Fraction_of_crop_production_for_energy - Fra
 					<to>Residue_coverage</to>
 				</connector>
 				<aux font_style="italic" font_weight="bold" x="2603.65" y="706.045" name="switch sustainable farming policy"/>
-				<connector uid="254" angle="199.138">
+				<connector uid="254" angle="188.871">
 					<from>switch_sustainable_farming_policy</from>
 					<to>sustainable_farming_fraction</to>
 				</connector>
@@ -8310,7 +8314,7 @@ https://doi.org/10.1073/pnas.0704243104 (0.0072)</doc>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>Mha</units>
 			</stock>
-			<stock name="Mature forest aboveground biomass">
+			<stock name="Mature forest aboveground biomass" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -10514,7 +10518,7 @@ Neeed to look up </doc>
 				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
 				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="1123" page_height="793" isee:page_cols="3" isee:page_rows="3" isee:scroll_x="879" isee:scroll_y="898" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="824" page_height="577" isee:page_cols="3" isee:page_rows="3" isee:scroll_x="461" isee:scroll_y="522" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
 					<stock color="blue" background="white" font_color="blue" font_size="11pt" label_side="top">
 						<shape type="rectangle" width="45" height="35"/>

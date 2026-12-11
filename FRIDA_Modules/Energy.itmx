@@ -513,6 +513,12 @@
 				<connect2 to="Efficiency_reduction_in_power_plants.switch_energy_damage" from="Climate.switch_energy_damage"/>
 				<connect to="Efficiency_reduction_in_power_plants.today" from="Climate.climate_impact_stoptime"/>
 				<connect2 to="Efficiency_reduction_in_power_plants.today" from="Climate.climate_impact_stoptime"/>
+				<connect to='Income_Inequality."Primary_Fossil_Energy_(FUEL)_2"' from='Fossil_energy."Primary_Fossil_Energy_(FUEL)_2"'/>
+				<connect2 to='Income_Inequality."Primary_Fossil_Energy_(FUEL)_2"' from='Fossil_energy."Primary_Fossil_Energy_(FUEL)_2"'/>
+				<connect to='Income_Inequality."Primary_Fossil_Energy_(FUEL)_3"' from='Fossil_energy."Primary_Fossil_Energy_(FUEL)_3"'/>
+				<connect2 to='Income_Inequality."Primary_Fossil_Energy_(FUEL)_3"' from='Fossil_energy."Primary_Fossil_Energy_(FUEL)_3"'/>
+				<connect to="Income_Inequality.Primary_Fossil_Energy_FUEL_1" from="Fossil_energy.Primary_Fossil_Energy_FUEL_1"/>
+				<connect2 to="Income_Inequality.Primary_Fossil_Energy_FUEL_1" from="Fossil_energy.Primary_Fossil_Energy_FUEL_1"/>
 				<connect to="Finance.stranded_capital" from="Fossil_energy.stranded_capital"/>
 				<connect2 to="Finance.stranded_capital" from="Fossil_energy.stranded_capital"/>
 				<connect to="Fossil_energy.Investments_in_Fossil_Energy_Capital_oil_and_gas" from="Energy_investments.Oil_and_Gas_Gross_Investments_in_Fossil_Energy_Capital"/>
@@ -1045,7 +1051,7 @@
 				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
 				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="770" page_height="559" isee:page_cols="12" isee:page_rows="8" isee:scroll_x="344.167" zoom="120" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="824" page_height="577" isee:page_cols="12" isee:page_rows="8" isee:scroll_x="344.167" zoom="120" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
 					<stock color="blue" background="white" font_color="blue" font_size="9pt" label_side="top">
 						<shape type="rectangle" width="45" height="35"/>
@@ -6188,8 +6194,14 @@ https://en.wikipedia.org/wiki/Proportional%E2%80%93integral%E2%80%93derivative_c
 				<format scale_by="auto"/>
 				<connect to="Energy_supply.average_conversion_efficiency_of_fossil_fuels_to_secondary_fossil_energy" from="Fossil_energy.conversion_efficiency_of_fossil_fuels_to_secondary_fossil_energy"/>
 				<connect2 to="average_conversion_efficiency_of_fossil_fuels_to_secondary_fossil_energy" from="Fossil_energy.conversion_efficiency_of_fossil_fuels_to_secondary_fossil_energy"/>
+				<connect to='Income_Inequality."Primary_Fossil_Energy_(FUEL)_2"' from='Fossil_energy."Primary_Fossil_Energy_(FUEL)_2"'/>
+				<connect2 to='Income_Inequality."Primary_Fossil_Energy_(FUEL)_2"' from='Fossil_energy."Primary_Fossil_Energy_(FUEL)_2"'/>
+				<connect to='Income_Inequality."Primary_Fossil_Energy_(FUEL)_3"' from='Fossil_energy."Primary_Fossil_Energy_(FUEL)_3"'/>
+				<connect2 to='Income_Inequality."Primary_Fossil_Energy_(FUEL)_3"' from='Fossil_energy."Primary_Fossil_Energy_(FUEL)_3"'/>
 				<connect to='Energy_supply."Primary_Fossil_Energy_(FUEL)"' from="Fossil_energy.Primary_Fossil_Energy_FUEL"/>
 				<connect2 to='"Primary_Fossil_Energy_(FUEL)"' from="Fossil_energy.Primary_Fossil_Energy_FUEL"/>
+				<connect to="Income_Inequality.Primary_Fossil_Energy_FUEL_1" from="Fossil_energy.Primary_Fossil_Energy_FUEL_1"/>
+				<connect2 to="Income_Inequality.Primary_Fossil_Energy_FUEL_1" from="Fossil_energy.Primary_Fossil_Energy_FUEL_1"/>
 				<connect to="Energy_supply.Secondary_Fossil_Energy_Output" from="Fossil_energy.Secondary_Fossil_Energy_Output"/>
 				<connect2 to="Secondary_Fossil_Energy_Output" from="Fossil_energy.Secondary_Fossil_Energy_Output"/>
 				<connect to="Finance.stranded_capital" from="Fossil_energy.stranded_capital"/>
@@ -6771,7 +6783,7 @@ Arbitrary unit of energy used to calculate the differentials of cost to produce 
 				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
 				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="770" page_height="559" isee:page_cols="2" isee:page_rows="2" isee:scroll_x="482" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="824" page_height="577" isee:page_cols="2" isee:page_rows="2" isee:scroll_x="43" isee:scroll_y="138" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
 					<stock color="blue" background="white" font_color="blue" font_size="11pt" label_side="top">
 						<shape type="rectangle" width="45" height="35"/>
@@ -8010,14 +8022,14 @@ ELSE
 				<eqn>Secondary_Fossil_Energy_Output/(Primary_Fossil_Energy_FUEL*UNIT_zJ_to_TWh)</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Primary Fossil Energy (FUEL) 3" access="input">
+			<aux name="Primary Fossil Energy (FUEL) 3" access="output" throughput="true" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>zJ/Year</units>
 			</aux>
-			<aux name="Primary Fossil Energy (FUEL) 2" access="input">
+			<aux name="Primary Fossil Energy (FUEL) 2" access="output" throughput="true" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -8035,7 +8047,7 @@ Primary_Fossil_Energy_FUEL_1+
 &quot;Primary_Fossil_Energy_(FUEL)_2&quot;</eqn>
 				<units>zJ/Year</units>
 			</aux>
-			<aux name="Primary Fossil Energy FUEL 1" access="input">
+			<aux name="Primary Fossil Energy FUEL 1" access="output" throughput="true" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -8130,7 +8142,7 @@ Primary_Fossil_Energy_FUEL_1+
 				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
 				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="1097" page_height="767" isee:page_cols="4" isee:page_rows="4" zoom="140" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="824" page_height="577" isee:page_cols="4" isee:page_rows="4" isee:scroll_y="108.571" zoom="140" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
 					<stock color="blue" background="white" font_color="blue" font_size="11pt" label_side="top">
 						<shape type="rectangle" width="45" height="35"/>
@@ -8383,12 +8395,12 @@ Primary_Fossil_Energy_FUEL_1+
 						</plot>
 					</graph>
 				</stacked_container>
-				<aux font_style="italic" font_weight="bold" x="330" y="295.5" name="Primary Fossil Energy FUEL 1"/>
-				<connector uid="108" angle="283.742" isee:autocreated="true">
+				<aux font_style="italic" font_weight="bold" x="308" y="294.864" name="Primary Fossil Energy FUEL 1"/>
+				<connector uid="108" angle="272.703" isee:autocreated="true">
 					<from>Fossil_energy_oil</from>
 					<to>Primary_Fossil_Energy_FUEL_1</to>
 				</connector>
-				<connector uid="109" angle="290.376">
+				<connector uid="109" angle="286.855">
 					<from>Primary_Fossil_Energy_FUEL_1</from>
 					<to>Primary_Fossil_Energy_FUEL</to>
 				</connector>

@@ -670,10 +670,16 @@ Carbon" url="/Users/samuel/Desktop/MA/Git/FRIDA/FRIDA_Modules/Ocean.itmx">
 				<connect2 to="CCS.CO2_emissions_from_burning_biofuels" from="Emissions.CO2_emissions_from_burning_biofuels"/>
 				<connect to="CCS.CO2_emissions_from_coal" from="Emissions.CO2_emissions_from_coal"/>
 				<connect2 to="CCS.CO2_emissions_from_coal" from="Emissions.CO2_emissions_from_coal"/>
+				<connect to="Income_Inequality.CO2_emissions_from_coal" from="Emissions.CO2_emissions_from_coal"/>
+				<connect2 to="Income_Inequality.CO2_emissions_from_coal" from="Emissions.CO2_emissions_from_coal"/>
 				<connect to="CCS.CO2_emissions_from_gas" from="Emissions.CO2_emissions_from_gas"/>
 				<connect2 to="CCS.CO2_emissions_from_gas" from="Emissions.CO2_emissions_from_gas"/>
+				<connect to="Income_Inequality.CO2_emissions_from_gas" from="Emissions.CO2_emissions_from_gas"/>
+				<connect2 to="Income_Inequality.CO2_emissions_from_gas" from="Emissions.CO2_emissions_from_gas"/>
 				<connect to="CCS.CO2_emissions_from_oil" from="Emissions.CO2_emissions_from_oil"/>
 				<connect2 to="CCS.CO2_emissions_from_oil" from="Emissions.CO2_emissions_from_oil"/>
+				<connect to="Income_Inequality.CO2_emissions_from_oil" from="Emissions.CO2_emissions_from_oil"/>
+				<connect2 to="Income_Inequality.CO2_emissions_from_oil" from="Emissions.CO2_emissions_from_oil"/>
 				<connect to="Bio_fuel_energy.coupling_factor_of_fossil_fuels_and_CH4_emissions" from="Emissions.coupling_factor_of_fossil_fuels_and_CH4_emissions"/>
 				<connect2 to="Bio_fuel_energy.coupling_factor_of_fossil_fuels_and_CH4_emissions" from="Emissions.coupling_factor_of_fossil_fuels_and_CH4_emissions"/>
 				<connect to="Fossil_energy_coal.coupling_factor_of_fossil_fuels_and_CH4_emissions" from="Emissions.coupling_factor_of_fossil_fuels_and_CH4_emissions"/>
@@ -736,6 +742,8 @@ Carbon" url="/Users/samuel/Desktop/MA/Git/FRIDA/FRIDA_Modules/Ocean.itmx">
 				<connect2 to='CO2_Forcing."Total_CO2_Emissions_without_land-use"' from="Emissions.Total_CO2_Emissions"/>
 				<connect to="Coastal_sea_level_rise.Total_CO2_Emissions" from="Emissions.Total_CO2_Emissions"/>
 				<connect2 to="Coastal_sea_level_rise.Total_CO2_Emissions" from="Emissions.Total_CO2_Emissions"/>
+				<connect to="Income_Inequality.Total_CO2_Emissions" from="Emissions.Total_CO2_Emissions"/>
+				<connect2 to="Income_Inequality.Total_CO2_Emissions" from="Emissions.Total_CO2_Emissions"/>
 				<connect to="N2O_Forcing.Total_N2O_Emissions" from="Emissions.Total_N2O_Emissions"/>
 				<connect2 to="N2O_Forcing.Total_N2O_Emissions" from="Emissions.Total_N2O_Emissions"/>
 				<connect to="CH4_Forcing.Total_NOx_emissions" from="Emissions.Total_NOx_Emissions"/>
