@@ -19,7 +19,7 @@
 		<dim name="ClimateCase" size="100"/>
 		<dim name="Run" size="1"/>
 	</dimensions>
-	<isee:prefs saved_runs="10" keep="false" show_module_prefix="true" live_update_on_drag="false" show_restore_buttons="false" layer="model" isee:design="Deluxe Prev-Next Blue Green Pastel" isee:design_custom="false" interface_secure_mode="true" interface_scale_ui="true" interface_max_page_width="10000" interface_max_page_height="10000" interface_min_page_width="0" interface_min_page_height="0" rifp="true">
+	<isee:prefs saved_runs="10" keep="false" show_module_prefix="true" live_update_on_drag="true" show_restore_buttons="false" layer="model" isee:design="Deluxe Prev-Next Blue Green Pastel" isee:design_custom="false" interface_secure_mode="true" interface_scale_ui="true" interface_max_page_width="10000" interface_max_page_height="10000" interface_min_page_width="0" interface_min_page_height="0" rifp="true">
 		<isee:tag_styles>
 			<isee:tag_style tag="Assumption"/>
 			<isee:tag_style tag="Calibrated Output"/>
@@ -52,7 +52,7 @@
 		<isee:time_format name="Builtin" type="adaptive"/>
 	</isee:time_formats>
 	<isee:number_format_extenders/>
-	<default_format scale_by="1"/>
+	<default_format/>
 	<model_units>
 		<unit name="Gh">
 			<eqn>Giga*h</eqn>
@@ -230,10 +230,22 @@
 			<alias>dmnl</alias>
 			<alias>unitless</alias>
 		</unit>
+		<unit name="G">
+			<eqn>Giga</eqn>
+		</unit>
+		<unit name="GtCO2">
+			<eqn>Giga*tCO2</eqn>
+		</unit>
+		<unit name="GtCH4">
+			<eqn>Giga*tCH4</eqn>
+		</unit>
+		<unit name="GtN2O">
+			<eqn>Giga*tN2O</eqn>
+		</unit>
 	</model_units>
 	<model name="Sea_Level">
 		<variables>
-			<aux name="Total global\nsea level\nanomaly" access="output">
+			<aux name="Total global\nsea level\nanomaly" ai_state="B" access="output">
 				<doc>${Calibrated Output,Explanatory Variable}
 Total global sea-level rise with reference to 1993.
 
@@ -245,7 +257,7 @@ For a python version of the code and all references see: https://github.com/lnnr
 				<eqn>Sea_level_anomaly_from_thermal_expansion+Sea_level_anomaly_from_Greenland_Ice_Sheet+Sea_level_anomaly_from_Antarctic_Ice_Sheet+Sea_level_anomaly_from_mountain_glaciers+Sea_level_anomaly_from_LWS</eqn>
 				<units>metre</units>
 			</aux>
-			<stock name="Sea level anomaly from GrIS SMB">
+			<stock name="Sea level anomaly from GrIS SMB" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -253,7 +265,7 @@ For a python version of the code and all references see: https://github.com/lnnr
 				<inflow>yearly_SLR_from_GrIS_SMB</inflow>
 				<units>metre</units>
 			</stock>
-			<flow name="yearly SLR from\nGrIS SMB">
+			<flow name="yearly SLR from\nGrIS SMB" ai_state="B">
 				<doc>Li et al. (2020): &quot;Optimal temperature overshoot profile found by limiting global sea level rise as a lower-cost climate target&quot;, Science Advances, 6, eaaw9490
 
 Fettweis et al. (2013): &quot;Estimating the Greenland ice sheet surface mass balance contribution to future sea level rise using the regional atmospheric climate model MAR&quot;, The Cryosphere, 7, 469â€“489</doc>
@@ -265,7 +277,7 @@ ELSE
 nu_GrIS_SMB *UNIT_Kelvin *  (T_anomaly_for_SLR/UNIT_Kelvin)^phi_GrIS_SMB * SQRT(1.0 - Sea_level_anomaly_from_GrIS_SMB/maximum_GrIS_sea_level_contribution)</eqn>
 				<units>metre/Year</units>
 			</flow>
-			<aux name="Sea level anomaly from\nAntarctic Ice Sheet" access="output" isee:autocreated="true">
+			<aux name="Sea level anomaly from\nAntarctic Ice Sheet" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Calibrated Output,Explanatory Variable}
 Based on the BRICKv0.3 implementation (Wong et al., 2017), using the DAIS model (Shaffer, 2014).
 
@@ -278,7 +290,7 @@ Wong, T. E., Bakker, A. M. R., Ruckert, K., Applegate, P., Slangen, A. B. A., an
 				<eqn>AntIS_max_contribution_to_sea_level_anomaly * (1.0 - AntIS_Volume/Initial_AntIS_Volume[selected_climate_case_2]) + initial_sea_level_anomaly_from_AntIS[selected_climate_case_2]</eqn>
 				<units>metre</units>
 			</aux>
-			<stock name="Sea level anomaly from mountain glaciers" access="output" isee:autocreated="true">
+			<stock name="Sea level anomaly from mountain glaciers" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Calibrated Output,Explanatory Variable}
 The uncertainty of the temperature input will lead to uncertainties in this component that already cover the given IPCC uncertainty range for this SLR component. Hence none of the input parameters is a calibration parameter.
 
@@ -295,7 +307,7 @@ Wigley and Raper (2005): &quot;Extended scenarios for glacier melt due to anthro
 				<inflow>yearly_SLR_from_mountain_glaciers</inflow>
 				<units>metre</units>
 			</stock>
-			<flow name="yearly SLR from mountain glaciers">
+			<flow name="yearly SLR from mountain glaciers" ai_state="B">
 				<doc>The uncertainty of the temperature input will lead to uncertainties in this component that already cover the given IPCC uncertainty range for this SLR component. Hence none of the input parameters is a calibration parameter.
 
 
@@ -310,7 +322,7 @@ Wigley and Raper (2005): &quot;Extended scenarios for glacier melt due to anthro
 				<eqn>MG_Tdep_rate * (UNIT_Kelvin *(MAX(0, T_anomaly_for_SLR)/UNIT_Kelvin)^MG_temperature_nonlinearity) * (1 - Sea_level_anomaly_from_mountain_glaciers/MG_max_sea_level_anomaly)^MG_volume_nonlinearity</eqn>
 				<units>metre/Year</units>
 			</flow>
-			<aux name="T anomaly for SLR">
+			<aux name="T anomaly for SLR" ai_state="B">
 				<doc>Assuming that T anomaly between 1750 and 1850 is the same.</doc>
 				<dimensions>
 					<dim name="Run"/>
@@ -318,32 +330,32 @@ Wigley and Raper (2005): &quot;Extended scenarios for glacier melt due to anthro
 				<eqn>UNIT_Celsius_to_Kelvin* Surface_Temperature_Anomaly</eqn>
 				<units>K</units>
 			</aux>
-			<aux name="MG Tdep rate min">
+			<aux name="MG Tdep rate min" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>0.0004</eqn>
 				<units>metre/year/K</units>
 			</aux>
-			<aux name="MG max sea level anomaly">
+			<aux name="MG max sea level anomaly" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>0.41</eqn>
 				<units>metre</units>
 			</aux>
-			<aux name="MG volume\nnonlinearity">
+			<aux name="MG volume\nnonlinearity" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>1.646</eqn>
 				<units>dmnl</units>
 			</aux>
-			<flow name="yearly thermosteric\nsea level rise">
+			<flow name="yearly thermosteric\nsea level rise" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>energy_input_to_SLR_conversion_factor*yearly_ocean_energy_input</eqn>
 				<units>metre/Year</units>
 			</flow>
-			<stock name="Sea level anomaly from thermal expansion" access="output" isee:autocreated="true">
+			<stock name="Sea level anomaly from thermal expansion" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Calibrated Output,Explanatory Variable}
 </doc>
 				<dimensions>
@@ -353,7 +365,7 @@ Wigley and Raper (2005): &quot;Extended scenarios for glacier melt due to anthro
 				<inflow>yearly_thermosteric_sea_level_rise</inflow>
 				<units>metre</units>
 			</stock>
-			<aux name="energy input to SLR\nconversion factor min">
+			<aux name="energy input to SLR\nconversion factor min" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 Kuhlbrodt, T., and Gregory, J. M. (2012), Ocean heat uptake and its consequences for the magnitude of sea level rise and climate change, Geophys. Res. Lett., 39, L18608, doi:10.1029/2012GL052952.
 
@@ -364,7 +376,7 @@ Meyssignac et al. (2019): Measuring Global Ocean Heat Content to Estimate the Ea
 				<eqn>0.1</eqn>
 				<units>metre / YJ</units>
 			</aux>
-			<aux name="net downward\nradiative flux">
+			<aux name="net downward\nradiative flux" ai_state="B">
 				<doc>This is equivalent to Eq. (7) in Cummings et al. (2020, https://doi.org/10.1175/JCLI-D-19-0589.1) and Eq. (10) in the FaIR2.0.0 model description paper (Leach et al., 2021, https://doi.org/10.5194/gmd-14-3007-2021)
 
 N = -k1T1 + (1-epsilon)*k3*(T2-T3)</doc>
@@ -375,38 +387,38 @@ N = -k1T1 + (1-epsilon)*k3*(T2-T3)</doc>
 +Heat_Capacity_of_Deep_Ocean[selected_climate_case[Run]]*Change_in_Deep_Ocean_Temperature)</eqn>
 				<units>W/metre^2</units>
 			</aux>
-			<aux name="UNIT seconds per year">
+			<aux name="UNIT seconds per year" ai_state="B">
 				<doc>${Unit}
 </doc>
 				<eqn>31557600</eqn>
 				<units>s/year</units>
 			</aux>
-			<aux name="yearly ocean\nenergy input">
+			<aux name="yearly ocean\nenergy input" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>net_downward_radiative_flux*earth_surface_area*UNIT_seconds_per_year*UNIT_Watt_to_Joule*UNIT_Joule_to_YJ</eqn>
 				<units>YJ/year</units>
 			</aux>
-			<aux name="earth surface area">
+			<aux name="earth surface area" ai_state="B">
 				<doc>${External Parameter}
 </doc>
 				<eqn>510072000000000</eqn>
 				<units>metre * metre</units>
 			</aux>
-			<aux name="UNIT Watt to Joule">
+			<aux name="UNIT Watt to Joule" ai_state="B">
 				<doc>${Unit}
 </doc>
 				<eqn>1</eqn>
 				<units>J/W/s</units>
 			</aux>
-			<aux name="UNIT Joule to YJ">
+			<aux name="UNIT Joule to YJ" ai_state="B">
 				<doc>${Unit}
 </doc>
 				<eqn>1e-24</eqn>
 				<units>YJ / J</units>
 			</aux>
-			<aux name="Sea level anomaly from\nGreenland Ice Sheet" access="output" isee:autocreated="true">
+			<aux name="Sea level anomaly from\nGreenland Ice Sheet" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Calibrated Output,Explanatory Variable}
 Based on MAGICC6 model, reference:
 
@@ -417,7 +429,7 @@ Nauels et al. (2017): &quot;Synthesizing long-term sea level rise projections â€
 				<eqn>Sea_level_anomaly_from_GrIS_SMB+Sea_level_anomaly_from_GrIS_DIS</eqn>
 				<units>metre</units>
 			</aux>
-			<aux name="nu GrIS SMB">
+			<aux name="nu GrIS SMB" ai_state="B">
 				<doc>${}
 </doc>
 				<dimensions>
@@ -426,25 +438,25 @@ Nauels et al. (2017): &quot;Synthesizing long-term sea level rise projections â€
 				<eqn>nu_GrIS_SMB_min + scale_factor_Greenland_ice_sheet[Run] * (nu_GrIS_SMB_max-nu_GrIS_SMB_min)</eqn>
 				<units>metre/K/Year</units>
 			</aux>
-			<aux name="phi GrIS SMB">
+			<aux name="phi GrIS SMB" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>2</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="maximum GrIS sea level contribution">
+			<aux name="maximum GrIS sea level contribution" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>7.36</eqn>
 				<units>metre</units>
 			</aux>
-			<aux name="UNIT Kelvin">
+			<aux name="UNIT Kelvin" ai_state="B">
 				<doc>${Unit}
 </doc>
 				<eqn>1</eqn>
 				<units>K</units>
 			</aux>
-			<stock name="Sea level anomaly from GrIS DIS">
+			<stock name="Sea level anomaly from GrIS DIS" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -452,13 +464,13 @@ Nauels et al. (2017): &quot;Synthesizing long-term sea level rise projections â€
 				<inflow>yearly_SLR_from_GrIS_DIS</inflow>
 				<units>metre</units>
 			</stock>
-			<aux name="GrIS outlet max">
+			<aux name="GrIS outlet max" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>0.42</eqn>
 				<units>metre</units>
 			</aux>
-			<aux name="rho GrIS SID">
+			<aux name="rho GrIS SID" ai_state="B">
 				<doc>${}
 </doc>
 				<dimensions>
@@ -467,82 +479,82 @@ Nauels et al. (2017): &quot;Synthesizing long-term sea level rise projections â€
 				<eqn>rho_GrIS_SID_min + scale_factor_Greenland_ice_sheet[Run] * (rho_GrIS_SID_max-rho_GrIS_SID_min)</eqn>
 				<units>1/year</units>
 			</aux>
-			<aux name="epsilon GrIS SID">
+			<aux name="epsilon GrIS SID" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>0.39</eqn>
 				<units>1/K</units>
 			</aux>
-			<aux name="density water">
+			<aux name="density water" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>1030</eqn>
 				<units>kg / m^3</units>
 			</aux>
-			<aux name="density ice">
+			<aux name="density ice" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>917</eqn>
 				<units>kg / m^3</units>
 			</aux>
-			<aux name="density rock">
+			<aux name="density rock" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>4000</eqn>
 				<units>kg / m^3</units>
 			</aux>
-			<aux name="T freezing seawater">
+			<aux name="T freezing seawater" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>-1.8</eqn>
 				<units>Celsius</units>
 			</aux>
-			<aux name="reference AntIS radius">
+			<aux name="reference AntIS radius" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>1864000</eqn>
 				<units>metre</units>
 			</aux>
-			<aux name="modern AntOcean\nsubsurface T">
+			<aux name="modern AntOcean\nsubsurface T" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>0.72</eqn>
 				<units>Celsius</units>
 			</aux>
-			<aux name="AntIS epsilon1">
+			<aux name="AntIS epsilon1" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>density_ice/(density_rock-density_ice)</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="AntIS epsilon2">
+			<aux name="AntIS epsilon2" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>density_water/(density_rock-density_ice)</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="T to TAnt c1">
+			<aux name="T to TAnt c1" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>14.279</eqn>
 				<units>K</units>
 			</aux>
-			<aux name="T to TAnt c2">
+			<aux name="T to TAnt c2" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>0.774</eqn>
 				<units>K/Celsius</units>
 			</aux>
-			<aux name="Antarctic air temperature">
+			<aux name="Antarctic air temperature" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(T_anomaly_for_SLR-T_to_TAnt_c1)/T_to_TAnt_c2</eqn>
 				<units>Celsius</units>
 			</aux>
-			<aux name="Antarctic subsurface\nocean temperature">
+			<aux name="Antarctic subsurface\nocean temperature" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -553,39 +565,39 @@ Nauels et al. (2017): &quot;Synthesizing long-term sea level rise projections â€
 (1.0 + EXP( -T_anomaly_for_SLR+(T_freezing_seawater-AntOcean_T_conversion_param_b) / AntOcean_T_conversion_param_a))</eqn>
 				<units>Celsius</units>
 			</aux>
-			<aux name="AntOcean T\nconversion param a">
+			<aux name="AntOcean T\nconversion param a" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>AntOcean_T_conversion_param_a_min + scale_factor_Antarctic_ice_sheet[Run]*(AntOcean_T_conversion_param_a_max-AntOcean_T_conversion_param_a_min)</eqn>
 				<units>Celsius / K</units>
 			</aux>
-			<aux name="AntOcean T conversion param b">
+			<aux name="AntOcean T conversion param b" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>0.5</eqn>
 				<units>Celsius</units>
 			</aux>
-			<aux name="AntIS param h0">
+			<aux name="AntIS param h0" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>AntIS_param_h0_min+scale_factor_Antarctic_ice_sheet[Run]*(AntIS_param_h0_max-AntIS_param_h0_min)</eqn>
 				<units>metre</units>
 			</aux>
-			<aux name="AntIS param mu">
+			<aux name="AntIS param mu" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>8.7</eqn>
 				<units>metre</units>
 			</aux>
-			<aux name="AntIS param nu">
+			<aux name="AntIS param nu" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>0.012</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="AntIS param P0">
+			<aux name="AntIS param P0" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 P0 is the (ice equivalent) precipitation at 0 â—¦C
 
@@ -593,19 +605,19 @@ Shaffer (2014)</doc>
 				<eqn>0.35</eqn>
 				<units>metre/year</units>
 			</aux>
-			<aux name="AntIS param gamma">
+			<aux name="AntIS param gamma" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>2</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="AntIS param alpha">
+			<aux name="AntIS param alpha" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>0.5</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="AntIS param kappa">
+			<aux name="AntIS param kappa" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 Îº is chosen assuming a relationship
 between columnar water content (that increases exponentially with temperature) and precipitation
@@ -614,31 +626,31 @@ Shaffer (2014)</doc>
 				<eqn>0.04</eqn>
 				<units>1/Celsius</units>
 			</aux>
-			<aux name="AntIS param f0">
+			<aux name="AntIS param f0" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>1.2</eqn>
 				<units>metre/year</units>
 			</aux>
-			<aux name="AntIS param c">
+			<aux name="AntIS param c" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>95</eqn>
 				<units>metre/Celsius</units>
 			</aux>
-			<aux name="AntIS param b0">
+			<aux name="AntIS param b0" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>775</eqn>
 				<units>metre</units>
 			</aux>
-			<aux name="AntIS param slope">
+			<aux name="AntIS param slope" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>0.0006</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="AntIS hr">
+			<aux name="AntIS hr" ai_state="B">
 				<doc>hR(Ta) is the height of the runoff line above which
 precipitation, P (Ta), is assumed to accumulate as snow and
 Î²(P ) is a rate of mass balance increase with height. Sublimation has been disregarded here
@@ -650,14 +662,14 @@ Shaffer (2014)</doc>
 				<eqn>AntIS_param_h0+AntIS_param_c*Antarctic_air_temperature</eqn>
 				<units>metre</units>
 			</aux>
-			<aux name="AntIS rc">
+			<aux name="AntIS rc" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(AntIS_param_b0-Total_global_sea_level_anomaly)/AntIS_param_slope</eqn>
 				<units>metre</units>
 			</aux>
-			<aux name="AntIS P">
+			<aux name="AntIS P" ai_state="B">
 				<doc>P (Ta), is assumed to accumulate as snow</doc>
 				<dimensions>
 					<dim name="Run"/>
@@ -665,21 +677,21 @@ Shaffer (2014)</doc>
 				<eqn>AntIS_param_P0*EXP(AntIS_param_kappa*Antarctic_air_temperature)</eqn>
 				<units>metre/year</units>
 			</aux>
-			<aux name="AntIS beta">
+			<aux name="AntIS beta" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>AntIS_param_nu*SQRT(UNIT_per_m*AntIS_P/UNIT_per_year) * UNIT_per_year</eqn>
 				<units>1/year</units>
 			</aux>
-			<aux name="AntIS rR">
+			<aux name="AntIS rR" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>AntIS_Radius-((AntIS_hr-AntIS_param_b0+AntIS_param_slope*AntIS_Radius)^2)/AntIS_param_mu</eqn>
 				<units>metre</units>
 			</aux>
-			<aux name="AntIS Btot">
+			<aux name="AntIS Btot" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -694,7 +706,7 @@ ELSE
 AntIS_P*PI*AntIS_Radius^2</eqn>
 				<units>metre^3/year</units>
 			</aux>
-			<aux name="AntIS fac">
+			<aux name="AntIS fac" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -704,7 +716,7 @@ ELSE
 AntIS_fac1</eqn>
 				<units>metre*metre</units>
 			</aux>
-			<aux name="AntIS F">
+			<aux name="AntIS F" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -714,7 +726,7 @@ ELSE
 0.0</eqn>
 				<units>metre^3/year</units>
 			</aux>
-			<aux name="AntIS ISO">
+			<aux name="AntIS ISO" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -724,56 +736,56 @@ ELSE
 0.0</eqn>
 				<units>metre^3/year</units>
 			</aux>
-			<aux name="AntIS fac1">
+			<aux name="AntIS fac1" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>PI * (1.0 + AntIS_epsilon1) * (4.0/3.0 * SQRT(AntIS_param_mu*UNIT_per_m)/UNIT_per_m * (AntIS_Radius * UNIT_per_m)^1.5/UNIT_per_m - AntIS_param_slope * AntIS_Radius^2)</eqn>
 				<units>metre*metre</units>
 			</aux>
-			<aux name="AntIS fac2">
+			<aux name="AntIS fac2" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>AntIS_fac1 - 2.0 * PI * AntIS_epsilon2 * (AntIS_param_slope*AntIS_Radius^2 - AntIS_param_b0*AntIS_Radius)</eqn>
 				<units>metre*metre</units>
 			</aux>
-			<aux name="AntIS Hw">
+			<aux name="AntIS Hw" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>AntIS_param_slope*AntIS_Radius-AntIS_param_b0+Total_global_sea_level_anomaly</eqn>
 				<units>metre</units>
 			</aux>
-			<aux name="AntIS speed">
+			<aux name="AntIS speed" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>AntIS_param_f0 * ((1.0 - AntIS_param_alpha) + AntIS_param_alpha * ((Antarctic_subsurface_ocean_temperature - T_freezing_seawater)/(modern_AntOcean_subsurface_T - T_freezing_seawater))^2) * ((AntIS_Hw*UNIT_per_m)^AntIS_param_gamma/UNIT_per_m) / ((UNIT_per_m*(AntIS_param_slope*reference_AntIS_radius - AntIS_param_b0))^(AntIS_param_gamma-1.0)/UNIT_per_m)</eqn>
 				<units>metre/year</units>
 			</aux>
-			<aux name="AntIS delta">
+			<aux name="AntIS delta" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>density_water/density_ice</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="AntIS cISO">
+			<aux name="AntIS cISO" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>2.0 * PI * AntIS_epsilon2 * (AntIS_param_slope*AntIS_rc^2 - (AntIS_param_b0/AntIS_param_slope)*AntIS_rc)</eqn>
 				<units>metre*metre</units>
 			</aux>
-			<aux name="AntIS dSL">
+			<aux name="AntIS dSL" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>UNIT_per_year * (Total_global_sea_level_anomaly - DELAY(Total_global_sea_level_anomaly, 1))</eqn>
 				<units>metre/year</units>
 			</aux>
-			<stock name="AntIS Volume">
+			<stock name="AntIS Volume" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -781,7 +793,7 @@ ELSE
 				<inflow>yearly_change_in_AntIS_Volume</inflow>
 				<units>metre^3</units>
 			</stock>
-			<stock name="AntIS Radius">
+			<stock name="AntIS Radius" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -789,27 +801,27 @@ ELSE
 				<inflow>yearly_change_in_AntIS_Radius</inflow>
 				<units>metre</units>
 			</stock>
-			<flow name="yearly change in\nAntIS Radius">
+			<flow name="yearly change in\nAntIS Radius" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(AntIS_Btot-AntIS_F+AntIS_ISO-AntIS_disintegration_volume_through_MICI)/AntIS_fac</eqn>
 				<units>metre/Year</units>
 			</flow>
-			<flow name="yearly change in\nAntIS Volume">
+			<flow name="yearly change in\nAntIS Volume" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>AntIS_Btot-AntIS_F+AntIS_ISO-AntIS_disintegration_volume_through_MICI</eqn>
 				<units>metre^3/Year</units>
 			</flow>
-			<aux name="UNIT per year">
+			<aux name="UNIT per year" ai_state="B">
 				<doc>${Unit}
 </doc>
 				<eqn>1</eqn>
 				<units>1/year</units>
 			</aux>
-			<aux name="Initial AntIS Volume">
+			<aux name="Initial AntIS Volume" ai_state="B">
 				<doc>${No Sensi,External Parameter}
 </doc>
 				<dimensions>
@@ -1117,32 +1129,32 @@ ELSE
 				</element>
 				<units>metre^3</units>
 			</aux>
-			<aux name="AntIS max\ncontribution to sea level anomaly">
+			<aux name="AntIS max\ncontribution to sea level anomaly" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>57</eqn>
 				<units>metre</units>
 			</aux>
-			<aux name="UNIT per m">
+			<aux name="UNIT per m" ai_state="B">
 				<doc>${Unit}
 </doc>
 				<eqn>1</eqn>
 				<units>1/metre</units>
 			</aux>
-			<aux name="UNIT Celsius\nto Kelvin">
+			<aux name="UNIT Celsius\nto Kelvin" ai_state="B">
 				<doc>${Unit}
 </doc>
 				<eqn>1</eqn>
 				<units>K/deg C</units>
 			</aux>
-			<aux name="selected climate case" access="output" throughput="true" isee:autocreated="true">
+			<aux name="selected climate case" ai_state="B" access="output" throughput="true" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>1</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="initial sea level\nanomaly from GrIS SMB">
+			<aux name="initial sea level\nanomaly from GrIS SMB" ai_state="B">
 				<doc>${No Sensi,External Parameter}
 </doc>
 				<dimensions>
@@ -1450,7 +1462,7 @@ ELSE
 				</element>
 				<units>metre</units>
 			</aux>
-			<aux name="initial sea level anomaly from AntIS">
+			<aux name="initial sea level anomaly from AntIS" ai_state="B">
 				<doc>${No Sensi,External Parameter}
 </doc>
 				<dimensions>
@@ -1459,7 +1471,7 @@ ELSE
 				<eqn>-0.00182</eqn>
 				<units>metre</units>
 			</aux>
-			<aux name="initial sea level\nanomaly from mountain glaciers">
+			<aux name="initial sea level\nanomaly from mountain glaciers" ai_state="B">
 				<doc>${No Sensi,External Parameter}
 </doc>
 				<dimensions>
@@ -1767,7 +1779,7 @@ ELSE
 				</element>
 				<units>metre</units>
 			</aux>
-			<aux name="initial sea level anomaly from thermal expansion">
+			<aux name="initial sea level anomaly from thermal expansion" ai_state="B">
 				<doc>${No Sensi,External Parameter}
 </doc>
 				<dimensions>
@@ -2075,20 +2087,20 @@ ELSE
 				</element>
 				<units>metre</units>
 			</aux>
-			<aux name="MG temperature\nnonlinearity">
+			<aux name="MG temperature\nnonlinearity" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>1.5</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Include MICI behaviour">
+			<aux name="Include MICI behaviour" ai_state="B">
 				<doc>${No Sensi}
 </doc>
 				<eqn>0</eqn>
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="AntIS disintegration volume\nthrough MICI">
+			<aux name="AntIS disintegration volume\nthrough MICI" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -2096,75 +2108,75 @@ ELSE
 Include_MICI_behaviour * MICI_AntIS_disintegration * Initial_AntIS_Volume[selected_climate_case_2] / AntIS_max_contribution_to_sea_level_anomaly ELSE 0</eqn>
 				<units>metre^3/year</units>
 			</aux>
-			<aux name="MICI AntIS\ndisintegration">
+			<aux name="MICI AntIS\ndisintegration" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>MICI_AntIS_disintegration_min+scale_factor_Antarctic_ice_sheet[Run]*(MICI_AntIS_disintegration_max-MICI_AntIS_disintegration_min)</eqn>
 				<units>metre/year</units>
 			</aux>
-			<aux name="MICI AntIS critical Tant">
+			<aux name="MICI AntIS critical Tant" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>MICI_AntIS_critical_Tant_min+scale_factor_Antarctic_ice_sheet[Run]*(MICI_AntIS_critical_Tant_max-MICI_AntIS_critical_Tant_min)</eqn>
 				<units>Celsius</units>
 			</aux>
-			<aux name="rho GrIS SID min">
+			<aux name="rho GrIS SID min" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>0.0001</eqn>
 				<units>1/year</units>
 			</aux>
-			<aux name="nu GrIS SMB min">
+			<aux name="nu GrIS SMB min" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>0.00005</eqn>
 				<units>metre/K/Year</units>
 			</aux>
-			<aux name="Change in Surface Temperature" access="input">
+			<aux name="Change in Surface Temperature" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>K/Years</units>
 			</aux>
-			<aux name="Change in Deep Ocean Temperature" access="input">
+			<aux name="Change in Deep Ocean Temperature" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>K/Years</units>
 			</aux>
-			<aux name="Change in Upper Ocean Temperature" access="input">
+			<aux name="Change in Upper Ocean Temperature" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>K/Years</units>
 			</aux>
-			<aux name="Heat Capacity of Deep Ocean" access="input">
+			<aux name="Heat Capacity of Deep Ocean" ai_state="B" access="input">
 				<dimensions>
 					<dim name="ClimateCase"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>W*year/metre^2/K</units>
 			</aux>
-			<aux name="Heat Capacity of Surface" access="input">
+			<aux name="Heat Capacity of Surface" ai_state="B" access="input">
 				<dimensions>
 					<dim name="ClimateCase"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>W*year/metre^2/K</units>
 			</aux>
-			<aux name="Heat Capacity of Upper Ocean" access="input">
+			<aux name="Heat Capacity of Upper Ocean" ai_state="B" access="input">
 				<dimensions>
 					<dim name="ClimateCase"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>W*year/metre^2/K</units>
 			</aux>
-			<aux name="scale factor thermosteric SLR">
+			<aux name="scale factor thermosteric SLR" ai_state="B">
 				<doc>${Climate Impact Parameter,External Parameter}
 </doc>
 				<dimensions>
@@ -2176,7 +2188,7 @@ Include_MICI_behaviour * MICI_AntIS_disintegration * Initial_AntIS_Volume[select
 				<range min="0" max="1"/>
 				<units>1</units>
 			</aux>
-			<aux name="scale factor mountain glaciers">
+			<aux name="scale factor mountain glaciers" ai_state="B">
 				<doc>${Climate Impact Parameter,External Parameter}
 </doc>
 				<dimensions>
@@ -2188,7 +2200,7 @@ Include_MICI_behaviour * MICI_AntIS_disintegration * Initial_AntIS_Volume[select
 				<range min="0" max="1"/>
 				<units>1</units>
 			</aux>
-			<aux name="scale factor Greenland ice sheet">
+			<aux name="scale factor Greenland ice sheet" ai_state="B">
 				<doc>${Climate Impact Parameter,External Parameter}
 </doc>
 				<dimensions>
@@ -2200,7 +2212,7 @@ Include_MICI_behaviour * MICI_AntIS_disintegration * Initial_AntIS_Volume[select
 				<range min="0" max="1"/>
 				<units>1</units>
 			</aux>
-			<aux name="scale factor Antarctic ice sheet">
+			<aux name="scale factor Antarctic ice sheet" ai_state="B">
 				<doc>${Climate Impact Parameter,External Parameter}
 </doc>
 				<dimensions>
@@ -2212,7 +2224,7 @@ Include_MICI_behaviour * MICI_AntIS_disintegration * Initial_AntIS_Volume[select
 				<range min="0" max="1"/>
 				<units>1</units>
 			</aux>
-			<aux name="energy input to SLR\nconversion factor max">
+			<aux name="energy input to SLR\nconversion factor max" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 Kuhlbrodt, T., and Gregory, J. M. (2012), Ocean heat uptake and its consequences for the magnitude of sea level rise and climate change, Geophys. Res. Lett., 39, L18608, doi:10.1029/2012GL052952.
 
@@ -2223,39 +2235,39 @@ Meyssignac et al. (2019): Measuring Global Ocean Heat Content to Estimate the Ea
 				<eqn>0.12</eqn>
 				<units>metre / YJ</units>
 			</aux>
-			<aux name="MG Tdep rate max">
+			<aux name="MG Tdep rate max" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>0.001</eqn>
 				<units>metre/year/K</units>
 			</aux>
-			<aux name="MG Tdep rate">
+			<aux name="MG Tdep rate" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>MG_Tdep_rate_min+scale_factor_mountain_glaciers[Run]*(MG_Tdep_rate_max-MG_Tdep_rate_min)</eqn>
 				<units>metre/year/K</units>
 			</aux>
-			<aux name="energy input to SLR\nconversion factor">
+			<aux name="energy input to SLR\nconversion factor" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>energy_input_to_SLR_conversion_factor_min[Run] + scale_factor_thermosteric_SLR[Run]*(energy_input_to_SLR_conversion_factor_max[Run]-energy_input_to_SLR_conversion_factor_min[Run])</eqn>
 				<units>metre/YJ</units>
 			</aux>
-			<aux name="rho GrIS SID max">
+			<aux name="rho GrIS SID max" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>0.0005</eqn>
 				<units>1/year</units>
 			</aux>
-			<aux name="nu GrIS SMB max">
+			<aux name="nu GrIS SMB max" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>0.0002</eqn>
 				<units>metre/K/Year</units>
 			</aux>
-			<aux name="MICI disintegration discharge">
+			<aux name="MICI disintegration discharge" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -2265,7 +2277,7 @@ ELSE
 0.0</eqn>
 				<units>metre/year</units>
 			</aux>
-			<flow name="yearly SLR from GrIS DIS">
+			<flow name="yearly SLR from GrIS DIS" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -2274,93 +2286,93 @@ rho_GrIS_SID[Run] * (GrIS_outlet_max-Sea_level_anomaly_from_GrIS_DIS) * EXP(epsi
 + MICI_disintegration_discharge*Include_MICI_behaviour</eqn>
 				<units>metre/year</units>
 			</flow>
-			<aux name="MICI GrIS Tcrit min">
+			<aux name="MICI GrIS Tcrit min" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>4</eqn>
 				<units>K</units>
 			</aux>
-			<aux name="MICI GrIS Tcrit max">
+			<aux name="MICI GrIS Tcrit max" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>2.5</eqn>
 				<units>K</units>
 			</aux>
-			<aux name="MICI GrIS Tcrit">
+			<aux name="MICI GrIS Tcrit" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>MICI_GrIS_Tcrit_min+scale_factor_Greenland_ice_sheet[Run]*(MICI_GrIS_Tcrit_max-MICI_GrIS_Tcrit_min)</eqn>
 				<units>K</units>
 			</aux>
-			<aux name="MICI GrIS\ndischarge rate min">
+			<aux name="MICI GrIS\ndischarge rate min" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>0.001</eqn>
 				<units>1/year</units>
 			</aux>
-			<aux name="MICI GrIS\ndischarge rate max">
+			<aux name="MICI GrIS\ndischarge rate max" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>0.01</eqn>
 				<units>1/year</units>
 			</aux>
-			<aux name="MICI GrIS discharge rate">
+			<aux name="MICI GrIS discharge rate" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>MICI_GrIS_discharge_rate_min+scale_factor_Greenland_ice_sheet[Run]*(MICI_GrIS_discharge_rate_max-MICI_GrIS_discharge_rate_min)</eqn>
 				<units>1/year</units>
 			</aux>
-			<aux name="MICI AntIS critical Tant min">
+			<aux name="MICI AntIS critical Tant min" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>-14</eqn>
 				<units>Celsius</units>
 			</aux>
-			<aux name="MICI AntIS critical Tant max">
+			<aux name="MICI AntIS critical Tant max" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>-15</eqn>
 				<units>Celsius</units>
 			</aux>
-			<aux name="MICI AntIS disintegration min">
+			<aux name="MICI AntIS disintegration min" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>0</eqn>
 				<units>metre/year</units>
 			</aux>
-			<aux name="MICI AntIS disintegration max">
+			<aux name="MICI AntIS disintegration max" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>0.008</eqn>
 				<units>metre/year</units>
 			</aux>
-			<aux name="AntOcean T\nconversion param a min">
+			<aux name="AntOcean T\nconversion param a min" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>0.15</eqn>
 				<units>Celsius / K</units>
 			</aux>
-			<aux name="AntOcean T\nconversion param a max">
+			<aux name="AntOcean T\nconversion param a max" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>0.3</eqn>
 				<units>Celsius / K</units>
 			</aux>
-			<aux name="AntIS param h0 max">
+			<aux name="AntIS param h0 max" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>1900</eqn>
 				<units>metre</units>
 			</aux>
-			<aux name="AntIS param h0 min">
+			<aux name="AntIS param h0 min" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>1600</eqn>
 				<units>metre</units>
 			</aux>
-			<aux name="Sea level anomaly from LWS" access="output" isee:autocreated="true">
+			<aux name="Sea level anomaly from LWS" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Calibrated Output,Explanatory Variable}
 </doc>
 				<dimensions>
@@ -2369,14 +2381,14 @@ rho_GrIS_SID[Run] * (GrIS_outlet_max-Sea_level_anomaly_from_GrIS_DIS) * EXP(epsi
 				<eqn>Sea_level_anomaly_from_groundwater_withdrawal + Sea_level_anomaly_from_water_impoundment + initial_sea_level_anomaly_from_LWS</eqn>
 				<units>metre</units>
 			</aux>
-			<aux name="Sea level anomaly from\ngroundwater withdrawal">
+			<aux name="Sea level anomaly from\ngroundwater withdrawal" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>- total_groundwater_anomaly * Cubic_metre_to_SLR</eqn>
 				<units>metre</units>
 			</aux>
-			<stock name="Land water storage from\nwater impoundment" access="output" isee:autocreated="true">
+			<stock name="Land water storage from\nwater impoundment" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Calibrated Output}
 There is approximately a linear relationship between installation of hydropower capacity and the volume of the storage. Data from
 
@@ -2390,27 +2402,27 @@ https://doi.org/10.1016/j.rser.2024.114439</doc>
 				<inflow>Water_catchment_in_global_dams</inflow>
 				<units>m^3</units>
 			</stock>
-			<aux name="Cubic metre to SLR">
+			<aux name="Cubic metre to SLR" ai_state="B">
 				<doc>${External Parameter}
 361e12 m^2 is the ocean surface area </doc>
 				<eqn>2.77e-15</eqn>
 				<units>metre/m^3</units>
 			</aux>
-			<flow name="Water catchment in\nglobal dams">
+			<flow name="Water catchment in\nglobal dams" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>Installation_of_Hydropower_Capacity * Water_catchment_per_GW_of_hydropower</eqn>
 				<units>m^3/year</units>
 			</flow>
-			<aux name="Initial water storage from water impoundment">
+			<aux name="Initial water storage from water impoundment" ai_state="B">
 				<doc>${External Parameter,Internal Calibration Parameter,No Sensi}
 </doc>
 				<eqn>3950000000000</eqn>
 				<range min="2500000000000" max="5500000000000"/>
 				<units>m^3</units>
 			</aux>
-			<aux name="initial sea level anomaly from LWS">
+			<aux name="initial sea level anomaly from LWS" ai_state="B">
 				<doc>${External Parameter,Internal Calibration Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -2420,14 +2432,14 @@ https://doi.org/10.1016/j.rser.2024.114439</doc>
 				<range min="-0.1" max="0.1"/>
 				<units>metre</units>
 			</aux>
-			<aux name="Sea level anomaly from water impoundment">
+			<aux name="Sea level anomaly from water impoundment" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(INIT(Land_water_storage_from_water_impoundment) - Land_water_storage_from_water_impoundment) * Cubic_metre_to_SLR</eqn>
 				<units>metre</units>
 			</aux>
-			<aux name="Water catchment per\nGW of hydropower">
+			<aux name="Water catchment per\nGW of hydropower" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -2439,28 +2451,28 @@ https://doi.org/10.1016/j.rser.2024.114439</doc>
 				<range min="2000000000" max="5000000000"/>
 				<units>m^3/GW</units>
 			</aux>
-			<stock name="total groundwater anomaly" access="input">
+			<stock name="total groundwater anomaly" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>0</eqn>
 				<units>m^3</units>
 			</stock>
-			<aux name="Installation of\nHydropower Capacity" access="input">
+			<aux name="Installation of\nHydropower Capacity" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GW/Year</units>
 			</aux>
-			<aux name="Surface Temperature Anomaly" access="input">
+			<aux name="Surface Temperature Anomaly" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>deg C</units>
 			</aux>
-			<aux name="initial sea level\nanomaly from GrIS DIS">
+			<aux name="initial sea level\nanomaly from GrIS DIS" ai_state="B">
 				<doc>${No Sensi,External Parameter}
 </doc>
 				<dimensions>
@@ -2768,7 +2780,7 @@ https://doi.org/10.1016/j.rser.2024.114439</doc>
 				</element>
 				<units>metre</units>
 			</aux>
-			<aux name="Initial AntIS Radius">
+			<aux name="Initial AntIS Radius" ai_state="B">
 				<doc>${No Sensi,External Parameter}
 </doc>
 				<dimensions>
@@ -3137,7 +3149,7 @@ https://doi.org/10.1016/j.rser.2024.114439</doc>
 				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
 				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="1097" page_height="767" isee:page_cols="7" isee:page_rows="4" isee:scroll_x="1074.17" isee:scroll_y="517.5" zoom="120" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="808" page_height="561" isee:page_cols="7" isee:page_rows="4" isee:scroll_y="964.167" zoom="120" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
 					<stock color="blue" background="white" font_color="blue" font_size="9pt" label_side="top">
 						<shape type="rectangle" width="45" height="35"/>

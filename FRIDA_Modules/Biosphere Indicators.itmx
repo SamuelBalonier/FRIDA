@@ -18,7 +18,7 @@
 	<dimensions>
 		<dim name="Run" size="1"/>
 	</dimensions>
-	<isee:prefs saved_runs="10" keep="false" show_module_prefix="true" live_update_on_drag="false" show_restore_buttons="false" layer="model" isee:design="Deluxe Prev-Next Blue Green Pastel" isee:design_custom="false" interface_secure_mode="true" interface_scale_ui="true" interface_max_page_width="10000" interface_max_page_height="10000" interface_min_page_width="0" interface_min_page_height="0" rifp="true">
+	<isee:prefs saved_runs="10" keep="false" show_module_prefix="true" live_update_on_drag="true" show_restore_buttons="false" layer="model" isee:design="Deluxe Prev-Next Blue Green Pastel" isee:design_custom="false" interface_secure_mode="true" interface_scale_ui="true" interface_max_page_width="10000" interface_max_page_height="10000" interface_min_page_width="0" interface_min_page_height="0" rifp="true">
 		<isee:tag_styles>
 			<isee:tag_style tag="Assumption"/>
 			<isee:tag_style tag="Calibrated Output"/>
@@ -51,7 +51,7 @@
 		<isee:time_format name="Builtin" type="adaptive"/>
 	</isee:time_formats>
 	<isee:number_format_extenders/>
-	<default_format scale_by="1"/>
+	<default_format/>
 	<model_units>
 		<unit name="Gh">
 			<eqn>Giga*h</eqn>
@@ -229,11 +229,22 @@
 			<alias>dmnl</alias>
 			<alias>unitless</alias>
 		</unit>
+		<unit name="G">
+			<eqn>Giga</eqn>
+		</unit>
+		<unit name="GtCO2">
+			<eqn>Giga*tCO2</eqn>
+		</unit>
+		<unit name="GtCH4">
+			<eqn>Giga*tCH4</eqn>
+		</unit>
+		<unit name="GtN2O">
+			<eqn>Giga*tN2O</eqn>
+		</unit>
 	</model_units>
 	<model name="Biosphere_Indicators">
 		<variables>
-			<group name="Biosphere Integrity" run="false">
-				<format scale_by="auto"/>
+			<group name="Biosphere Integrity" run="false" ai_state="B">
 				<entity name='"Fraction_of_NPP_consumed_by_human-induced_fires"'/>
 				<entity name='"Total_NPP_consumed_by_human-induced_fires_2000"'/>
 				<entity name="Cropland_actual_NPP_per_unit_area_2000"/>
@@ -270,8 +281,7 @@
 				<entity name="tree_net_primary_production"/>
 				<entity name="UNIT_Percent_to_decimal"/>
 			</group>
-			<group name="Land System Change" run="false">
-				<format scale_by="auto"/>
+			<group name="Land System Change" run="false" ai_state="B">
 				<entity name="Forested_area"/>
 				<entity name="Fraction_forest_removed"/>
 				<entity name="Fraction_forest_removed_Boundary_value"/>
@@ -282,8 +292,7 @@
 				<entity name="Mature_Forest"/>
 				<entity name="Young_Forest"/>
 			</group>
-			<group name="Freshwater Use, 2015 def" run="false">
-				<format scale_by="auto"/>
+			<group name="Freshwater Use, 2015 def" run="false" ai_state="B">
 				<entity name='"Total_blue_water_extraction_2000-2020"'/>
 				<entity name='"Total_consumptive_blue_water_use_2000-2020"'/>
 				<entity name="Fraction_of_total_water_withdrawal_for_consumption"/>
@@ -295,8 +304,7 @@
 				<entity name="total_water_withdrawal"/>
 				<entity name="UNIT_km3_to_m3"/>
 			</group>
-			<group name="Biogeochemical Flows" run="false">
-				<format scale_by="auto"/>
+			<group name="Biogeochemical Flows" run="false" ai_state="B">
 				<entity name='"Cropland_net_primary_production_2000-2020"'/>
 				<entity name='"Intended_biological_nitrogen_fixation_2000-2020"'/>
 				<entity name='"Ratio_N:P_in_man_made_fertilizer_2000"'/>
@@ -314,35 +322,35 @@
 				<entity name="P_flow_from_fertilizers_to_erodible_soils_Holocene_value"/>
 				<entity name="P_flow_from_fertilizers_to_erodible_soils_Normalised_control_variable"/>
 			</group>
-			<aux name="timber" access="input">
+			<aux name="timber" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="cropland net primary production" access="input">
+			<aux name="cropland net primary production" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="grass net primary production" access="input">
+			<aux name="grass net primary production" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/(Mha*year)</units>
 			</aux>
-			<aux name="grazing land 2" access="input">
+			<aux name="grazing land 2" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>Mha</units>
 			</aux>
-			<aux name="grazing land net\nprimary production">
+			<aux name="grazing land net\nprimary production" ai_state="B">
 				<doc>Total actual net primary production of grazing lands.</doc>
 				<dimensions>
 					<dim name="Run"/>
@@ -350,7 +358,7 @@
 				<eqn>grazing_land_2 * grass_net_primary_production</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="Human appropriation of net primary production">
+			<aux name="Human appropriation of net primary production" ai_state="B">
 				<doc>Human appropriation of net primary production, defined as the sum of the NPP harvested or destroyed, the change in NPP due to land use and the human-induced change in NPP consumed by fires.
 
 Source: Haberl et al., 2007 (https://www.pnas.org/doi/full/10.1073/pnas.0704243104) and Stenzel et al., 2024 (https://gmd.copernicus.org/articles/17/3235/2024)</doc>
@@ -360,7 +368,7 @@ Source: Haberl et al., 2007 (https://www.pnas.org/doi/full/10.1073/pnas.07042431
 				<eqn>HANPP_from_harvest_or_destruction + HANPP_from_land_use_change + HANPP_from_fires</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="Holocene net\nprimary production">
+			<aux name="Holocene net\nprimary production" ai_state="B">
 				<doc>${No Sensi}
 Total actual net primary production in the Holocene.
 
@@ -369,7 +377,7 @@ Source: Richardson et al., 2023 (https://www.science.org/doi/10.1126/sciadv.adh2
 				<eqn>55.9</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="HANPP as fraction of\nHolocene net primary production" access="output" isee:autocreated="true">
+			<aux name="HANPP as fraction of\nHolocene net primary production" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Explanatory Variable}
 Control variable for the functional Biosphere Integrity planetary boundary, defined as human appropriation of net primary production as a fraction of the Holocene net primary production.
 
@@ -380,14 +388,14 @@ Source: Richardson et al., 2023 (https://www.science.org/doi/10.1126/sciadv.adh2
 				<eqn>Human_appropriation_of_net_primary_production / Holocene_net_primary_production * UNIT_Percent_to_decimal</eqn>
 				<units>%</units>
 			</aux>
-			<stock name="Mature Forest" access="input">
+			<stock name="Mature Forest" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>Mha</units>
 			</stock>
-			<stock name="Young Forest" access="input">
+			<stock name="Young Forest" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -395,7 +403,7 @@ Source: Richardson et al., 2023 (https://www.science.org/doi/10.1126/sciadv.adh2
 				<non_negative/>
 				<units>Mha</units>
 			</stock>
-			<aux name="Forested area">
+			<aux name="Forested area" ai_state="B">
 				<doc>Habitable area covered by forests.</doc>
 				<dimensions>
 					<dim name="Run"/>
@@ -403,7 +411,7 @@ Source: Richardson et al., 2023 (https://www.science.org/doi/10.1126/sciadv.adh2
 				<eqn>Mature_Forest + Young_Forest</eqn>
 				<units>Mha</units>
 			</aux>
-			<aux name="Holocene forested area">
+			<aux name="Holocene forested area" ai_state="B">
 				<doc>${No Sensi}
 Area covered by forests during the Holocene. Steffen et al. specify that 75 % of this value is 4790 Mha, which gives a Holocene forest cover of approximately 6387 Mha.
 
@@ -413,7 +421,7 @@ Source: Steffen et al., 2015 (https://www.science.org/doi/10.1126/science.125985
 				<eqn>6387</eqn>
 				<units>Mha</units>
 			</aux>
-			<aux name="Fraction\nforest removed" access="output" isee:autocreated="true">
+			<aux name="Fraction\nforest removed" ai_state="B" access="output" isee:autocreated="true">
 				<doc>Control variable for the global Land System Change planetary boundary, defined as the global forest removed as a fraction of the Holocene global forest cover.
 
 Source: Richardson et al., 2023 (https://www.science.org/doi/10.1126/sciadv.adh2458)</doc>
@@ -423,7 +431,7 @@ Source: Richardson et al., 2023 (https://www.science.org/doi/10.1126/sciadv.adh2
 				<eqn>(Holocene_forested_area - Forested_area) / Holocene_forested_area * UNIT_Percent_to_decimal</eqn>
 				<units>%</units>
 			</aux>
-			<aux name="HANPP as fraction of\nHolocene net primary production Boundary value" access="output" isee:autocreated="true">
+			<aux name="HANPP as fraction of\nHolocene net primary production Boundary value" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${No Sensi}
 Boundary value of the control variable for the functional Biosphere Integrity planetary boundary.
 
@@ -432,7 +440,7 @@ Source: Richardson et al., 2023 (https://www.science.org/doi/10.1126/sciadv.adh2
 				<eqn>10</eqn>
 				<units>%</units>
 			</aux>
-			<aux name="HANPP as fraction of\nHolocene net primary production High risk\nboundary value" access="output" isee:autocreated="true">
+			<aux name="HANPP as fraction of\nHolocene net primary production High risk\nboundary value" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${No Sensi}
 High risk boundary value of the control variable for the functional Biosphere Integrity planetary boundary.
 
@@ -441,7 +449,7 @@ Source: Richardson et al., 2023 (https://www.science.org/doi/10.1126/sciadv.adh2
 				<eqn>20</eqn>
 				<units>%</units>
 			</aux>
-			<aux name="Fraction\nforest removed Boundary value" access="output" isee:autocreated="true">
+			<aux name="Fraction\nforest removed Boundary value" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${No Sensi}
 Boundary value of the control variable for the global Land System Change planetary boundary.
 
@@ -450,12 +458,12 @@ Source: Richardson et al., 2023 (https://www.science.org/doi/10.1126/sciadv.adh2
 				<eqn>25</eqn>
 				<units>%</units>
 			</aux>
-			<aux name="Fraction of NPP consumed\nby human-induced fires">
+			<aux name="Fraction of NPP consumed\nby human-induced fires" ai_state="B">
 				<doc>Fraction of total actual net primary production which is consumed by human-induced fires. It is assumed that this fraction is constant over time, and equals the ratio between the net primary production consumed by human-induced fires in year 2000 and the total actual net primary production in year 2000.</doc>
 				<eqn>&quot;Total_NPP_consumed_by_human-induced_fires_2000&quot; / Total_actual_NPP_2000</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Fraction\nforest removed High risk\nboundary value" access="output" isee:autocreated="true">
+			<aux name="Fraction\nforest removed High risk\nboundary value" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${No Sensi}
 High risk boundary value of the control variable for the global Land System Change planetary boundary.
 
@@ -464,21 +472,21 @@ Source: Richardson et al., 2023 (https://www.science.org/doi/10.1126/sciadv.adh2
 				<eqn>46</eqn>
 				<units>%</units>
 			</aux>
-			<aux name="total\nwater\nwithdrawal" access="input">
+			<aux name="total\nwater\nwithdrawal" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>m^3/year</units>
 			</aux>
-			<aux name="Fraction of total water\nwithdrawal for consumption">
+			<aux name="Fraction of total water\nwithdrawal for consumption" ai_state="B">
 				<doc>Fraction of total blue water withdrawal that is consumed.
 
 Assumptions: This fraction is constant over time.</doc>
 				<eqn>&quot;Total_consumptive_blue_water_use_2000-2020&quot; / &quot;Total_blue_water_extraction_2000-2020&quot;</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Maximum amount of\nconsumptive blue water use" access="output" isee:autocreated="true">
+			<aux name="Maximum amount of\nconsumptive blue water use" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Explanatory Variable}
 Control variable for the Freshwater Use planetary boundary (2015 definition by Steffen et al.), defined as the global consumptive blue water use.
 
@@ -489,7 +497,7 @@ Source: Steffen et al., 2015 (https://www.science.org/doi/10.1126/science.125985
 				<eqn>Fraction_of_total_water_withdrawal_for_consumption * total_water_withdrawal * UNIT_km3_to_m3</eqn>
 				<units>km^3/Year</units>
 			</aux>
-			<aux name="Maximum amount of\nconsumptive blue water use Boundary value" access="output" isee:autocreated="true">
+			<aux name="Maximum amount of\nconsumptive blue water use Boundary value" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${No Sensi}
 Boundary value of the control variable for the Freshwater Use planetary boundary.
 
@@ -498,7 +506,7 @@ Source: Steffen et al., 2015 (https://www.science.org/doi/10.1126/science.125985
 				<eqn>4000</eqn>
 				<units>km^3/Year</units>
 			</aux>
-			<aux name="Maximum amount of\nconsumptive blue water use High risk\nboundary value" access="output" isee:autocreated="true">
+			<aux name="Maximum amount of\nconsumptive blue water use High risk\nboundary value" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${No Sensi}
 High risk boundary value of the control variable for the Freshwater Use planetary boundary.
 
@@ -507,7 +515,7 @@ Source: Steffen et al., 2015 (https://www.science.org/doi/10.1126/science.125985
 				<eqn>6000</eqn>
 				<units>km^3/Year</units>
 			</aux>
-			<aux name="UNIT km3 to m3">
+			<aux name="UNIT km3 to m3" ai_state="B">
 				<doc>${Unit}
 Conversion factor from m^3 to km^3, equal to (10^-3)^3 km^3/m^3
 
@@ -515,7 +523,7 @@ Value: 10^-9</doc>
 				<eqn>1e-9</eqn>
 				<units>km^3/m^3</units>
 			</aux>
-			<aux name="Intentionally fixed N\napplied to the\nagricultural system Boundary value">
+			<aux name="Intentionally fixed N\napplied to the\nagricultural system Boundary value" ai_state="B">
 				<doc>${No Sensi}
 Boundary value of the control variable for the nitrogen Biogeochemical Flows planetary boundary.
 
@@ -524,7 +532,7 @@ Source: Richardson et al., 2023 (https://www.science.org/doi/10.1126/sciadv.adh2
 				<eqn>62</eqn>
 				<units>MtN/year</units>
 			</aux>
-			<aux name="Intentionally fixed N\napplied to the\nagricultural system High risk\nboundary value">
+			<aux name="Intentionally fixed N\napplied to the\nagricultural system High risk\nboundary value" ai_state="B">
 				<doc>${No Sensi}
 High risk boundary value of the control variable for the nitrogen Biogeochemical Flows planetary boundary.
 
@@ -533,7 +541,7 @@ Source: Richardson et al., 2023 (https://www.science.org/doi/10.1126/sciadv.adh2
 				<eqn>82</eqn>
 				<units>MtN/year</units>
 			</aux>
-			<aux name="P flow from\nfertilizers to erodible soils Boundary value">
+			<aux name="P flow from\nfertilizers to erodible soils Boundary value" ai_state="B">
 				<doc>${No Sensi}
 Boundary value of the control variable for the regional phosphorus Biogeochemical Flows planetary boundary.
 
@@ -542,7 +550,7 @@ Source: Richardson et al., 2023 (https://www.science.org/doi/10.1126/sciadv.adh2
 				<eqn>6.2</eqn>
 				<units>MtP/year</units>
 			</aux>
-			<aux name="P flow from\nfertilizers to erodible soils High risk\nboundary value">
+			<aux name="P flow from\nfertilizers to erodible soils High risk\nboundary value" ai_state="B">
 				<doc>${No Sensi}
 High risk boundary value of the control variable for the regional phosphorus Biogeochemical Flows planetary boundary.
 
@@ -551,14 +559,14 @@ Source: Richardson et al., 2023 (https://www.science.org/doi/10.1126/sciadv.adh2
 				<eqn>11.2</eqn>
 				<units>MtP/year</units>
 			</aux>
-			<aux name="man made fertilizer use" access="input">
+			<aux name="man made fertilizer use" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>MtN/year</units>
 			</aux>
-			<aux name="Intentionally fixed N\napplied to the\nagricultural system">
+			<aux name="Intentionally fixed N\napplied to the\nagricultural system" ai_state="B">
 				<doc>${Explanatory Variable}
 Control variable for the nitrogen Biogeochemical Flows planetary boundary, defined as the mass of intentionally fixed nitrogen applied to the agricultural system.
 
@@ -569,7 +577,7 @@ Source: Richardson et al., 2023 (https://www.science.org/doi/10.1126/sciadv.adh2
 				<eqn>Intended_biological_nitrogen_fixation + man_made_fertilizer_use</eqn>
 				<units>MtN/year</units>
 			</aux>
-			<aux name="Ratio N:P in man\nmade fertilizer 2000">
+			<aux name="Ratio N:P in man\nmade fertilizer 2000" ai_state="B">
 				<doc>${No Sensi}
 Mass ratio of nitrogen in synthetic fertilizers and nitrogen fixation to phosphorus in synthetic fertilizers. Calculated as ratio = (N fertilizer + N fixation) / P fertilizer with the values below from Bouwman et al., giving a value of 8.6 MtN/MtP, in line with the same calculation by Steffen et al (2015 SI).
 
@@ -583,7 +591,7 @@ Source: Bouwman et al., 2011 (https://www.pnas.org/doi/full/10.1073/pnas.1012878
 				<range min="8.6" max="8.6"/>
 				<units>MtN/MtP</units>
 			</aux>
-			<aux name="P flow from\nfertilizers to erodible soils">
+			<aux name="P flow from\nfertilizers to erodible soils" ai_state="B">
 				<doc>${Explanatory Variable}
 Control variable for the regional phosphorus Biogeochemical Flows planetary boundary, defined as the mass flow of phosphorus from fertilizers to erodible soils.
 
@@ -596,8 +604,7 @@ Source: Richardson et al., 2023 (https://www.science.org/doi/10.1126/sciadv.adh2
 				<eqn>(man_made_fertilizer_use + Intended_biological_nitrogen_fixation) / &quot;Ratio_N:P_in_man_made_fertilizer_2000&quot;</eqn>
 				<units>MtP/year</units>
 			</aux>
-			<group name="Climate Change" run="false">
-				<format scale_by="auto"/>
+			<group name="Climate Change" run="false" ai_state="B">
 				<entity name="Anthropogenic_Effective_Radiative_Forcing"/>
 				<entity name="Atmospheric_CO2_concentration"/>
 				<entity name="Atmospheric_CO2_concentration_1"/>
@@ -611,14 +618,14 @@ Source: Richardson et al., 2023 (https://www.science.org/doi/10.1126/sciadv.adh2
 				<entity name="Total_anthropogenic_radiative_forcing_at_top_of_atmosphere_Holocene_value"/>
 				<entity name="Total_anthropogenic_radiative_forcing_at_top_of_atmosphere_Normalised_control_variable"/>
 			</group>
-			<aux name="Atmospheric\nCO2 concentration 1" access="input">
+			<aux name="Atmospheric\nCO2 concentration 1" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>ppm</units>
 			</aux>
-			<aux name="Atmospheric\nCO2 concentration">
+			<aux name="Atmospheric\nCO2 concentration" ai_state="B">
 				<doc>${Explanatory Variable}
 Control variable for the CO2 concentration Climate Change planetary boundary, defined as the atmospheric CO2 concentration.
 
@@ -629,7 +636,7 @@ Source: Richardson et al., 2023 (https://www.science.org/doi/10.1126/sciadv.adh2
 				<eqn>Atmospheric_CO2_concentration_1</eqn>
 				<units>ppm</units>
 			</aux>
-			<aux name="Atmospheric\nCO2 concentration Boundary value">
+			<aux name="Atmospheric\nCO2 concentration Boundary value" ai_state="B">
 				<doc>${No Sensi}
 Boundary value of the control variable for the CO2 concentration Climate Change planetary boundary.
 
@@ -638,7 +645,7 @@ Source: Richardson et al., 2023 (https://www.science.org/doi/10.1126/sciadv.adh2
 				<eqn>350</eqn>
 				<units>ppm</units>
 			</aux>
-			<aux name="Atmospheric\nCO2 concentration High risk\nboundary value">
+			<aux name="Atmospheric\nCO2 concentration High risk\nboundary value" ai_state="B">
 				<doc>${No Sensi}
 High risk boundary value of the control variable for the CO2 concentration Climate Change planetary boundary.
 
@@ -647,14 +654,14 @@ Source: Richardson et al., 2023 (https://www.science.org/doi/10.1126/sciadv.adh2
 				<eqn>450</eqn>
 				<units>ppm</units>
 			</aux>
-			<aux name="Anthropogenic Effective Radiative\nForcing" access="input">
+			<aux name="Anthropogenic Effective Radiative\nForcing" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>W/(metre^2)</units>
 			</aux>
-			<aux name="Total anthropogenic radiative\nforcing at top of atmosphere">
+			<aux name="Total anthropogenic radiative\nforcing at top of atmosphere" ai_state="B">
 				<doc>${Explanatory Variable}
 Control variable for the anthropogenic forcing Climate Change planetary boundary, defined as the total anthropogenic radiative forcing at top-of-atmosphere.
 
@@ -665,7 +672,7 @@ Source: Richardson et al., 2023 (https://www.science.org/doi/10.1126/sciadv.adh2
 				<eqn>Anthropogenic_Effective_Radiative_Forcing</eqn>
 				<units>W/metre^2</units>
 			</aux>
-			<aux name="Total anthropogenic radiative\nforcing at top of atmosphere Boundary value">
+			<aux name="Total anthropogenic radiative\nforcing at top of atmosphere Boundary value" ai_state="B">
 				<doc>${No Sensi}
 Boundary value of the control variable for the anthropogenic forcing Climate Change planetary boundary.
 
@@ -674,7 +681,7 @@ Source: Richardson et al., 2023 (https://www.science.org/doi/10.1126/sciadv.adh2
 				<eqn>1</eqn>
 				<units>W/metre^2</units>
 			</aux>
-			<aux name="Total anthropogenic radiative\nforcing at top of atmosphere High risk\nboundary value">
+			<aux name="Total anthropogenic radiative\nforcing at top of atmosphere High risk\nboundary value" ai_state="B">
 				<doc>${No Sensi}
 High risk boundary value of the control variable for the anthropogenic forcing Climate Change planetary boundary.
 
@@ -683,28 +690,28 @@ Source: Richardson et al., 2023 (https://www.science.org/doi/10.1126/sciadv.adh2
 				<eqn>1.5</eqn>
 				<units>W/metre^2</units>
 			</aux>
-			<aux name="tree net primary production" access="input">
+			<aux name="tree net primary production" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/(Mha*year)</units>
 			</aux>
-			<aux name="Habitable Land Area" access="input">
+			<aux name="Habitable Land Area" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>Mha</units>
 			</aux>
-			<aux name="Terrestrial net primary production" access="input">
+			<aux name="Terrestrial net primary production" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="Potential net primary production\nGrassland">
+			<aux name="Potential net primary production\nGrassland" ai_state="B">
 				<doc>Grassland net primary production for current climatic conditions with the same forest area as in the Holocene. It is assumed that the net primary production per unit area of grass is the same as for the actual grassland cover. </doc>
 				<dimensions>
 					<dim name="Run"/>
@@ -712,7 +719,7 @@ Source: Richardson et al., 2023 (https://www.science.org/doi/10.1126/sciadv.adh2
 				<eqn>Holocene_grassland_area * grass_net_primary_production</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="Potential net primary production\nForest">
+			<aux name="Potential net primary production\nForest" ai_state="B">
 				<doc>Forest net primary production for current climatic conditions with the same forest area as in the Holocene. It is assumed that the net primary production per unit area of forest is the same as for the actual forest cover. </doc>
 				<dimensions>
 					<dim name="Run"/>
@@ -720,7 +727,7 @@ Source: Richardson et al., 2023 (https://www.science.org/doi/10.1126/sciadv.adh2
 				<eqn>Holocene_forested_area * tree_net_primary_production</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="Holocene grassland area">
+			<aux name="Holocene grassland area" ai_state="B">
 				<doc>Grassland area in the Holocene. It is assumed that this area equals the habitable land in 1980 minus the Holocene forest cover.</doc>
 				<dimensions>
 					<dim name="Run"/>
@@ -728,7 +735,7 @@ Source: Richardson et al., 2023 (https://www.science.org/doi/10.1126/sciadv.adh2
 				<eqn>INIT(Habitable_Land_Area) - Holocene_forested_area</eqn>
 				<units>Mha</units>
 			</aux>
-			<aux name="Potential net primary production">
+			<aux name="Potential net primary production" ai_state="B">
 				<doc>Total potential net primary production, defined as the hypothetical net primary production &quot;that would prevail without land use but with current climate&quot;. It is assumed that, in this scenario, the habitable land is covered by forests and grasslands only.
 
 Source: Haberl et al., 2007 (https://www.pnas.org/doi/full/10.1073/pnas.0704243104) and Stenzel et al., 2024 (https://gmd.copernicus.org/articles/17/3235/2024)</doc>
@@ -738,7 +745,7 @@ Source: Haberl et al., 2007 (https://www.pnas.org/doi/full/10.1073/pnas.07042431
 				<eqn>Potential_net_primary_production_Forest + Potential_net_primary_production_Grassland</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="HANPP from land use change">
+			<aux name="HANPP from land use change" ai_state="B">
 				<doc>Human appropriation of net primary production (HANPP) from land use change, equal to the total potential net primary production minus the actual net primary production.
 
 Source: Haberl et al., 2007 (https://www.pnas.org/doi/full/10.1073/pnas.0704243104) and Stenzel et al., 2024 (https://gmd.copernicus.org/articles/17/3235/2024)</doc>
@@ -748,7 +755,7 @@ Source: Haberl et al., 2007 (https://www.pnas.org/doi/full/10.1073/pnas.07042431
 				<eqn>Potential_net_primary_production - Terrestrial_net_primary_production</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="HANPP as fraction of\nHolocene net primary production Holocene value">
+			<aux name="HANPP as fraction of\nHolocene net primary production Holocene value" ai_state="B">
 				<doc>${No Sensi}
 Holocene value of the control variable for the functional Biosphere Integrity planetary boundary.
 
@@ -757,7 +764,7 @@ Source: Richardson et al., 2023 (https://www.science.org/doi/10.1126/sciadv.adh2
 				<eqn>1.9</eqn>
 				<units>%</units>
 			</aux>
-			<aux name="HANPP as fraction of\nHolocene net primary production Normalised\ncontrol variable">
+			<aux name="HANPP as fraction of\nHolocene net primary production Normalised\ncontrol variable" ai_state="B">
 				<doc>${Explanatory Variable}
 Normalised control variable for the functional Biosphere Integrity planetary boundary, defined following Lade et al.
 
@@ -768,7 +775,7 @@ Source: Lade et al., 2019 (https://www.nature.com/articles/s41893-019-0454-4)</d
 				<eqn>(HANPP_as_fraction_of_Holocene_net_primary_production - HANPP_as_fraction_of_Holocene_net_primary_production_Holocene_value)/(HANPP_as_fraction_of_Holocene_net_primary_production_Boundary_value - HANPP_as_fraction_of_Holocene_net_primary_production_Holocene_value)</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Fraction\nforest removed Holocene value">
+			<aux name="Fraction\nforest removed Holocene value" ai_state="B">
 				<doc>${No Sensi}
 Holocene value of the control variable for the global Land System Change planetary boundary.
 
@@ -777,7 +784,7 @@ Source: Richardson et al., 2023 (https://www.science.org/doi/10.1126/sciadv.adh2
 				<eqn>0</eqn>
 				<units>%</units>
 			</aux>
-			<aux name="Fraction\nforest removed Normalized control variable">
+			<aux name="Fraction\nforest removed Normalized control variable" ai_state="B">
 				<doc>${Explanatory Variable}
 Normalised control variable for the global Land System Change planetary boundary, defined following Lade et al.
 
@@ -788,7 +795,7 @@ Source: Lade et al., 2019 (https://www.nature.com/articles/s41893-019-0454-4)</d
 				<eqn>(Fraction_forest_removed - Fraction_forest_removed_Holocene_value)/(Fraction_forest_removed_Boundary_value - Fraction_forest_removed_Holocene_value)</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Maximum amount of\nconsumptive blue water use Holocene value" access="output" isee:autocreated="true">
+			<aux name="Maximum amount of\nconsumptive blue water use Holocene value" ai_state="B">
 				<doc>${No Sensi}
 Holocene value of the control variable for the Freshwater Use planetary boundary.
 
@@ -797,7 +804,7 @@ Source: Rockström et al., 2009 (https://www.jstor.org/stable/26268316)</doc>
 				<eqn>415</eqn>
 				<units>km^3/Year</units>
 			</aux>
-			<aux name="Maximum amount of\nconsumptive blue water use Normalised control variable">
+			<aux name="Maximum amount of\nconsumptive blue water use Normalised control variable" ai_state="B">
 				<doc>${Explanatory Variable}
 Normalised control variable for the Freshwater Use planetary boundary, defined following Lade et al.
 
@@ -808,7 +815,7 @@ Source: Lade et al., 2019 (https://www.nature.com/articles/s41893-019-0454-4)</d
 				<eqn>(Maximum_amount_of_consumptive_blue_water_use - Maximum_amount_of_consumptive_blue_water_use_Holocene_value)/(Maximum_amount_of_consumptive_blue_water_use_Boundary_value - Maximum_amount_of_consumptive_blue_water_use_Holocene_value)</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Intentionally fixed N\napplied to the\nagricultural system Holocene value">
+			<aux name="Intentionally fixed N\napplied to the\nagricultural system Holocene value" ai_state="B">
 				<doc>${No Sensi}
 Holocene value of the control variable for the nitrogen Biogeochemical Flows planetary boundary.
 
@@ -817,7 +824,7 @@ Source: Richardson et al., 2023 (https://www.science.org/doi/10.1126/sciadv.adh2
 				<eqn>0</eqn>
 				<units>MtN/year</units>
 			</aux>
-			<aux name="Intentionally fixed N\napplied to the\nagricultural system Normalised control variable">
+			<aux name="Intentionally fixed N\napplied to the\nagricultural system Normalised control variable" ai_state="B">
 				<doc>Normalised control variable for the nitrogen Biogeochemical Flows planetary boundary, defined following Lade et al.
 
 Source: Lade et al., 2019 (https://www.nature.com/articles/s41893-019-0454-4)</doc>
@@ -827,7 +834,7 @@ Source: Lade et al., 2019 (https://www.nature.com/articles/s41893-019-0454-4)</d
 				<eqn>(Intentionally_fixed_N_applied_to_the_agricultural_system - Intentionally_fixed_N_applied_to_the_agricultural_system_Holocene_value)/(Intentionally_fixed_N_applied_to_the_agricultural_system_Boundary_value - Intentionally_fixed_N_applied_to_the_agricultural_system_Holocene_value)</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="P flow from\nfertilizers to erodible soils Holocene value">
+			<aux name="P flow from\nfertilizers to erodible soils Holocene value" ai_state="B">
 				<doc>${No Sensi}
 Holocene value of the control variable for the regional phosphorus Biogeochemical Flows planetary boundary.
 
@@ -836,7 +843,7 @@ Source: Richardson et al., 2023 (https://www.science.org/doi/10.1126/sciadv.adh2
 				<eqn>0</eqn>
 				<units>MtP/year</units>
 			</aux>
-			<aux name="P flow from\nfertilizers to erodible soils Normalised control variable">
+			<aux name="P flow from\nfertilizers to erodible soils Normalised control variable" ai_state="B">
 				<doc>${Explanatory Variable}
 Normalised control variable for the regional phosphorus Biogeochemical Flows planetary boundary, defined following Lade et al.
 
@@ -847,7 +854,7 @@ Source: Lade et al., 2019 (https://www.nature.com/articles/s41893-019-0454-4)</d
 				<eqn>(P_flow_from_fertilizers_to_erodible_soils - P_flow_from_fertilizers_to_erodible_soils_Holocene_value)/(P_flow_from_fertilizers_to_erodible_soils_Boundary_value - P_flow_from_fertilizers_to_erodible_soils_Holocene_value)</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Atmospheric\nCO2 concentration Holocene value">
+			<aux name="Atmospheric\nCO2 concentration Holocene value" ai_state="B">
 				<doc>${No Sensi}
 Holocene value of the control variable for the CO2 concentration Climate Change planetary boundary.
 
@@ -856,7 +863,7 @@ Source: Richardson et al., 2023 (https://www.science.org/doi/10.1126/sciadv.adh2
 				<eqn>280</eqn>
 				<units>ppm</units>
 			</aux>
-			<aux name="Atmospheric\nCO2 concentration Normalised control variable">
+			<aux name="Atmospheric\nCO2 concentration Normalised control variable" ai_state="B">
 				<doc>${Explanatory Variable}
 Normalised control variable for the CO2 concentration Climate Change planetary boundary, defined following Lade et al.
 
@@ -867,7 +874,7 @@ Source: Lade et al., 2019 (https://www.nature.com/articles/s41893-019-0454-4)</d
 				<eqn>(Atmospheric_CO2_concentration - Atmospheric_CO2_concentration_Holocene_value)/(Atmospheric_CO2_concentration_Boundary_value - Atmospheric_CO2_concentration_Holocene_value)</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Total anthropogenic radiative\nforcing at top of atmosphere Holocene value">
+			<aux name="Total anthropogenic radiative\nforcing at top of atmosphere Holocene value" ai_state="B">
 				<doc>${No Sensi}
 Holocene value of the control variable for the anthropogenic forcing Climate Change planetary boundary.
 
@@ -876,7 +883,7 @@ Source: Richardson et al., 2023 (https://www.science.org/doi/10.1126/sciadv.adh2
 				<eqn>0</eqn>
 				<units>W/metre^2</units>
 			</aux>
-			<aux name="Total anthropogenic radiative\nforcing at top of atmosphere Normalised control variable">
+			<aux name="Total anthropogenic radiative\nforcing at top of atmosphere Normalised control variable" ai_state="B">
 				<doc>${Explanatory Variable}
 Normalised control variable for the anthropogenic forcing Climate Change planetary boundary, defined following Lade et al.
 
@@ -887,17 +894,17 @@ Source: Lade et al., 2019 (https://www.nature.com/articles/s41893-019-0454-4)</d
 				<eqn>(Total_anthropogenic_radiative_forcing_at_top_of_atmosphere - Total_anthropogenic_radiative_forcing_at_top_of_atmosphere_Holocene_value)/(Total_anthropogenic_radiative_forcing_at_top_of_atmosphere_Boundary_value - Total_anthropogenic_radiative_forcing_at_top_of_atmosphere_Holocene_value)</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Fraction of cropland NPP\nharvested or destroyed">
+			<aux name="Fraction of cropland NPP\nharvested or destroyed" ai_state="B">
 				<doc>Fraction of cropland net primary production which is harvested or destroyed. It is assumed that this fraction is constant over time, and equals the ratio between the net primary production harvested or destroyed in year 2000 and the total actual net primary production in year 2000.</doc>
 				<eqn>Cropland_NPP_harvested_or_destroyed_per_unit_area_2000/Cropland_actual_NPP_per_unit_area_2000</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Fraction of grazing land NPP\nharvested or destroyed">
+			<aux name="Fraction of grazing land NPP\nharvested or destroyed" ai_state="B">
 				<doc>Fraction of grazing land net primary production which is harvested or destroyed. It is assumed that this fraction is constant over time, and equals the ratio between the net primary production harvested or destroyed in year 2000 and the total actual net primary production in year 2000.</doc>
 				<eqn>Grazing_land_NPP_harvested_or_destroyed_per_unit_area_2000 / Grazing_land_actual_NPP_per_unit_area_2000</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Cropland NPP\nharvested or destroyed">
+			<aux name="Cropland NPP\nharvested or destroyed" ai_state="B">
 				<doc>Cropland net primary production harvested or destroyed by humans. It is expressed as a fraction of the total actual net primary production.</doc>
 				<dimensions>
 					<dim name="Run"/>
@@ -905,7 +912,7 @@ Source: Lade et al., 2019 (https://www.nature.com/articles/s41893-019-0454-4)</d
 				<eqn>Fraction_of_cropland_NPP_harvested_or_destroyed * cropland_net_primary_production</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="Grazing land NPP\nharvested or destroyed">
+			<aux name="Grazing land NPP\nharvested or destroyed" ai_state="B">
 				<doc>Grazing land net primary production harvested or destroyed by humans. It is expressed as a fraction of the total actual net primary production.</doc>
 				<dimensions>
 					<dim name="Run"/>
@@ -913,7 +920,7 @@ Source: Lade et al., 2019 (https://www.nature.com/articles/s41893-019-0454-4)</d
 				<eqn>Fraction_of_grazing_land_NPP_harvested_or_destroyed * grazing_land_net_primary_production</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="Cropland NPP harvested\nor destroyed\nper unit area 2000">
+			<aux name="Cropland NPP harvested\nor destroyed\nper unit area 2000" ai_state="B">
 				<doc>${No Sensi}
 &quot;All biomass harvested or destroyed during harvest within 1 yr&quot; per unit area on croplands for the year 2000.
 
@@ -922,7 +929,7 @@ Source: Haberl et al., 2007 (https://www.pnas.org/doi/full/10.1073/pnas.07042431
 				<eqn>296</eqn>
 				<units>gC/m^2/year</units>
 			</aux>
-			<aux name="Cropland actual\nNPP per unit area 2000">
+			<aux name="Cropland actual\nNPP per unit area 2000" ai_state="B">
 				<doc>${No Sensi}
 Total actual net primary production per unit area of cropland for the year 2000, defined as &quot;the sum of harvested NPP, as reported in statistics and other fractions not accounted for in agricultural statistics, i.e., aboveground crop residues (e.g., straw, stover), NPP losses during the growth period, losses resulting from herbivory, the NPP of weeds, and belowground NPP.&quot;
 
@@ -931,7 +938,7 @@ Source: Haberl et al., 2007 (https://www.pnas.org/doi/full/10.1073/pnas.07042431
 				<eqn>397</eqn>
 				<units>gC/m^2/year</units>
 			</aux>
-			<aux name="Grazing land NPP harvested\nor destroyed\nper unit area 2000">
+			<aux name="Grazing land NPP harvested\nor destroyed\nper unit area 2000" ai_state="B">
 				<doc>${No Sensi}
 &quot;All biomass harvested or destroyed during harvest within 1 yr&quot; per unit area of grazing land for the year 2000.
 
@@ -940,7 +947,7 @@ Source: Haberl et al., 2007 (https://www.pnas.org/doi/full/10.1073/pnas.07042431
 				<eqn>41</eqn>
 				<units>gC/m^2/year</units>
 			</aux>
-			<aux name="Grazing land actual\nNPP per unit area 2000">
+			<aux name="Grazing land actual\nNPP per unit area 2000" ai_state="B">
 				<doc>${No Sensi}
 Total actual net primary production of grazing lands per unit area for the year 2000, taking into account &quot;ecosystem and soil degradation, irrigation, and fertilization&quot;, and &quot;reduction of productivity resulting from the conversion of forests to artificial grasslands&quot;.
 
@@ -949,7 +956,7 @@ Source: Haberl et al., 2007 (https://www.pnas.org/doi/full/10.1073/pnas.07042431
 				<eqn>433</eqn>
 				<units>gC/m^2/year</units>
 			</aux>
-			<aux name="Total actual NPP 2000">
+			<aux name="Total actual NPP 2000" ai_state="B">
 				<doc>${No Sensi}
 Sum of total actual net primary production of croplands, grazing lands, infrastructure areas, forests and wilderness, respectively.
 
@@ -958,7 +965,7 @@ Source: Haberl et al., 2007 (https://www.pnas.org/doi/full/10.1073/pnas.07042431
 				<eqn>59.22</eqn>
 				<units>GtC/year</units>
 			</aux>
-			<aux name="Total NPP consumed by human-induced fires 2000">
+			<aux name="Total NPP consumed by human-induced fires 2000" ai_state="B">
 				<doc>${No Sensi}
 Total actual net primary production consumed by &quot;vegetation fires induced by human activities&quot;.
 
@@ -967,7 +974,7 @@ Source: Haberl et al., 2007 (https://www.pnas.org/doi/full/10.1073/pnas.07042431
 				<eqn>1.14</eqn>
 				<units>GtC/year</units>
 			</aux>
-			<aux name="HANPP from fires">
+			<aux name="HANPP from fires" ai_state="B">
 				<doc>Human appropriation of net primary production (HANPP) from human-induced fires. It is expressed as a fraction of the total actual net primary production.
 
 Source: Haberl et al., 2007 (https://www.pnas.org/doi/full/10.1073/pnas.0704243104) and Stenzel et al., 2024 (https://gmd.copernicus.org/articles/17/3235/2024)</doc>
@@ -977,7 +984,7 @@ Source: Haberl et al., 2007 (https://www.pnas.org/doi/full/10.1073/pnas.07042431
 				<eqn>Terrestrial_net_primary_production * &quot;Fraction_of_NPP_consumed_by_human-induced_fires&quot;</eqn>
 				<units>GtC/year</units>
 			</aux>
-			<aux name="Forest NPP harvested or destroyed">
+			<aux name="Forest NPP harvested or destroyed" ai_state="B">
 				<doc>Forest net primary production harvested or destroyed by humans. It is assumed that this includes only timber harvests from managed forestry and conversion of forest to cropland or grassland, aligning with Stenzel et al. and Haberl et al. (excluding litter and non-timber forest products).
 
 Source: Haberl et al., 2007 (https://www.pnas.org/doi/full/10.1073/pnas.0704243104) and Stenzel et al., 2024 (https://gmd.copernicus.org/articles/17/3235/2024)</doc>
@@ -987,7 +994,7 @@ Source: Haberl et al., 2007 (https://www.pnas.org/doi/full/10.1073/pnas.07042431
 				<eqn>timber</eqn>
 				<units>GtC/year</units>
 			</aux>
-			<aux name="HANPP from harvest or destruction" access="output" isee:autocreated="true">
+			<aux name="HANPP from harvest or destruction" ai_state="B" access="output" isee:autocreated="true">
 				<doc>Human appropriation of net primary production (HANPP) from harvest or destruction of net primary production of croplands, grazing lands and forests. It is assumed that the contribution of second-generation biomass plantations (included by Stenzel et al.) is negligible, subject to the condition that the area of such plantations be negligible in relation to the area of cropland, grazing land and forest, respectively.
 
 Source: Haberl et al., 2007 (https://www.pnas.org/doi/full/10.1073/pnas.0704243104) and Stenzel et al., 2024 (https://gmd.copernicus.org/articles/17/3235/2024)</doc>
@@ -997,7 +1004,7 @@ Source: Haberl et al., 2007 (https://www.pnas.org/doi/full/10.1073/pnas.07042431
 				<eqn>Forest_NPP_harvested_or_destroyed + Cropland_NPP_harvested_or_destroyed + Grazing_land_NPP_harvested_or_destroyed</eqn>
 				<units>GtC/year</units>
 			</aux>
-			<aux name="Cropland net primary\nproduction 2000-2020">
+			<aux name="Cropland net primary\nproduction 2000-2020" ai_state="B">
 				<doc>${No Sensi}
 Cropland net primary production for 2000-2020. Wolf et al. give a confidence interval of 5.25 +- 0.46 GtC/yr for year 2011.
 
@@ -1009,7 +1016,7 @@ Source: Wolf et al., 2015 (https://agupubs.onlinelibrary.wiley.com/doi/full/10.1
 				<range min="4.79" max="5.71"/>
 				<units>GtC/year</units>
 			</aux>
-			<aux name="Intended biological\nnitrogen fixation 2000-2020">
+			<aux name="Intended biological\nnitrogen fixation 2000-2020" ai_state="B">
 				<doc>${No Sensi}
 Intended biological nitrogen fixation for 2000-2020. Richardson et al. gave a range of 30-70 MtN/yr for year 2020, from which the midpoint of the range (50 MtN/yr) was selected.
 
@@ -1021,14 +1028,14 @@ Source: Richardson et al., 2023 (https://www.science.org/doi/10.1126/sciadv.adh2
 				<range min="30" max="70"/>
 				<units>MtN/year</units>
 			</aux>
-			<aux name="Intended BNF per unit cropland NPP">
+			<aux name="Intended BNF per unit cropland NPP" ai_state="B">
 				<doc>Intended biological nitrogen fixation per unit of cropland net primary production.
 
 Assumptions: This fraction is constant over time, meaning that a constant fraction of crop net primary production leads to biological nitrogen fixation. This is based on the assumption that net primary production and biological nitrogen fixation are both proportional to the metabolic processes of the crops.</doc>
 				<eqn>&quot;Intended_biological_nitrogen_fixation_2000-2020&quot; / &quot;Cropland_net_primary_production_2000-2020&quot;</eqn>
 				<units>MtN/GtC</units>
 			</aux>
-			<aux name="Intended biological nitrogen fixation">
+			<aux name="Intended biological nitrogen fixation" ai_state="B">
 				<doc>Intended biological nitrogen fixation, defined as the change in biological nitrogen fixation induced by human-grown crops and -plants.</doc>
 				<dimensions>
 					<dim name="Run"/>
@@ -1036,7 +1043,7 @@ Assumptions: This fraction is constant over time, meaning that a constant fracti
 				<eqn>Intended_BNF_per_unit_cropland_NPP * cropland_net_primary_production</eqn>
 				<units>MtN/year</units>
 			</aux>
-			<aux name="Total blue water\nextraction 2000-2020">
+			<aux name="Total blue water\nextraction 2000-2020" ai_state="B">
 				<doc>${No Sensi}
 Total extraction of blue water (surface- and groundwater). Lower estimate from Jägermeyr et al. and higher estimate from Rockström et al., from which the midpoint of the range (3740 km^3/yr) was chosen.
 
@@ -1046,7 +1053,7 @@ Source: Jägermeyr et al., 2017 (https://www.nature.com/articles/ncomms15900) an
 				<range min="3480" max="4000"/>
 				<units>km^3/year</units>
 			</aux>
-			<aux name="Total consumptive blue water use 2000-2020">
+			<aux name="Total consumptive blue water use 2000-2020" ai_state="B">
 				<doc>${No Sensi}
 Total consumptive use of blue water (surface- and groundwater), defined as the difference between the water withdrawn and the water released into the same stock or flow. Lower estimate from Wada et al. and higher estimate from Rockström et al., from which the midpoint of the range (2215.5 km^3/yr) was chosen.
 
@@ -1056,7 +1063,7 @@ Source: Wada et al., 2011 (https://hess.copernicus.org/articles/15/3785/2011) an
 				<range min="1831" max="2600"/>
 				<units>km^3/year</units>
 			</aux>
-			<aux name="UNIT Percent to decimal">
+			<aux name="UNIT Percent to decimal" ai_state="B">
 				<doc>${Unit}
 Conversion factor from decimal to percent.
 
@@ -1113,7 +1120,7 @@ Value: 100</doc>
 				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
 				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="824" page_height="577" isee:page_cols="6" isee:page_rows="2" isee:scroll_y="85" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="768" page_height="588" isee:page_cols="6" isee:page_rows="2" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
 					<stock color="black" background="white" label_side="top">
 						<shape type="rectangle" width="45" height="35"/>
@@ -1176,7 +1183,7 @@ Value: 100</doc>
 					<from>grazing_land_2</from>
 					<to>grazing_land_net_primary_production</to>
 				</connector>
-				<aux label_side="bottom" x="362.833" y="472.084" name="Human appropriation of net primary production"/>
+				<aux label_side="bottom" x="361.583" y="436.084" name="Human appropriation of net primary production"/>
 				<aux x="361.583" y="345.334" name="Holocene net\nprimary production"/>
 				<aux x="448.333" y="432.334" name="HANPP as fraction of\nHolocene net primary production"/>
 				<connector uid="7" angle="331.294">
@@ -1210,13 +1217,13 @@ Value: 100</doc>
 				<aux label_side="bottom" x="192.083" y="946.084" name="Fraction of NPP consumed\nby human-induced fires"/>
 				<aux x="1086.77" y="302.999" name="Fraction\nforest removed High risk\nboundary value"/>
 				<aux font_style="italic" font_weight="bold" x="1477.5" y="232.667" name="total\nwater\nwithdrawal"/>
-				<aux x="1583.7" y="338.472" name="Fraction of total water\nwithdrawal for consumption"/>
+				<aux x="1563" y="331.417" name="Fraction of total water\nwithdrawal for consumption"/>
 				<aux label_side="left" label_angle="135" x="1696.25" y="290.167" name="Maximum amount of\nconsumptive blue water use"/>
 				<connector uid="12" angle="14.6209">
 					<from>total_water_withdrawal</from>
 					<to>Maximum_amount_of_consumptive_blue_water_use</to>
 				</connector>
-				<connector uid="13" angle="23.2288">
+				<connector uid="13" angle="17.2009">
 					<from>Fraction_of_total_water_withdrawal_for_consumption</from>
 					<to>Maximum_amount_of_consumptive_blue_water_use</to>
 				</connector>
@@ -1470,7 +1477,7 @@ Value: 100</doc>
 					<from>&quot;Fraction_of_NPP_consumed_by_human-induced_fires&quot;</from>
 					<to>HANPP_from_fires</to>
 				</connector>
-				<connector uid="62" angle="35.5162">
+				<connector uid="62" angle="13.0571">
 					<from>Human_appropriation_of_net_primary_production</from>
 					<to>HANPP_as_fraction_of_Holocene_net_primary_production</to>
 				</connector>
@@ -1493,15 +1500,15 @@ Value: 100</doc>
 					<from>Grazing_land_NPP_harvested_or_destroyed</from>
 					<to>HANPP_from_harvest_or_destruction</to>
 				</connector>
-				<connector uid="67" angle="346.625">
+				<connector uid="67" angle="6.40737">
 					<from>HANPP_from_harvest_or_destruction</from>
 					<to>Human_appropriation_of_net_primary_production</to>
 				</connector>
-				<connector uid="68" angle="73.4128">
+				<connector uid="68" angle="71.7115">
 					<from>HANPP_from_land_use_change</from>
 					<to>Human_appropriation_of_net_primary_production</to>
 				</connector>
-				<connector uid="69" angle="5.35342">
+				<connector uid="69" angle="6.37909">
 					<from>HANPP_from_fires</from>
 					<to>Human_appropriation_of_net_primary_production</to>
 				</connector>
@@ -1541,11 +1548,11 @@ Value: 100</doc>
 				</connector>
 				<aux label_side="bottom" x="1480.75" y="316.417" name="Total blue water\nextraction 2000-2020"/>
 				<aux x="1480.75" y="378.917" name="Total consumptive blue water use 2000-2020"/>
-				<connector uid="77" angle="19.1719">
+				<connector uid="77" angle="20.9276">
 					<from>&quot;Total_blue_water_extraction_2000-2020&quot;</from>
 					<to>Fraction_of_total_water_withdrawal_for_consumption</to>
 				</connector>
-				<connector uid="78" angle="40.2722">
+				<connector uid="78" angle="48.8315">
 					<from>&quot;Total_consumptive_blue_water_use_2000-2020&quot;</from>
 					<to>Fraction_of_total_water_withdrawal_for_consumption</to>
 				</connector>

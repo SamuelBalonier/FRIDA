@@ -22,7 +22,7 @@
 		</dim>
 		<dim name="Run" size="1"/>
 	</dimensions>
-	<isee:prefs saved_runs="10" keep="false" show_module_prefix="true" live_update_on_drag="false" show_restore_buttons="false" layer="model" isee:design="Deluxe Prev-Next Blue Green Pastel" isee:design_custom="false" interface_secure_mode="true" interface_scale_ui="true" interface_max_page_width="10000" interface_max_page_height="10000" interface_min_page_width="0" interface_min_page_height="0" rifp="true">
+	<isee:prefs saved_runs="10" keep="false" show_module_prefix="true" live_update_on_drag="true" show_restore_buttons="false" layer="model" isee:design="Deluxe Prev-Next Blue Green Pastel" isee:design_custom="false" interface_secure_mode="true" interface_scale_ui="true" interface_max_page_width="10000" interface_max_page_height="10000" interface_min_page_width="0" interface_min_page_height="0" rifp="true">
 		<isee:tag_styles>
 			<isee:tag_style tag="Assumption"/>
 			<isee:tag_style tag="Calibrated Output"/>
@@ -55,7 +55,7 @@
 		<isee:time_format name="Builtin" type="adaptive"/>
 	</isee:time_formats>
 	<isee:number_format_extenders/>
-	<default_format scale_by="1"/>
+	<default_format/>
 	<model_units>
 		<unit name="Gh">
 			<eqn>Giga*h</eqn>
@@ -233,10 +233,22 @@
 			<alias>dmnl</alias>
 			<alias>unitless</alias>
 		</unit>
+		<unit name="G">
+			<eqn>Giga</eqn>
+		</unit>
+		<unit name="GtCO2">
+			<eqn>Giga*tCO2</eqn>
+		</unit>
+		<unit name="GtCH4">
+			<eqn>Giga*tCH4</eqn>
+		</unit>
+		<unit name="GtN2O">
+			<eqn>Giga*tN2O</eqn>
+		</unit>
 	</model_units>
 	<model name="Sea_level_rise_Impacts_and_Adaptation">
 		<variables>
-			<aux name="Willingness to invest\nin flood protection">
+			<aux name="Willingness to invest\nin flood protection" ai_state="B">
 				<doc>Between 0 and 1</doc>
 				<eqn>IF Protection_as_SLR_adaptation_strategy = 1 AND No_SLR_adaptation_strategy = 0 AND TIME &gt; start_year THEN
 1
@@ -244,15 +256,14 @@ ELSE
 0</eqn>
 				<units>1</units>
 			</aux>
-			<aux name="Willingness to retreat under expected flooding">
+			<aux name="Willingness to retreat under expected flooding" ai_state="B">
 				<eqn>IF Retreat_as_SLR_adaptation_strategy=1 AND No_SLR_adaptation_strategy=0 AND TIME &gt; start_year THEN
 1
 ELSE
 0</eqn>
 				<units>1</units>
 			</aux>
-			<module name="Coastal Assets" isee:label="">
-				<format scale_by="auto"/>
+			<module name="Coastal Assets" isee:label="" ai_state="B">
 				<connect to="Concrete.All_storm_damage" from="Coastal_Assets.Asset_storm_damage_because_of_SLR"/>
 				<connect2 to="Concrete.All_storm_damage" from="Coastal_Assets.Asset_storm_damage_because_of_SLR"/>
 				<connect to="Sea_level_rise_costs_and_impacts.All_storm_damage" from="Coastal_Assets.Asset_storm_damage_because_of_SLR"/>
@@ -290,8 +301,7 @@ ELSE
 				<connect to="Coastal_Assets.Willingness_to_retreat_under_expected_flooding" from="Sea_level_rise_Impacts_and_Adaptation.Willingness_to_retreat_under_expected_flooding"/>
 				<connect2 to="Coastal_Assets.Willingness_to_retreat_under_expected_flooding" from="Willingness_to_retreat_under_expected_flooding"/>
 			</module>
-			<module name="Coastal\npopulation" isee:label="">
-				<format scale_by="auto"/>
+			<module name="Coastal\npopulation" isee:label="" ai_state="B">
 				<connect to="Sea_level_rise_costs_and_impacts.Annual_fatalities_due_to_coastal_floods" from="Coastal_population.Annual_fatalities_due_to_coastal_floods"/>
 				<connect2 to="Sea_level_rise_costs_and_impacts.Annual_fatalities_due_to_coastal_floods" from="Coastal_population.Annual_fatalities_due_to_coastal_floods"/>
 				<connect to="Sea_level_rise_costs_and_impacts.Annual_fatalities_due_to_coastal_floods_1" from="Coastal_population.Annual_fatalities_due_to_coastal_floods"/>
@@ -319,8 +329,7 @@ ELSE
 				<connect to="Coastal_population.Retreat_switch" from="Sea_level_rise_Impacts_and_Adaptation.Willingness_to_retreat_under_expected_flooding"/>
 				<connect2 to="Coastal_population.Retreat_switch" from="Willingness_to_retreat_under_expected_flooding"/>
 			</module>
-			<module name="Sea level rise\nadaptation" isee:label="">
-				<format scale_by="auto"/>
+			<module name="Sea level rise\nadaptation" isee:label="" ai_state="B">
 				<connect to="Sea_level_rise_costs_and_impacts.Annual_costs_of_flood_protection_maintenance" from="Sea_level_rise_adaptation.Annual_costs_of_flood_protection_maintenance"/>
 				<connect2 to="Sea_level_rise_costs_and_impacts.Annual_costs_of_flood_protection_maintenance" from="Sea_level_rise_adaptation.Annual_costs_of_flood_protection_maintenance"/>
 				<connect to="Sea_level_rise_costs_and_impacts.Opportunity_costs_of_inundated_coastal_land" from="Sea_level_rise_adaptation.Annual_opportunity_costs_of_inundated_or_abandoned_coastal_land"/>
@@ -366,8 +375,7 @@ ELSE
 				<connect to="Sea_level_rise_adaptation.Willingness_to_invest_in_flood_protection_1" from="Sea_level_rise_Impacts_and_Adaptation.Willingness_to_invest_in_flood_protection"/>
 				<connect2 to="Sea_level_rise_adaptation.Willingness_to_invest_in_flood_protection_1" from="Willingness_to_invest_in_flood_protection"/>
 			</module>
-			<module name="Sea level rise\ncosts and impacts" isee:label="">
-				<format scale_by="auto"/>
+			<module name="Sea level rise\ncosts and impacts" isee:label="" ai_state="B">
 				<connect to="Demographics.global_death_rate_from_coastal_flooding" from="Sea_level_rise_costs_and_impacts.global_death_rate_from_coastal_flooding"/>
 				<connect2 to="Demographics.global_death_rate_from_coastal_flooding" from="Sea_level_rise_costs_and_impacts.global_death_rate_from_coastal_flooding"/>
 				<connect to="Demographics.global_death_rate_from_coastal_flooding_1" from="Sea_level_rise_costs_and_impacts.global_death_rate_from_coastal_flooding"/>
@@ -435,20 +443,19 @@ ELSE
 				<connect to="Sea_level_rise_costs_and_impacts.switch_sea_level_rise_relocation_damage" from="Climate.switch_sea_level_rise_relocation_cost_damage"/>
 				<connect2 to="Sea_level_rise_costs_and_impacts.switch_sea_level_rise_relocation_damage" from="Climate.switch_sea_level_rise_relocation_cost_damage"/>
 			</module>
-			<aux name="No SLR adaptation strategy" access="input">
+			<aux name="No SLR adaptation strategy" ai_state="B" access="input">
 				<eqn>1</eqn>
 				<units>1</units>
 			</aux>
-			<aux name="Protection as SLR adaptation strategy" access="input">
+			<aux name="Protection as SLR adaptation strategy" ai_state="B" access="input">
 				<eqn>0</eqn>
 				<units>1</units>
 			</aux>
-			<aux name="Retreat as SLR adaptation strategy" access="input">
+			<aux name="Retreat as SLR adaptation strategy" ai_state="B" access="input">
 				<eqn>0</eqn>
 				<units>1</units>
 			</aux>
-			<module name="Coastal\nsea level rise" isee:label="">
-				<format scale_by="auto"/>
+			<module name="Coastal\nsea level rise" isee:label="" ai_state="B">
 				<connect to="Sea_level_rise_adaptation.coastal_SLR" from="Coastal_sea_level_rise.Coastal_sea_level_anomaly"/>
 				<connect2 to="Sea_level_rise_adaptation.coastal_SLR" from="Coastal_sea_level_rise.Coastal_sea_level_anomaly"/>
 				<connect to="Sea_level_rise_adaptation.Expected_global_SLR_in_50_years" from="Coastal_sea_level_rise.Expected_global_SLR_over_next_50_years"/>
@@ -472,7 +479,7 @@ ELSE
 				<connect to="Coastal_sea_level_rise.Total_CO2_Emissions" from="Emissions.Total_CO2_Emissions"/>
 				<connect2 to="Coastal_sea_level_rise.Total_CO2_Emissions" from="Emissions.Total_CO2_Emissions"/>
 			</module>
-			<aux name="start year" access="input">
+			<aux name="start year" ai_state="B" access="input">
 				<eqn>2025</eqn>
 				<units>Year</units>
 			</aux>
@@ -665,7 +672,7 @@ From SSP data, it seems that in SSP5-8.5 the well protected population grows unt
 	</model>
 	<model name="Coastal_Assets">
 		<variables>
-			<stock name="Coastal assets" access="output" isee:autocreated="true">
+			<stock name="Coastal assets" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -677,7 +684,7 @@ From SSP data, it seems that in SSP5-8.5 the well protected population grows unt
 				<outflow>Loss_of_coastal_assets_that_are_not_rebuild_after_storm_surge</outflow>
 				<units>bc$</units>
 			</stock>
-			<flow name="Increase of coastal\nasset values\nthrough internal growth">
+			<flow name="Increase of coastal\nasset values\nthrough internal growth" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -691,7 +698,7 @@ NAN</eqn>
 				<format precision="full"/>
 				<units>bc$/year</units>
 			</flow>
-			<flow name="Proactive retreat\nof coastal assets" access="output" isee:autocreated="true">
+			<flow name="Proactive retreat\nof coastal assets" ai_state="B" access="output" isee:autocreated="true">
 				<doc>Immobile assets can only be abandoned by people who still had some assets before they left. Assume that these are only the people which are retreating proactively.
 
 Proactive retreat is in this model actually only happening after a retreat time scale. However, we immediately deduct this from the coastal assets stock, to avoid double counting of damages. The value of these assets that is lost is then assumed to be fully part of retreat damage, so that basically decommissioned assets are safe from flood damages, which is kind of wrong.</doc>
@@ -702,14 +709,14 @@ Proactive retreat is in this model actually only happening after a retreat time 
 				<eqn>Coastal_assets* relative_annual_proactive_retreat_of_assets / (1.0 - Total_removed_fraction_of_original_asset_distribution )</eqn>
 				<units>bc$/year</units>
 			</flow>
-			<aux name="US GDP per capita in 2010" access="output" isee:autocreated="true">
+			<aux name="US GDP per capita in 2010" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${External Parameter,No Sensi}
 Current value is from:
 https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD?locations=US</doc>
 				<eqn>67.47</eqn>
 				<units>bc$/Mp</units>
 			</aux>
-			<aux name="Flood damage\nresilience" access="output" isee:autocreated="true">
+			<aux name="Flood damage\nresilience" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -717,7 +724,7 @@ https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD?locations=US</doc>
 				<eqn>GDP_per_capita_in_coastal_zones / (GDP_per_capita_in_coastal_zones + US_GDP_per_capita_in_2010)</eqn>
 				<units>1</units>
 			</aux>
-			<aux name="Likelihood that people still\ninvest in\ncoastal zones">
+			<aux name="Likelihood that people still\ninvest in\ncoastal zones" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -725,7 +732,7 @@ https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD?locations=US</doc>
 				<eqn>(1 - MAX(0,  (Expected_net_global_flood_height_in_50_years[Run,insufficient]) / (Expected_net_global_flood_height_in_50_years[Run,insufficient]+Effective_flood_height_at_which_only_half_the_investment_would_be_made[Run]))) * Expected_susceptible_fraction_of_original_assets_in_50_years + (1 - Expected_susceptible_fraction_of_original_assets_in_50_years)</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Effective flood height at which only half\nthe investment would be made">
+			<aux name="Effective flood height at which only half\nthe investment would be made" ai_state="B">
 				<doc>${Assumption,Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -735,7 +742,7 @@ https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD?locations=US</doc>
 				<range min="0.5" max="3"/>
 				<units>metre</units>
 			</aux>
-			<aux name="Theoretical coastal\nasset value growth">
+			<aux name="Theoretical coastal\nasset value growth" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -743,7 +750,7 @@ https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD?locations=US</doc>
 				<eqn>Coastal_assets*Reference_growth_rate_for_coastal_assets[Run]</eqn>
 				<units>bc$/year</units>
 			</aux>
-			<aux name="Actual coastal asset growth">
+			<aux name="Actual coastal asset growth" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -754,7 +761,7 @@ ELSE
 Theoretical_coastal_asset_value_growth</eqn>
 				<units>bc$/year</units>
 			</aux>
-			<aux name="GDP per capita\nin coastal zones" access="input">
+			<aux name="GDP per capita\nin coastal zones" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -762,13 +769,13 @@ Theoretical_coastal_asset_value_growth</eqn>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>bc$/Mp</units>
 			</aux>
-			<aux name="time over which coastal assets retreat">
+			<aux name="time over which coastal assets retreat" ai_state="B">
 				<doc>${Unit}
 </doc>
 				<eqn>1</eqn>
 				<units>year</units>
 			</aux>
-			<aux name="Fraction of original asset\ndistribution that is generally susceptible to storm surge damage">
+			<aux name="Fraction of original asset\ndistribution that is generally susceptible to storm surge damage" ai_state="B">
 				<doc>This function was fitted to DIVA data for different levels of effective flood height.</doc>
 				<dimensions>
 					<dim name="Run"/>
@@ -777,7 +784,7 @@ Theoretical_coastal_asset_value_growth</eqn>
 				<eqn>(Asset_storm_susceptibility_max_fraction[Coastal_Protection_level] / (1.0 + EXP(-Asset_storm_susceptibility_logistic_growth_rate[Coastal_Protection_level] * (Net_global_flood_height_1 - Asset_storm_susceptibility_halfpoint[Coastal_Protection_level]) ) )) + Asset_storm_susceptibility_baseline_value[Coastal_Protection_level]</eqn>
 				<units>1</units>
 			</aux>
-			<aux name="Asset storm susceptibility halfpoint">
+			<aux name="Asset storm susceptibility halfpoint" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -791,7 +798,7 @@ Theoretical_coastal_asset_value_growth</eqn>
 				</element>
 				<units>metre</units>
 			</aux>
-			<aux name="Asset storm susceptibility\nlogistic growth rate">
+			<aux name="Asset storm susceptibility\nlogistic growth rate" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -805,7 +812,7 @@ Theoretical_coastal_asset_value_growth</eqn>
 				</element>
 				<units>1/metre</units>
 			</aux>
-			<aux name="Asset storm damage because of SLR" access="output" isee:autocreated="true">
+			<aux name="Asset storm damage because of SLR" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -813,7 +820,7 @@ Theoretical_coastal_asset_value_growth</eqn>
 				<eqn>Maxmium_fraction_of_assets_destroyed_in_a_storm_surge[Run] * (1.0 - Flood_damage_resilience) * Assets_that_experience_storm_surge_damage_because_of_SLR</eqn>
 				<units>bc$/year</units>
 			</aux>
-			<aux name="asset inundation halfpoint">
+			<aux name="asset inundation halfpoint" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -827,7 +834,7 @@ Theoretical_coastal_asset_value_growth</eqn>
 				</element>
 				<units>metre</units>
 			</aux>
-			<aux name="asset inundation\nlogistic growth rate">
+			<aux name="asset inundation\nlogistic growth rate" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -841,7 +848,7 @@ Theoretical_coastal_asset_value_growth</eqn>
 				</element>
 				<units>1/metre</units>
 			</aux>
-			<aux name="asset inundation\nmax fraction">
+			<aux name="asset inundation\nmax fraction" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -855,7 +862,7 @@ Theoretical_coastal_asset_value_growth</eqn>
 				</element>
 				<units>1</units>
 			</aux>
-			<flow name="Reactive retreat\nof coastal assets" access="output" isee:autocreated="true">
+			<flow name="Reactive retreat\nof coastal assets" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -863,7 +870,7 @@ Theoretical_coastal_asset_value_growth</eqn>
 				<eqn>Coastal_assets * MAX(0.0,  (Inundated_fraction_of_original_coastal_assets_distribution - DELAY(Total_removed_fraction_of_original_asset_distribution,  1, Initial_inundated_and_retreated_asset_fraction[Coastal_Protection_level])) / (1.0 - DELAY(Total_removed_fraction_of_original_asset_distribution,  1, Initial_inundated_and_retreated_asset_fraction[Coastal_Protection_level])) ) / time_over_which_coastal_assets_retreat</eqn>
 				<units>bc$/year</units>
 			</flow>
-			<aux name="Expected susceptible fraction\nof original assets in 50 years">
+			<aux name="Expected susceptible fraction\nof original assets in 50 years" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -871,11 +878,11 @@ Theoretical_coastal_asset_value_growth</eqn>
 				<eqn>Asset_storm_susceptibility_max_fraction[Coastal_Protection_level] / (1.0 + EXP(-Asset_storm_susceptibility_logistic_growth_rate[Coastal_Protection_level]*(Expected_net_global_flood_height_in_50_years_1 - Asset_storm_susceptibility_halfpoint[Coastal_Protection_level]) ) ) + Asset_storm_susceptibility_baseline_value[Coastal_Protection_level]</eqn>
 				<units>1</units>
 			</aux>
-			<aux name="Willingness to retreat under expected flooding" access="input">
+			<aux name="Willingness to retreat under expected flooding" ai_state="B" access="input">
 				<eqn>TIME</eqn>
 				<units>1</units>
 			</aux>
-			<aux name="Proactive retreat time scale" access="output" isee:autocreated="true">
+			<aux name="Proactive retreat time scale" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Assumption,Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -885,7 +892,7 @@ Theoretical_coastal_asset_value_growth</eqn>
 				<range min="5" max="25"/>
 				<units>year</units>
 			</aux>
-			<stock name="Retreated fraction\nof original coastal\nassets distribution">
+			<stock name="Retreated fraction\nof original coastal\nassets distribution" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -894,7 +901,7 @@ Theoretical_coastal_asset_value_growth</eqn>
 				<inflow>relative_annual_proactive_retreat_of_assets</inflow>
 				<units>1</units>
 			</stock>
-			<flow name="relative annual proactive\nretreat of assets">
+			<flow name="relative annual proactive\nretreat of assets" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -902,7 +909,7 @@ Theoretical_coastal_asset_value_growth</eqn>
 				<eqn>MAX(0,  susceptible_fraction_willing_to_retreat - Total_removed_fraction_of_original_asset_distribution) / Proactive_retreat_time_scale[Run]</eqn>
 				<units>1/year</units>
 			</flow>
-			<aux name="Total removed\nfraction of original asset\ndistribution" access="output" isee:autocreated="true">
+			<aux name="Total removed\nfraction of original asset\ndistribution" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -910,7 +917,7 @@ Theoretical_coastal_asset_value_growth</eqn>
 				<eqn>MAX(Inundated_fraction_of_original_coastal_assets_distribution, Retreated_fraction_of_original_coastal_assets_distribution)</eqn>
 				<units>1</units>
 			</aux>
-			<aux name="Actually susceptible\ncoastal asset fraction">
+			<aux name="Actually susceptible\ncoastal asset fraction" ai_state="B">
 				<doc>Assume here that the asset fraction that is susceptible to storm damages is always larger than the fraction of inundated or retreated assets, Also, assume that inundated or retreated assets where part of those assets that were susceptible to storm damages.</doc>
 				<dimensions>
 					<dim name="Run"/>
@@ -919,7 +926,7 @@ Theoretical_coastal_asset_value_growth</eqn>
 				<eqn>MAX(0, (Fraction_of_original_asset_distribution_that_is_generally_susceptible_to_storm_surge_damage-Total_removed_fraction_of_original_asset_distribution)/(1.0 - Total_removed_fraction_of_original_asset_distribution))</eqn>
 				<units>1</units>
 			</aux>
-			<flow name="Loss of coastal assets that are not rebuild after storm surge">
+			<flow name="Loss of coastal assets that are not rebuild after storm surge" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -927,7 +934,7 @@ Theoretical_coastal_asset_value_growth</eqn>
 				<eqn>(1-Fraction_of_storm_damages_that_is_repaired[Run])*Asset_storm_damage_because_of_SLR</eqn>
 				<units>bc$/year</units>
 			</flow>
-			<aux name="Fraction of storm damages\nthat is repaired">
+			<aux name="Fraction of storm damages\nthat is repaired" ai_state="B">
 				<doc>${Assumption,Internal Calibration Parameter}
 This is 0 in CIAM, assuming that everything is rebuilt. Here, we assume that 0 - 20% are not rebuilt after a storm surge.</doc>
 				<dimensions>
@@ -937,7 +944,7 @@ This is 0 in CIAM, assuming that everything is rebuilt. Here, we assume that 0 -
 				<range min="0.75" max="1"/>
 				<units>1</units>
 			</aux>
-			<aux name="Expected net global\nflood height in 50 years" access="input">
+			<aux name="Expected net global\nflood height in 50 years" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -945,7 +952,7 @@ This is 0 in CIAM, assuming that everything is rebuilt. Here, we assume that 0 -
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>metre</units>
 			</aux>
-			<aux name="Net global\nflood height" access="input">
+			<aux name="Net global\nflood height" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -969,7 +976,7 @@ This is 0 in CIAM, assuming that everything is rebuilt. Here, we assume that 0 -
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>metre</units>
 			</aux>
-			<aux name="Initial inundated and retreated asset fraction">
+			<aux name="Initial inundated and retreated asset fraction" ai_state="B">
 				<doc>${External Parameter}
 </doc>
 				<dimensions>
@@ -978,7 +985,7 @@ This is 0 in CIAM, assuming that everything is rebuilt. Here, we assume that 0 -
 				<eqn>asset_inundation_max_fraction[Coastal_Protection_level] / (1.0 + EXP(-asset_inundation_logistic_growth_rate[Coastal_Protection_level]*(0.0 - asset_inundation_halfpoint[Coastal_Protection_level]) ) )</eqn>
 				<units>1</units>
 			</aux>
-			<aux name="Asset storm susceptibility max fraction">
+			<aux name="Asset storm susceptibility max fraction" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -992,7 +999,7 @@ This is 0 in CIAM, assuming that everything is rebuilt. Here, we assume that 0 -
 				</element>
 				<units>1</units>
 			</aux>
-			<aux name="susceptible fraction willing to retreat">
+			<aux name="susceptible fraction willing to retreat" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -1000,20 +1007,20 @@ This is 0 in CIAM, assuming that everything is rebuilt. Here, we assume that 0 -
 				<eqn>Expected_susceptible_fraction_of_original_assets_in_50_years*Willingness_to_retreat_under_expected_flooding</eqn>
 				<units>1</units>
 			</aux>
-			<aux name="Reference growth rate for coastal assets">
+			<aux name="Reference growth rate for coastal assets" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>TREND(Net_global_financial_assets_in_real_terms, time_for_coastal_asset_growth_rate_calculation, initial_growth_rate_of_coastal_assets)</eqn>
 				<units>1/year</units>
 			</aux>
-			<aux name="time for coastal asset growth\nrate calculation">
+			<aux name="time for coastal asset growth\nrate calculation" ai_state="B">
 				<doc>${Unit}
 </doc>
 				<eqn>1</eqn>
 				<units>year</units>
 			</aux>
-			<aux name="initial growth rate\nof coastal assets">
+			<aux name="initial growth rate\nof coastal assets" ai_state="B">
 				<doc>${Internal Calibration Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -1022,35 +1029,35 @@ This is 0 in CIAM, assuming that everything is rebuilt. Here, we assume that 0 -
 				<eqn>0.035</eqn>
 				<units>1</units>
 			</aux>
-			<aux name="Investment going from insufficiently\nto well protected\ncoastal assets">
+			<aux name="Investment going from insufficiently\nto well protected\ncoastal assets" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>Fraction_of_assets_that_has_to_stay_at_the_coast * (SUM(Theoretical_coastal_asset_value_growth[Run,*]) - SUM(Actual_coastal_asset_growth[Run,*]))</eqn>
 				<units>bc$/year</units>
 			</aux>
-			<aux name="Bank\nAssets 1" access="input">
+			<aux name="Bank\nAssets 1" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>b$</units>
 			</aux>
-			<aux name="Net global financial\nassets in real terms" access="output" isee:autocreated="true">
+			<aux name="Net global financial\nassets in real terms" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(Bank_Assets_1-Government_Debt)/&quot;inflation_adjustment_b$_per_bc$&quot;</eqn>
 				<units>bc$</units>
 			</aux>
-			<aux name="inflation adjustment b$ per bc$" access="input">
+			<aux name="inflation adjustment b$ per bc$" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>b$/bc$</units>
 			</aux>
-			<aux name="Initial fraction of assets\nthat are on the coast">
+			<aux name="Initial fraction of assets\nthat are on the coast" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 This is the 2010 value, but in the future we should account for coastal migration to get this right.
 
@@ -1062,7 +1069,7 @@ The value comes from taking population data for the segments in DIVA and multipl
 				<range min="0.12" max="0.14"/>
 				<units>1</units>
 			</aux>
-			<aux name="Initial split of\nasset distribution">
+			<aux name="Initial split of\nasset distribution" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -1076,14 +1083,14 @@ The value comes from taking population data for the segments in DIVA and multipl
 				</element>
 				<units>1</units>
 			</aux>
-			<stock name="Government\nDebt" access="input">
+			<stock name="Government\nDebt" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>B$</units>
 			</stock>
-			<aux name="Asset storm exposure\nmax fraction">
+			<aux name="Asset storm exposure\nmax fraction" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -1097,7 +1104,7 @@ The value comes from taking population data for the segments in DIVA and multipl
 				</element>
 				<units>1/year</units>
 			</aux>
-			<aux name="Asset storm exposure\nlogistic growth rate">
+			<aux name="Asset storm exposure\nlogistic growth rate" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -1111,7 +1118,7 @@ The value comes from taking population data for the segments in DIVA and multipl
 				</element>
 				<units>1/metre</units>
 			</aux>
-			<aux name="Asset storm exposure halfpoint">
+			<aux name="Asset storm exposure halfpoint" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -1125,7 +1132,7 @@ The value comes from taking population data for the segments in DIVA and multipl
 				</element>
 				<units>metre</units>
 			</aux>
-			<aux name="Assets that experience storm surge damage because of SLR">
+			<aux name="Assets that experience storm surge damage because of SLR" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -1133,7 +1140,7 @@ The value comes from taking population data for the segments in DIVA and multipl
 				<eqn>Coastal_assets*Fraction_of_assets_that_experiences_storm_surge_damages_because_of_SLR</eqn>
 				<units>bc$/year</units>
 			</aux>
-			<aux name="Fraction of assets that experiences storm surge damages because of SLR">
+			<aux name="Fraction of assets that experiences storm surge damages because of SLR" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -1141,7 +1148,7 @@ The value comes from taking population data for the segments in DIVA and multipl
 				<eqn>MAX(0,  Fraction_of_original_asset_distribution_that_annualy_experiences_storm_surge_damage-Fraction_of_original_asset_distribution_that_experiences_storm_surge_damage_in_1980)*Asset_exposure_reduction_because_of_retreat</eqn>
 				<units>1/year</units>
 			</aux>
-			<aux name="Fraction of original asset distribution that experiences storm surge damage in 1980">
+			<aux name="Fraction of original asset distribution that experiences storm surge damage in 1980" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -1149,7 +1156,7 @@ The value comes from taking population data for the segments in DIVA and multipl
 				<eqn>INIT(Fraction_of_original_asset_distribution_that_annualy_experiences_storm_surge_damage)</eqn>
 				<units>1/year</units>
 			</aux>
-			<aux name="Fraction of original asset\ndistribution that annualy\nexperiences storm surge damage">
+			<aux name="Fraction of original asset\ndistribution that annualy\nexperiences storm surge damage" ai_state="B">
 				<doc>This function was fitted to DIVA data for different levels of effective flood height.</doc>
 				<dimensions>
 					<dim name="Run"/>
@@ -1158,7 +1165,7 @@ The value comes from taking population data for the segments in DIVA and multipl
 				<eqn>(Asset_storm_exposure_max_fraction[Coastal_Protection_level] / (1.0 + EXP(-Asset_storm_exposure_logistic_growth_rate[Coastal_Protection_level] * (Net_global_flood_height_1 - Asset_storm_exposure_halfpoint[Coastal_Protection_level]) ) )) + Asset_storm_exposure_baseline_value[Coastal_Protection_level]</eqn>
 				<units>1/year</units>
 			</aux>
-			<aux name="Asset exposure reduction\nbecause of retreat">
+			<aux name="Asset exposure reduction\nbecause of retreat" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -1166,7 +1173,7 @@ The value comes from taking population data for the segments in DIVA and multipl
 				<eqn>Actually_susceptible_coastal_asset_fraction/Fraction_of_original_asset_distribution_that_is_generally_susceptible_to_storm_surge_damage</eqn>
 				<units>1</units>
 			</aux>
-			<aux name="Asset storm susceptibility\nbaseline value">
+			<aux name="Asset storm susceptibility\nbaseline value" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -1180,7 +1187,7 @@ The value comes from taking population data for the segments in DIVA and multipl
 				</element>
 				<units>1</units>
 			</aux>
-			<aux name="Asset storm exposure\nbaseline value">
+			<aux name="Asset storm exposure\nbaseline value" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -1194,7 +1201,7 @@ The value comes from taking population data for the segments in DIVA and multipl
 				</element>
 				<units>1/year</units>
 			</aux>
-			<aux name="Fraction of assets that has to stay at the coast">
+			<aux name="Fraction of assets that has to stay at the coast" ai_state="B">
 				<doc>${Assumption,Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -1204,7 +1211,7 @@ The value comes from taking population data for the segments in DIVA and multipl
 				<range min="0.2" max="0.8"/>
 				<units>1</units>
 			</aux>
-			<aux name="Coastal zone\ndivestment threshold">
+			<aux name="Coastal zone\ndivestment threshold" ai_state="B">
 				<doc>${Assumption,Internal Calibration Parameter}
 This is a technical threshold parameter to determine when a coastal zone is perceived as &quot;safe&quot; and when not.</doc>
 				<dimensions>
@@ -1214,7 +1221,7 @@ This is a technical threshold parameter to determine when a coastal zone is perc
 				<range min="0.9" max="1"/>
 				<units>1</units>
 			</aux>
-			<aux name="Inundated fraction of original coastal assets distribution">
+			<aux name="Inundated fraction of original coastal assets distribution" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -1222,7 +1229,7 @@ This is a technical threshold parameter to determine when a coastal zone is perc
 				<eqn>asset_inundation_max_fraction[Coastal_Protection_level] / (1.0 + EXP(-asset_inundation_logistic_growth_rate[Coastal_Protection_level]*(Net_global_flood_height - asset_inundation_halfpoint[Coastal_Protection_level]) ) )</eqn>
 				<units>1</units>
 			</aux>
-			<aux name="Maxmium fraction of assets destroyed in a storm surge">
+			<aux name="Maxmium fraction of assets destroyed in a storm surge" ai_state="B">
 				<doc>${Assumption,Internal Calibration Parameter}
 This value was hand-calibrated so that the overall annual SLR-driven storm damages match the projections from the CIAM model.</doc>
 				<dimensions>
@@ -1711,7 +1718,7 @@ This value was hand-calibrated so that the overall annual SLR-driven storm damag
 	</model>
 	<model name="Coastal_population">
 		<variables>
-			<stock name="Coastal\npopulation" access="output" isee:autocreated="true">
+			<stock name="Coastal\npopulation" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -1723,7 +1730,7 @@ This value was hand-calibrated so that the overall annual SLR-driven storm damag
 				<outflow>Reactive_retreat_of_people_from_the_coast</outflow>
 				<units>Mp</units>
 			</stock>
-			<flow name="Population growth in\ncoastal areas">
+			<flow name="Population growth in\ncoastal areas" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -1731,7 +1738,7 @@ This value was hand-calibrated so that the overall annual SLR-driven storm damag
 				<eqn>Coastal_population[Run,Coastal_Protection_level]*population_growth_rate[Run]</eqn>
 				<units>Mp/year</units>
 			</flow>
-			<flow name="Annual fatalities due to\ncoastal floods" access="output" isee:autocreated="true">
+			<flow name="Annual fatalities due to\ncoastal floods" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -1739,7 +1746,7 @@ This value was hand-calibrated so that the overall annual SLR-driven storm damag
 				<eqn>Number_of_people_flooded_annually_in_storm_surges[Run,Coastal_Protection_level]*Fatality_rate_in_flood_events[Run]</eqn>
 				<units>Mp/year</units>
 			</flow>
-			<flow name="Proactive retreat of people from the coast" access="output" isee:autocreated="true">
+			<flow name="Proactive retreat of people from the coast" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -1747,7 +1754,7 @@ This value was hand-calibrated so that the overall annual SLR-driven storm damag
 				<eqn>Coastal_population * relative_annual_proactive_retreat_of_people / (1.0 - Total_removed_fraction_of_original_population_distribution )</eqn>
 				<units>Mp/year</units>
 			</flow>
-			<aux name="Coastal\npopulation in 1980">
+			<aux name="Coastal\npopulation in 1980" ai_state="B">
 				<doc>${External Parameter}
 575.6106582 Mp is the total population within the DIVA database (in 2010), but global population was only ~0.66 of that in 1980</doc>
 				<dimensions>
@@ -1761,7 +1768,7 @@ This value was hand-calibrated so that the overall annual SLR-driven storm damag
 				</element>
 				<units>Mp</units>
 			</aux>
-			<aux name="Number of\npeople flooded\nannually in storm surges" access="output" isee:autocreated="true">
+			<aux name="Number of\npeople flooded\nannually in storm surges" ai_state="B" access="output" isee:autocreated="true">
 				<doc>If there is an improved distinction between protected/unprotected coastline, this should probably also be reworked.
 
 
@@ -1821,7 +1828,7 @@ Reimann et al. (2023):
 				<eqn>(1.0 - Flood_damage_resilience_in_unprotected_areas)*People_that_experience_storm_surges_because_of_SLR</eqn>
 				<units>Mp/year</units>
 			</aux>
-			<aux name="Fatality rate\nin flood events">
+			<aux name="Fatality rate\nin flood events" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 0.01 is as in CIAM (Diaz, 2016, SI), based on Jonkman and Vrijling (2008)
 
@@ -1839,7 +1846,7 @@ Jonkman S, Vrijling J (2008) Loss of life due to floods. Journal of Flood Risk M
 				<range min="0.005" max="0.02"/>
 				<units>1</units>
 			</aux>
-			<aux name="Flood damage resilience in unprotected areas" access="input">
+			<aux name="Flood damage resilience in unprotected areas" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -1847,7 +1854,7 @@ Jonkman S, Vrijling J (2008) Loss of life due to floods. Journal of Flood Risk M
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>1</units>
 			</aux>
-			<aux name="Expected susceptible fraction\nof population in 50 years">
+			<aux name="Expected susceptible fraction\nof population in 50 years" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -1855,7 +1862,7 @@ Jonkman S, Vrijling J (2008) Loss of life due to floods. Journal of Flood Risk M
 				<eqn>population_storm_susceptibility_max_fraction[Coastal_Protection_level] / (1.0 + EXP(-population_storm_susceptibility_logistic_growth_rate[Coastal_Protection_level]*(Expected_net_global_flood_height_in_50_years - population_storm_susceptibility_halfpoint[Coastal_Protection_level]) ) ) + population_storm_susceptibility_baseline_value[Coastal_Protection_level]</eqn>
 				<units>1</units>
 			</aux>
-			<aux name="Fraction of original people\ndistribution that is generally susceptible\nto storm damage">
+			<aux name="Fraction of original people\ndistribution that is generally susceptible\nto storm damage" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -1863,7 +1870,7 @@ Jonkman S, Vrijling J (2008) Loss of life due to floods. Journal of Flood Risk M
 				<eqn>population_storm_susceptibility_max_fraction[Coastal_Protection_level] / (1.0 + EXP(-population_storm_susceptibility_logistic_growth_rate[Coastal_Protection_level]*(Net_global_flood_height - population_storm_susceptibility_halfpoint[Coastal_Protection_level]) ) ) + population_storm_susceptibility_baseline_value[Coastal_Protection_level]</eqn>
 				<units>1</units>
 			</aux>
-			<aux name="population storm\nsusceptibility halfpoint">
+			<aux name="population storm\nsusceptibility halfpoint" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -1877,7 +1884,7 @@ Jonkman S, Vrijling J (2008) Loss of life due to floods. Journal of Flood Risk M
 				</element>
 				<units>metre</units>
 			</aux>
-			<aux name="population storm susceptibility\nlogistic growth rate">
+			<aux name="population storm susceptibility\nlogistic growth rate" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -1891,7 +1898,7 @@ Jonkman S, Vrijling J (2008) Loss of life due to floods. Journal of Flood Risk M
 				</element>
 				<units>1/metre</units>
 			</aux>
-			<aux name="population inundation halfpoint">
+			<aux name="population inundation halfpoint" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -1905,7 +1912,7 @@ Jonkman S, Vrijling J (2008) Loss of life due to floods. Journal of Flood Risk M
 				</element>
 				<units>metre</units>
 			</aux>
-			<aux name="population inundation logistic growth rate">
+			<aux name="population inundation logistic growth rate" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -1919,7 +1926,7 @@ Jonkman S, Vrijling J (2008) Loss of life due to floods. Journal of Flood Risk M
 				</element>
 				<units>1/metre</units>
 			</aux>
-			<aux name="Population inundation max fraction">
+			<aux name="Population inundation max fraction" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -1933,7 +1940,7 @@ Jonkman S, Vrijling J (2008) Loss of life due to floods. Journal of Flood Risk M
 				</element>
 				<units>1</units>
 			</aux>
-			<stock name="Retreated fraction\nof original coastal\npopulation distribution">
+			<stock name="Retreated fraction\nof original coastal\npopulation distribution" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -1942,7 +1949,7 @@ Jonkman S, Vrijling J (2008) Loss of life due to floods. Journal of Flood Risk M
 				<inflow>relative_annual_proactive_retreat_of_people</inflow>
 				<units>1</units>
 			</stock>
-			<flow name="relative annual proactive\nretreat of people">
+			<flow name="relative annual proactive\nretreat of people" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -1950,18 +1957,18 @@ Jonkman S, Vrijling J (2008) Loss of life due to floods. Journal of Flood Risk M
 				<eqn>MAX(0,  susceptible_fraction_willing_to_retreat - Retreated_fraction_of_original_coastal_population_distribution) / Proactive_retreat_time_scale[Run]</eqn>
 				<units>1/year</units>
 			</flow>
-			<aux name="Retreat switch" access="input">
+			<aux name="Retreat switch" ai_state="B" access="input">
 				<eqn>0.25 {0, 1}</eqn>
 				<units>1</units>
 			</aux>
-			<aux name="Proactive retreat time scale" access="input">
+			<aux name="Proactive retreat time scale" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>20</eqn>
 				<units>year</units>
 			</aux>
-			<flow name="Reactive retreat of\npeople from the coast" access="output" isee:autocreated="true">
+			<flow name="Reactive retreat of\npeople from the coast" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -1969,7 +1976,7 @@ Jonkman S, Vrijling J (2008) Loss of life due to floods. Journal of Flood Risk M
 				<eqn>Coastal_population* MAX(0,  Inundated_fraction_of_original_coastal_population_distribution - DELAY(Total_removed_fraction_of_original_population_distribution, 1, Initial_inundated_and_retreated_people_fraction[Coastal_Protection_level]) / (1.0 - DELAY(Total_removed_fraction_of_original_population_distribution, 1, Initial_inundated_and_retreated_people_fraction[Coastal_Protection_level])) )  / time_over_which_coastal_people_retreat</eqn>
 				<units>Mp/year</units>
 			</flow>
-			<aux name="Total removed\nfraction of original\npopulation distribution">
+			<aux name="Total removed\nfraction of original\npopulation distribution" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -1977,7 +1984,7 @@ Jonkman S, Vrijling J (2008) Loss of life due to floods. Journal of Flood Risk M
 				<eqn>MAX(Inundated_fraction_of_original_coastal_population_distribution, Retreated_fraction_of_original_coastal_population_distribution)</eqn>
 				<units>1</units>
 			</aux>
-			<aux name="Net global\nflood height" access="input">
+			<aux name="Net global\nflood height" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -1985,7 +1992,7 @@ Jonkman S, Vrijling J (2008) Loss of life due to floods. Journal of Flood Risk M
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>metre</units>
 			</aux>
-			<aux name="Expected net global\nflood height in 50 years" access="input">
+			<aux name="Expected net global\nflood height in 50 years" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -1993,13 +2000,13 @@ Jonkman S, Vrijling J (2008) Loss of life due to floods. Journal of Flood Risk M
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>metre</units>
 			</aux>
-			<aux name="time over which\ncoastal people retreat">
+			<aux name="time over which\ncoastal people retreat" ai_state="B">
 				<doc>${Unit}
 </doc>
 				<eqn>1</eqn>
 				<units>year</units>
 			</aux>
-			<aux name="Actually susceptible people fraction">
+			<aux name="Actually susceptible people fraction" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -2007,7 +2014,7 @@ Jonkman S, Vrijling J (2008) Loss of life due to floods. Journal of Flood Risk M
 				<eqn>MAX(0, (Fraction_of_original_people_distribution_that_is_generally_susceptible_to_storm_damage-Total_removed_fraction_of_original_population_distribution)/(1.0 - Total_removed_fraction_of_original_population_distribution))</eqn>
 				<units>1</units>
 			</aux>
-			<aux name="Initial inundated and\nretreated people fraction">
+			<aux name="Initial inundated and\nretreated people fraction" ai_state="B">
 				<doc>${External Parameter}
 </doc>
 				<dimensions>
@@ -2016,7 +2023,7 @@ Jonkman S, Vrijling J (2008) Loss of life due to floods. Journal of Flood Risk M
 				<eqn>Population_inundation_max_fraction[Coastal_Protection_level] / (1.0 + EXP(-population_inundation_logistic_growth_rate[Coastal_Protection_level]*(0.0 - population_inundation_halfpoint[Coastal_Protection_level]) ) )</eqn>
 				<units>1</units>
 			</aux>
-			<aux name="population storm\nsusceptibility max fraction">
+			<aux name="population storm\nsusceptibility max fraction" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -2030,7 +2037,7 @@ Jonkman S, Vrijling J (2008) Loss of life due to floods. Journal of Flood Risk M
 				</element>
 				<units>1</units>
 			</aux>
-			<aux name="susceptible fraction willing to retreat">
+			<aux name="susceptible fraction willing to retreat" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -2038,14 +2045,14 @@ Jonkman S, Vrijling J (2008) Loss of life due to floods. Journal of Flood Risk M
 				<eqn>Expected_susceptible_fraction_of_population_in_50_years*Retreat_switch</eqn>
 				<units>1</units>
 			</aux>
-			<aux name="population growth rate" access="input">
+			<aux name="population growth rate" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>1/year</units>
 			</aux>
-			<aux name="population storm exposure\nmax fraction">
+			<aux name="population storm exposure\nmax fraction" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -2059,7 +2066,7 @@ Jonkman S, Vrijling J (2008) Loss of life due to floods. Journal of Flood Risk M
 				</element>
 				<units>1/year</units>
 			</aux>
-			<aux name="population storm exposure\nlogistic growth rate">
+			<aux name="population storm exposure\nlogistic growth rate" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -2073,7 +2080,7 @@ Jonkman S, Vrijling J (2008) Loss of life due to floods. Journal of Flood Risk M
 				</element>
 				<units>1/metre</units>
 			</aux>
-			<aux name="population exposure\ndamage halfpoint">
+			<aux name="population exposure\ndamage halfpoint" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -2087,7 +2094,7 @@ Jonkman S, Vrijling J (2008) Loss of life due to floods. Journal of Flood Risk M
 				</element>
 				<units>metre</units>
 			</aux>
-			<aux name="People that experience storm\nsurges because of SLR">
+			<aux name="People that experience storm\nsurges because of SLR" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -2095,7 +2102,7 @@ Jonkman S, Vrijling J (2008) Loss of life due to floods. Journal of Flood Risk M
 				<eqn>Coastal_population*Fraction_of_people_that_experiences_storm_surges_because_of_SLR</eqn>
 				<units>Mp/year</units>
 			</aux>
-			<aux name="Fraction of people that experiences\nstorm surges\nbecause of SLR">
+			<aux name="Fraction of people that experiences\nstorm surges\nbecause of SLR" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -2103,7 +2110,7 @@ Jonkman S, Vrijling J (2008) Loss of life due to floods. Journal of Flood Risk M
 				<eqn>MAX(0,  Fraction_of_original_people_distribution_that_annually_experiences_storm_surges-Fraction_of_original_people_distribution_that_experiences_storm_surges_in_1980)*People_exposure_reduction_because_of_retreat</eqn>
 				<units>1/year</units>
 			</aux>
-			<aux name="Fraction of original people\ndistribution that experiences\nstorm surges in 1980">
+			<aux name="Fraction of original people\ndistribution that experiences\nstorm surges in 1980" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -2111,7 +2118,7 @@ Jonkman S, Vrijling J (2008) Loss of life due to floods. Journal of Flood Risk M
 				<eqn>INIT(Fraction_of_original_people_distribution_that_annually_experiences_storm_surges)</eqn>
 				<units>1/year</units>
 			</aux>
-			<aux name="Fraction of original people\ndistribution that annually\nexperiences storm surges">
+			<aux name="Fraction of original people\ndistribution that annually\nexperiences storm surges" ai_state="B">
 				<doc>This function was fitted to DIVA data for different levels of effective flood height.</doc>
 				<dimensions>
 					<dim name="Run"/>
@@ -2120,7 +2127,7 @@ Jonkman S, Vrijling J (2008) Loss of life due to floods. Journal of Flood Risk M
 				<eqn>(population_storm_exposure_max_fraction[Coastal_Protection_level] / (1.0 + EXP(-population_storm_exposure_logistic_growth_rate[Coastal_Protection_level] * (Net_global_flood_height - population_exposure_damage_halfpoint[Coastal_Protection_level]) ) )) + population_storm_exposure_baseline_value[Coastal_Protection_level]</eqn>
 				<units>1/year</units>
 			</aux>
-			<aux name="People exposure reduction because of retreat">
+			<aux name="People exposure reduction because of retreat" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -2128,7 +2135,7 @@ Jonkman S, Vrijling J (2008) Loss of life due to floods. Journal of Flood Risk M
 				<eqn>Actually_susceptible_people_fraction/Fraction_of_original_people_distribution_that_is_generally_susceptible_to_storm_damage</eqn>
 				<units>1</units>
 			</aux>
-			<aux name="population storm\nsusceptibility baseline value">
+			<aux name="population storm\nsusceptibility baseline value" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -2142,7 +2149,7 @@ Jonkman S, Vrijling J (2008) Loss of life due to floods. Journal of Flood Risk M
 				</element>
 				<units>1</units>
 			</aux>
-			<aux name="population storm exposure\nbaseline value">
+			<aux name="population storm exposure\nbaseline value" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -2156,7 +2163,7 @@ Jonkman S, Vrijling J (2008) Loss of life due to floods. Journal of Flood Risk M
 				</element>
 				<units>1/year</units>
 			</aux>
-			<aux name="Inundated fraction of original coastal population distribution">
+			<aux name="Inundated fraction of original coastal population distribution" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -2544,41 +2551,41 @@ Jonkman S, Vrijling J (2008) Loss of life due to floods. Journal of Flood Risk M
 	</model>
 	<model name="Coastal_sea_level_rise">
 		<variables>
-			<aux name="switch sea level impact" access="input">
+			<aux name="switch sea level impact" ai_state="B" access="input">
 				<eqn>1</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Total CO2 Emissions" access="input">
+			<aux name="Total CO2 Emissions" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>MtCO2/Year</units>
 			</aux>
-			<aux name="Surface Temperature Anomaly 1" access="output" throughput="true">
+			<aux name="Surface Temperature Anomaly 1" ai_state="B" access="output" throughput="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>deg C</units>
 			</aux>
-			<aux name="today" access="input">
+			<aux name="today" ai_state="B" access="input">
 				<eqn>2025</eqn>
 				<units>year</units>
 			</aux>
-			<aux name="Sensitivity of expected\nSLR to T anomaly">
+			<aux name="Sensitivity of expected\nSLR to T anomaly" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 These value were fitted using the SLR model, so that we can estimate the SLR over the next 50 years based on current temperature and CO2 emissions.</doc>
 				<eqn>0.086</eqn>
 				<units>metre/(deg C)</units>
 			</aux>
-			<aux name="Sensitivity of expected\nSLR to CO2 emissions">
+			<aux name="Sensitivity of expected\nSLR to CO2 emissions" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 These value were fitted using the SLR model, so that we can estimate the SLR over the next 50 years based on current temperature and CO2 emissions.</doc>
 				<eqn>0.00000348</eqn>
 				<units>metre / (MtCO2 / yr )</units>
 			</aux>
-			<aux name="Expected global SLR\nover next 50 years" access="output">
+			<aux name="Expected global SLR\nover next 50 years" ai_state="B" access="output">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -2587,7 +2594,7 @@ PREVIOUS(SELF, 0)
 ELSE Surface_Temperature_Anomaly_1*Sensitivity_of_expected_SLR_to_T_anomaly + Total_CO2_Emissions* Sensitivity_of_expected_SLR_to_CO2_emissions</eqn>
 				<units>metre</units>
 			</aux>
-			<aux name="SLR from AIS weights">
+			<aux name="SLR from AIS weights" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -2601,7 +2608,7 @@ ELSE Surface_Temperature_Anomaly_1*Sensitivity_of_expected_SLR_to_T_anomaly + To
 				</element>
 				<units>1</units>
 			</aux>
-			<aux name="SLR from GrIS weights">
+			<aux name="SLR from GrIS weights" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -2615,7 +2622,7 @@ ELSE Surface_Temperature_Anomaly_1*Sensitivity_of_expected_SLR_to_T_anomaly + To
 				</element>
 				<units>1</units>
 			</aux>
-			<aux name="SLR thermosteric weights">
+			<aux name="SLR thermosteric weights" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -2629,7 +2636,7 @@ ELSE Surface_Temperature_Anomaly_1*Sensitivity_of_expected_SLR_to_T_anomaly + To
 				</element>
 				<units>1</units>
 			</aux>
-			<aux name="SLR from MG weights">
+			<aux name="SLR from MG weights" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -2643,7 +2650,7 @@ ELSE Surface_Temperature_Anomaly_1*Sensitivity_of_expected_SLR_to_T_anomaly + To
 				</element>
 				<units>1</units>
 			</aux>
-			<aux name="Coastal\nsea level\nanomaly" access="output">
+			<aux name="Coastal\nsea level\nanomaly" ai_state="B" access="output">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -2654,7 +2661,7 @@ ELSE
 SLR_thermosteric[Run] * SLR_thermosteric_weights[Coastal_Protection_level] + SLR_from_LWS[Run] * SLR_from_LWS_weights[Coastal_Protection_level] + SLR_from_mountain_glaciers[Run] * SLR_from_MG_weights[Coastal_Protection_level] + SLR_from_Greenland_Ice_Sheet[Run] * SLR_from_GrIS_weights[Coastal_Protection_level] + SLR_from_Antarctic_Ice_Sheet[Run] * SLR_from_AIS_weights[Coastal_Protection_level]</eqn>
 				<units>metre</units>
 			</aux>
-			<aux name="SLR from LWS weights">
+			<aux name="SLR from LWS weights" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -2668,35 +2675,35 @@ SLR_thermosteric[Run] * SLR_thermosteric_weights[Coastal_Protection_level] + SLR
 				</element>
 				<units>1</units>
 			</aux>
-			<stock name="SLR thermosteric" access="input">
+			<stock name="SLR thermosteric" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>metre</units>
 			</stock>
-			<aux name="SLR from LWS" access="input">
+			<aux name="SLR from LWS" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>metre</units>
 			</aux>
-			<stock name="SLR from\nmountain glaciers" access="input">
+			<stock name="SLR from\nmountain glaciers" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>metre</units>
 			</stock>
-			<aux name="SLR from\nGreenland Ice Sheet" access="input">
+			<aux name="SLR from\nGreenland Ice Sheet" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>metre</units>
 			</aux>
-			<aux name="SLR from\nAntarctic Ice Sheet" access="input">
+			<aux name="SLR from\nAntarctic Ice Sheet" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -2886,7 +2893,7 @@ SLR_thermosteric[Run] * SLR_thermosteric_weights[Coastal_Protection_level] + SLR
 	</model>
 	<model name="Sea_level_rise_adaptation">
 		<variables>
-			<aux name="Annual\ncosts of\nflood protection\nmaintenance" access="output" isee:autocreated="true">
+			<aux name="Annual\ncosts of\nflood protection\nmaintenance" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -2894,7 +2901,7 @@ SLR_thermosteric[Run] * SLR_thermosteric_weights[Coastal_Protection_level] + SLR
 				<eqn>Average_flood_protection_construction_cost*Fraction_of_dike_construction_cost_for_maintenance_annually[Run]*Length_of_coastline[Coastal_Protection_level]*Average_flood_protection_height*Reference_fp_height_for_costs</eqn>
 				<units>bc$/year</units>
 			</aux>
-			<stock name="Average flood\nprotection height" access="output" isee:autocreated="true">
+			<stock name="Average flood\nprotection height" ai_state="B" access="output" isee:autocreated="true">
 				<doc>First implementation: set this to 0 for the 1980 level of protection. If sea level increases, the current flood protection level gets negative, i.e. the protection is worse</doc>
 				<dimensions>
 					<dim name="Run"/>
@@ -2904,7 +2911,7 @@ SLR_thermosteric[Run] * SLR_thermosteric_weights[Coastal_Protection_level] + SLR
 				<inflow>Increase_of_average_flood_protection_height_through_investment</inflow>
 				<units>metre</units>
 			</stock>
-			<flow name="Increase of average\nflood protection height\nthrough investment" access="output" isee:autocreated="true">
+			<flow name="Increase of average\nflood protection height\nthrough investment" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -2912,7 +2919,7 @@ SLR_thermosteric[Run] * SLR_thermosteric_weights[Coastal_Protection_level] + SLR
 				<eqn>(SQRT(Average_flood_protection_height^2 + Effective_annual_investment_in_flood_protection_height*Time_for_change_in_average_fp_height/(Length_of_coastline[Coastal_Protection_level]*Average_flood_protection_construction_cost)) - Average_flood_protection_height)/Time_for_change_in_average_fp_height</eqn>
 				<units>metre/year</units>
 			</flow>
-			<aux name="Fraction of dike construction cost for maintenance annually">
+			<aux name="Fraction of dike construction cost for maintenance annually" ai_state="B">
 				<doc>${Assumption,Internal Calibration Parameter}
 CIAM value: 0.02</doc>
 				<dimensions>
@@ -2922,7 +2929,7 @@ CIAM value: 0.02</doc>
 				<range min="0.015" max="0.03"/>
 				<units>1/year</units>
 			</aux>
-			<aux name="Maximum amount of money spent\non flood protection annually">
+			<aux name="Maximum amount of money spent\non flood protection annually" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -2930,7 +2937,7 @@ CIAM value: 0.02</doc>
 				<eqn>GDP_in_coastal_zones * Maximum_fraction_of_coastal_GDP_spent_for_flood_protection_annually[Run]</eqn>
 				<units>bc$/year</units>
 			</aux>
-			<aux name="Annual opportunity costs of flood protection" access="output" isee:autocreated="true">
+			<aux name="Annual opportunity costs of flood protection" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -2938,7 +2945,7 @@ CIAM value: 0.02</doc>
 				<eqn>Length_of_coastline[Coastal_Protection_level]*reference_opportunity_cost_rate[Run]*Value_of_land_in_the_coastal_zone*(Average_flood_protection_height-INIT(Average_flood_protection_height))*1.7*kilometre_per_metre</eqn>
 				<units>bc$/year</units>
 			</aux>
-			<aux name="Average flood protection\nconstruction cost">
+			<aux name="Average flood protection\nconstruction cost" ai_state="B">
 				<doc>Made dependent on construction cost index as in CIAM</doc>
 				<dimensions>
 					<dim name="Run"/>
@@ -2947,7 +2954,7 @@ CIAM value: 0.02</doc>
 				<eqn>reference_protection_cost[Run]*Flood_protection_construction_cost_index</eqn>
 				<units>bc$/metre/metre/km</units>
 			</aux>
-			<aux name="Average flood protection\nheight in 1980" access="output" isee:autocreated="true">
+			<aux name="Average flood protection\nheight in 1980" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${External Parameter}
 Average flood protection height in DIVA for all segments with fp &gt; 0</doc>
 				<dimensions>
@@ -2961,7 +2968,7 @@ Average flood protection height in DIVA for all segments with fp &gt; 0</doc>
 				</element>
 				<units>metre</units>
 			</aux>
-			<aux name="Cost of reaching\ndesired protection">
+			<aux name="Cost of reaching\ndesired protection" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -2970,7 +2977,7 @@ Average flood protection height in DIVA for all segments with fp &gt; 0</doc>
 ((Missing_protection_that_people_are_willing_to_build+Average_flood_protection_height)^2 - Average_flood_protection_height^2))</eqn>
 				<units>bc$</units>
 			</aux>
-			<aux name="Time to increase flood protection height">
+			<aux name="Time to increase flood protection height" ai_state="B">
 				<doc>${Assumption,Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -2980,7 +2987,7 @@ Average flood protection height in DIVA for all segments with fp &gt; 0</doc>
 				<range min="5" max="25"/>
 				<units>year</units>
 			</aux>
-			<aux name="Effective annual\ninvestment in flood protection height" access="output" isee:autocreated="true">
+			<aux name="Effective annual\ninvestment in flood protection height" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -2988,29 +2995,29 @@ Average flood protection height in DIVA for all segments with fp &gt; 0</doc>
 				<eqn>MIN(Cost_of_reaching_desired_protection/Time_to_increase_flood_protection_height[Run],  Money_available_for_new_flood_protection_investments)</eqn>
 				<units>bc$/year</units>
 			</aux>
-			<aux name="kilometre per metre">
+			<aux name="kilometre per metre" ai_state="B">
 				<doc>${Unit}
 </doc>
 				<eqn>0.001</eqn>
 				<units>km/metre</units>
 			</aux>
-			<aux name="Reference fp\nheight for costs" access="output" isee:autocreated="true">
+			<aux name="Reference fp\nheight for costs" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Unit}
 </doc>
 				<eqn>1</eqn>
 				<units>metre</units>
 			</aux>
-			<aux name="Time for change in average fp height">
+			<aux name="Time for change in average fp height" ai_state="B">
 				<doc>${Unit}
 </doc>
 				<eqn>1</eqn>
 				<units>year</units>
 			</aux>
-			<aux name="Willingness to invest\nin flood protection 1" access="input">
+			<aux name="Willingness to invest\nin flood protection 1" ai_state="B" access="input">
 				<eqn>0.25 {0, 1}</eqn>
 				<units>1</units>
 			</aux>
-			<aux name="Maximum fraction\nof coastal GDP spent for flood\nprotection annually">
+			<aux name="Maximum fraction\nof coastal GDP spent for flood\nprotection annually" ai_state="B">
 				<doc>${Assumption,Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -3020,7 +3027,7 @@ Average flood protection height in DIVA for all segments with fp &gt; 0</doc>
 				<range min="0.01" max="0.05"/>
 				<units>1/year</units>
 			</aux>
-			<aux name="GDP in\ncoastal zones">
+			<aux name="GDP in\ncoastal zones" ai_state="B">
 				<doc>GDP_per_capita_in_coastal_zones_in_1980*INIT(Coastal_population.Coastal_population) * (Coastal_Assets.Coastal_assets * Global_gdp_to_asset_ratio[Run]) / ( INIT(Coastal_Assets.Coastal_assets)*INIT(Global_gdp_to_asset_ratio[Run]) )</doc>
 				<dimensions>
 					<dim name="Run"/>
@@ -3029,7 +3036,7 @@ Average flood protection height in DIVA for all segments with fp &gt; 0</doc>
 				<eqn>Coastal_assets*Global_gdp_to_asset_ratio[Run]</eqn>
 				<units>bc$</units>
 			</aux>
-			<aux name="Missing protection to\nreach perfect protection\nunder expected SLR">
+			<aux name="Missing protection to\nreach perfect protection\nunder expected SLR" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -3037,7 +3044,7 @@ Average flood protection height in DIVA for all segments with fp &gt; 0</doc>
 				<eqn>Net_global_flood_height+Expected_global_SLR_in_50_years[Run]</eqn>
 				<units>metre</units>
 			</aux>
-			<aux name="Average value of land in coastal zones in 1980">
+			<aux name="Average value of land in coastal zones in 1980" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 CIAM: 0.005376 b$ / km^2 (in USD2010)</doc>
 				<dimensions>
@@ -3047,7 +3054,7 @@ CIAM: 0.005376 b$ / km^2 (in USD2010)</doc>
 				<range min="0.004" max="0.006"/>
 				<units>bc$/km^2</units>
 			</aux>
-			<stock name="Coastal assets" access="input">
+			<stock name="Coastal assets" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -3055,7 +3062,7 @@ CIAM: 0.005376 b$ / km^2 (in USD2010)</doc>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>bc$</units>
 			</stock>
-			<stock name="Coastal\npopulation" access="input">
+			<stock name="Coastal\npopulation" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -3063,7 +3070,7 @@ CIAM: 0.005376 b$ / km^2 (in USD2010)</doc>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>Mp</units>
 			</stock>
-			<aux name="GDP per capita\nin coastal zones" access="output" isee:autocreated="true">
+			<aux name="GDP per capita\nin coastal zones" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -3071,13 +3078,13 @@ CIAM: 0.005376 b$ / km^2 (in USD2010)</doc>
 				<eqn>GDP_in_coastal_zones/Coastal_population</eqn>
 				<units>bc$/Mp</units>
 			</aux>
-			<aux name="flood protection\ncost index sensitivity to GDPpc">
+			<aux name="flood protection\ncost index sensitivity to GDPpc" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>0.036853</eqn>
 				<units>Mp / bc$</units>
 			</aux>
-			<aux name="reference\nprotection cost">
+			<aux name="reference\nprotection cost" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 From CIAM (Wong et al., 2022)
 
@@ -3098,13 +3105,13 @@ and Geotechnical Engineering 1
 				<range min="0.0062" max="0.00867"/>
 				<units>bc$/metre/metre/km</units>
 			</aux>
-			<aux name="flood protection\ncost index baseline">
+			<aux name="flood protection\ncost index baseline" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>0.3786</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Flood protection\nconstruction cost index">
+			<aux name="Flood protection\nconstruction cost index" ai_state="B">
 				<doc>Fitted CCI to GDP using CIAM / DIVA data</doc>
 				<dimensions>
 					<dim name="Run"/>
@@ -3113,7 +3120,7 @@ and Geotechnical Engineering 1
 				<eqn>MIN(2.5,  MAX(0.5,  flood_protection_cost_index_baseline + GDP_per_capita_in_coastal_zones*flood_protection_cost_index_sensitivity_to_GDPpc))</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Reference maintenance costs without adaptation" access="output" isee:autocreated="true">
+			<aux name="Reference maintenance costs without adaptation" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -3121,7 +3128,7 @@ and Geotechnical Engineering 1
 				<eqn>Average_flood_protection_construction_cost*Fraction_of_dike_construction_cost_for_maintenance_annually[Run]*Length_of_coastline[Coastal_Protection_level]*Average_flood_protection_height_in_1980[Coastal_Protection_level]*Reference_fp_height_for_costs</eqn>
 				<units>bc$/year</units>
 			</aux>
-			<stock name="Land appreciation parameter">
+			<stock name="Land appreciation parameter" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -3130,7 +3137,7 @@ and Geotechnical Engineering 1
 				<inflow>Increase_of_value_of_land_in_coastal_zone</inflow>
 				<units>1</units>
 			</stock>
-			<flow name="Increase of value of\nland in coastal zone">
+			<flow name="Increase of value of\nland in coastal zone" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -3138,19 +3145,19 @@ and Geotechnical Engineering 1
 				<eqn>(EXP(Land_value_sensitivity_to_GDP_per_capita * TREND(GDP_per_capita_in_coastal_zones, Time_for_change_in_average_fp_height)+ Land_value_sensitivity_to_population * TREND(Coastal_population, 1) ) - 1) *Land_appreciation_parameter / Time_for_change_in_average_fp_height</eqn>
 				<units>1/year</units>
 			</flow>
-			<aux name="Land value sensitivity to GDP per capita">
+			<aux name="Land value sensitivity to GDP per capita" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>0.565</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Land value sensitivity\nto population">
+			<aux name="Land value sensitivity\nto population" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>0.313</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Potential maximum investment in flood protection over next 50 years">
+			<aux name="Potential maximum investment in flood protection over next 50 years" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -3158,13 +3165,13 @@ and Geotechnical Engineering 1
 				<eqn>Effective_annual_investment_in_flood_protection_height * Time_horizon</eqn>
 				<units>bc$</units>
 			</aux>
-			<aux name="Time horizon">
+			<aux name="Time horizon" ai_state="B">
 				<doc>${No Sensi,Parameter}
 </doc>
 				<eqn>50</eqn>
 				<units>year</units>
 			</aux>
-			<aux name="Potential increase of flood\nprotection height\nover next 50 years" access="output" isee:autocreated="true">
+			<aux name="Potential increase of flood\nprotection height\nover next 50 years" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -3172,7 +3179,7 @@ and Geotechnical Engineering 1
 				<eqn>SQRT(Average_flood_protection_height^2 + Potential_maximum_investment_in_flood_protection_over_next_50_years/(Length_of_coastline[Coastal_Protection_level]*Average_flood_protection_construction_cost)) - Average_flood_protection_height</eqn>
 				<units>metre</units>
 			</aux>
-			<aux name="Money available for new flood protection investments">
+			<aux name="Money available for new flood protection investments" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -3180,7 +3187,7 @@ and Geotechnical Engineering 1
 				<eqn>MAX(0,  Maximum_amount_of_money_spent_on_flood_protection_annually - Annual_costs_of_flood_protection_maintenance)</eqn>
 				<units>bc$/year</units>
 			</aux>
-			<aux name="Flood protection\nheight change since 1980" access="output" isee:autocreated="true">
+			<aux name="Flood protection\nheight change since 1980" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -3188,7 +3195,7 @@ and Geotechnical Engineering 1
 				<eqn>Average_flood_protection_height-INIT(Average_flood_protection_height)</eqn>
 				<units>metre</units>
 			</aux>
-			<aux name="reference opportunity cost rate">
+			<aux name="reference opportunity cost rate" ai_state="B">
 				<doc>${Assumption,Internal Calibration Parameter}
 CIAM: 0.04</doc>
 				<dimensions>
@@ -3198,7 +3205,7 @@ CIAM: 0.04</doc>
 				<range min="0.03" max="0.05"/>
 				<units>1/year</units>
 			</aux>
-			<aux name="Value of land in the coastal zone">
+			<aux name="Value of land in the coastal zone" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -3206,7 +3213,7 @@ CIAM: 0.04</doc>
 				<eqn>Land_appreciation_parameter*Average_value_of_land_in_coastal_zones_in_1980[Run]</eqn>
 				<units>bc$/km^2</units>
 			</aux>
-			<aux name="Inundated or abandoned coastal\narea">
+			<aux name="Inundated or abandoned coastal\narea" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -3214,7 +3221,7 @@ CIAM: 0.04</doc>
 				<eqn>coastal_inundation_max_area[Coastal_Protection_level] / (1.0 + EXP(-coastal_area_inundation_logistic_growth_rate[Coastal_Protection_level]*(MAX(Net_global_flood_height, Effective_retreat_height) - coastal_area_inundation_halfpoint[Coastal_Protection_level]) ) )</eqn>
 				<units>km^2</units>
 			</aux>
-			<aux name="coastal area inundation halfpoint">
+			<aux name="coastal area inundation halfpoint" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -3228,7 +3235,7 @@ CIAM: 0.04</doc>
 				</element>
 				<units>metre</units>
 			</aux>
-			<aux name="coastal area inundation\nlogistic growth rate">
+			<aux name="coastal area inundation\nlogistic growth rate" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -3242,7 +3249,7 @@ CIAM: 0.04</doc>
 				</element>
 				<units>1/metre</units>
 			</aux>
-			<aux name="coastal inundation max area">
+			<aux name="coastal inundation max area" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -3256,7 +3263,7 @@ CIAM: 0.04</doc>
 				</element>
 				<units>km^2</units>
 			</aux>
-			<aux name="Length of coastline">
+			<aux name="Length of coastline" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 Data from DIVA</doc>
 				<dimensions>
@@ -3270,7 +3277,7 @@ Data from DIVA</doc>
 				</element>
 				<units>km</units>
 			</aux>
-			<aux name="Annual opportunity costs of\ninundated or abandoned coastal land" access="output" isee:autocreated="true">
+			<aux name="Annual opportunity costs of\ninundated or abandoned coastal land" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -3278,7 +3285,7 @@ Data from DIVA</doc>
 				<eqn>Value_of_land_in_the_coastal_zone*Inundated_or_abandoned_coastal_area*reference_opportunity_cost_rate[Run]</eqn>
 				<units>bc$/year</units>
 			</aux>
-			<aux name="Expected net global\nflood height in 50 years" access="output" isee:autocreated="true">
+			<aux name="Expected net global\nflood height in 50 years" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -3286,7 +3293,7 @@ Data from DIVA</doc>
 				<eqn>MAX(0,  Net_global_flood_height+ Expected_global_SLR_in_50_years[Run] - Potential_increase_of_flood_protection_height_over_next_50_years)</eqn>
 				<units>metre</units>
 			</aux>
-			<aux name="Net global\nflood height" access="output" isee:autocreated="true">
+			<aux name="Net global\nflood height" ai_state="B" access="output" isee:autocreated="true">
 				<doc>The effective flood height simply increases linearly with global SLR</doc>
 				<dimensions>
 					<dim name="Run"/>
@@ -3295,7 +3302,7 @@ Data from DIVA</doc>
 				<eqn>coastal_SLR_since_1980- Flood_protection_height_change_since_1980</eqn>
 				<units>metre</units>
 			</aux>
-			<aux name="Missing protection that people are willing to build">
+			<aux name="Missing protection that people are willing to build" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -3303,35 +3310,35 @@ Data from DIVA</doc>
 				<eqn>Missing_protection_to_reach_perfect_protection_under_expected_SLR*Willingness_to_invest_in_flood_protection_1</eqn>
 				<units>metre</units>
 			</aux>
-			<aux name="Global gdp to asset ratio">
+			<aux name="Global gdp to asset ratio" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>&quot;Real_GDP_in_2021c$&quot;/(Financial_bank_assets_in_real_terms/Time_for_change_in_average_fp_height)</eqn>
 				<units>1</units>
 			</aux>
-			<aux name="Real GDP in 2021c$" access="input">
+			<aux name="Real GDP in 2021c$" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>bc$/year</units>
 			</aux>
-			<aux name="Financial bank\nassets in real terms" access="input">
+			<aux name="Financial bank\nassets in real terms" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>bc$</units>
 			</aux>
-			<aux name="Expected global SLR\nin 50 years" access="input">
+			<aux name="Expected global SLR\nin 50 years" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>metre</units>
 			</aux>
-			<aux name="coastal SLR since 1980">
+			<aux name="coastal SLR since 1980" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -3339,7 +3346,7 @@ Data from DIVA</doc>
 				<eqn>coastal_SLR-INIT(coastal_SLR)</eqn>
 				<units>metre</units>
 			</aux>
-			<aux name="coastal SLR" access="input">
+			<aux name="coastal SLR" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -3347,7 +3354,7 @@ Data from DIVA</doc>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>metre</units>
 			</aux>
-			<aux name="Effective retreat height" access="output" isee:autocreated="true">
+			<aux name="Effective retreat height" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -3355,7 +3362,7 @@ Data from DIVA</doc>
 				<eqn>( EXP(Total_removed_fraction_of_original_asset_distribution/asset_inundation_no_dike_param_a[Coastal_Protection_level]) - 1.0 ) / asset_inundation_no_dike_param_b[Coastal_Protection_level]</eqn>
 				<units>metre</units>
 			</aux>
-			<aux name="asset inundation\nno dike param b">
+			<aux name="asset inundation\nno dike param b" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -3369,7 +3376,7 @@ Data from DIVA</doc>
 				</element>
 				<units>1/metre</units>
 			</aux>
-			<aux name="asset inundation\nno dike param a">
+			<aux name="asset inundation\nno dike param a" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -3383,7 +3390,7 @@ Data from DIVA</doc>
 				</element>
 				<units>1</units>
 			</aux>
-			<aux name="Total removed\nfraction of original asset\ndistribution" access="input">
+			<aux name="Total removed\nfraction of original asset\ndistribution" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -3391,7 +3398,7 @@ Data from DIVA</doc>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>1</units>
 			</aux>
-			<aux name="General lost land" access="output" isee:autocreated="true">
+			<aux name="General lost land" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -3947,14 +3954,14 @@ Data from DIVA</doc>
 	</model>
 	<model name="Sea_level_rise_costs_and_impacts">
 		<variables>
-			<aux name="Total SLR protection costs" access="output" isee:autocreated="true">
+			<aux name="Total SLR protection costs" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>Total_investment_in_fp + Total_net_SLR_fp_maintenance_costs</eqn>
 				<units>bc$/year</units>
 			</aux>
-			<aux name="Total fp maintenance costs">
+			<aux name="Total fp maintenance costs" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -3962,7 +3969,7 @@ Data from DIVA</doc>
 				<isee:summing/>
 				<units>bc$/year</units>
 			</aux>
-			<aux name="Total investment in fp" isee:derived_units="true">
+			<aux name="Total investment in fp" ai_state="B" isee:derived_units="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -3970,7 +3977,7 @@ Data from DIVA</doc>
 				<isee:summing/>
 				<units>bc$/year</units>
 			</aux>
-			<aux name="Total reference fp maintenance costs">
+			<aux name="Total reference fp maintenance costs" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -3978,7 +3985,7 @@ Data from DIVA</doc>
 				<isee:summing/>
 				<units>bc$/year</units>
 			</aux>
-			<aux name="global death rate from coastal flooding" access="output" isee:autocreated="true">
+			<aux name="global death rate from coastal flooding" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -3988,7 +3995,7 @@ ELSE
 Total_fatalities_due_to_coastal_floods/Population</eqn>
 				<units>1/year</units>
 			</aux>
-			<aux name="Mobile assets\nfraction">
+			<aux name="Mobile assets\nfraction" ai_state="B">
 				<doc>${Assumption,Internal Calibration Parameter}
 As in CIAM: 75% of capital are immobile</doc>
 				<dimensions>
@@ -3998,7 +4005,7 @@ As in CIAM: 75% of capital are immobile</doc>
 				<range min="0.2" max="0.3"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Cost to demolish\nabandoned assets" isee:derived_units="true">
+			<aux name="Cost to demolish\nabandoned assets" ai_state="B" isee:derived_units="true">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -4006,7 +4013,7 @@ As in CIAM: 75% of capital are immobile</doc>
 				<eqn>Asset_demolition_cost_factor[Run]*(1-Mobile_assets_fraction[Run])*(Annual_retreat_of_coastal_assets)</eqn>
 				<units>bc$/year</units>
 			</aux>
-			<aux name="Asset relocation cost factor">
+			<aux name="Asset relocation cost factor" ai_state="B">
 				<doc>${Assumption,Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -4016,7 +4023,7 @@ As in CIAM: 75% of capital are immobile</doc>
 				<range min="0.05" max="0.15"/>
 				<units>1</units>
 			</aux>
-			<aux name="Asset demolition cost factor">
+			<aux name="Asset demolition cost factor" ai_state="B">
 				<doc>${Assumption,Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -4026,7 +4033,7 @@ As in CIAM: 75% of capital are immobile</doc>
 				<range min="0.025" max="0.075"/>
 				<units>1</units>
 			</aux>
-			<aux name="Asset relocation costs">
+			<aux name="Asset relocation costs" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -4034,7 +4041,7 @@ As in CIAM: 75% of capital are immobile</doc>
 				<eqn>Asset_relocation_cost_factor[Run]*(Annual_retreat_of_coastal_assets) * Mobile_assets_fraction[Run]</eqn>
 				<units>bc$/year</units>
 			</aux>
-			<aux name="Annual retreat\nof coastal assets" isee:derived_units="true">
+			<aux name="Annual retreat\nof coastal assets" ai_state="B" isee:derived_units="true">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -4043,7 +4050,7 @@ As in CIAM: 75% of capital are immobile</doc>
 				<isee:summing/>
 				<units>bc$/year</units>
 			</aux>
-			<aux name="Loss of assets\nduring inundation">
+			<aux name="Loss of assets\nduring inundation" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -4051,7 +4058,7 @@ As in CIAM: 75% of capital are immobile</doc>
 				<eqn>(1.0 - Mobile_assets_fraction[Run]) *SLR_driven_retreat_of_coastal_assets_1</eqn>
 				<units>bc$/year</units>
 			</aux>
-			<aux name="Annual\ncosts of\nflood protection\nmaintenance" access="input">
+			<aux name="Annual\ncosts of\nflood protection\nmaintenance" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -4059,7 +4066,7 @@ As in CIAM: 75% of capital are immobile</doc>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>bc$/year</units>
 			</aux>
-			<aux name="Reference maintenance costs without adaptation" access="input">
+			<aux name="Reference maintenance costs without adaptation" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -4067,7 +4074,7 @@ As in CIAM: 75% of capital are immobile</doc>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>bc$/year</units>
 			</aux>
-			<aux name="Effective annual\ninvestment in flood protection height" access="input">
+			<aux name="Effective annual\ninvestment in flood protection height" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -4075,7 +4082,7 @@ As in CIAM: 75% of capital are immobile</doc>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>bc$/year</units>
 			</aux>
-			<aux name="Increase factor for costs of reactive retreat">
+			<aux name="Increase factor for costs of reactive retreat" ai_state="B">
 				<doc>${Assumption,Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -4085,7 +4092,7 @@ As in CIAM: 75% of capital are immobile</doc>
 				<range min="3" max="5"/>
 				<units>1</units>
 			</aux>
-			<aux name="Proactive retreat of people from the coast 1" access="input">
+			<aux name="Proactive retreat of people from the coast 1" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -4093,7 +4100,7 @@ As in CIAM: 75% of capital are immobile</doc>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>Mp/year</units>
 			</aux>
-			<aux name="People retreat costs" access="output" isee:autocreated="true">
+			<aux name="People retreat costs" ai_state="B" access="output" isee:autocreated="true">
 				<doc>Relocating people costs 1x their annual income</doc>
 				<dimensions>
 					<dim name="Run"/>
@@ -4102,7 +4109,7 @@ As in CIAM: 75% of capital are immobile</doc>
 				<eqn>(Proactive_retreat_of_people_from_the_coast_1+Increase_factor_for_costs_of_reactive_retreat[Run]*SLR_driven_retreat_of_people_from_the_coast_1)*GDP_per_capita_in_coastal_zones</eqn>
 				<units>bc$/year</units>
 			</aux>
-			<aux name="GDP per capita\nin coastal zones" access="input">
+			<aux name="GDP per capita\nin coastal zones" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -4110,7 +4117,7 @@ As in CIAM: 75% of capital are immobile</doc>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>bc$/Mp</units>
 			</aux>
-			<aux name="SLR driven retreat of people from the coast 1" access="input">
+			<aux name="SLR driven retreat of people from the coast 1" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -4118,7 +4125,7 @@ As in CIAM: 75% of capital are immobile</doc>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>Mp/year</units>
 			</aux>
-			<aux name="Total people retreat costs">
+			<aux name="Total people retreat costs" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -4126,7 +4133,7 @@ As in CIAM: 75% of capital are immobile</doc>
 				<isee:summing/>
 				<units>bc$/year</units>
 			</aux>
-			<aux name="Annual fatalities due to\ncoastal floods" access="input">
+			<aux name="Annual fatalities due to\ncoastal floods" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -4134,7 +4141,7 @@ As in CIAM: 75% of capital are immobile</doc>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>Mp/year</units>
 			</aux>
-			<aux name="Number of\npeople flooded\nannually in storms" access="input">
+			<aux name="Number of\npeople flooded\nannually in storms" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -4142,7 +4149,7 @@ As in CIAM: 75% of capital are immobile</doc>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>Mp/year</units>
 			</aux>
-			<aux name="Proactive retreat\nof coastal assets" access="input">
+			<aux name="Proactive retreat\nof coastal assets" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -4150,7 +4157,7 @@ As in CIAM: 75% of capital are immobile</doc>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>bc$/year</units>
 			</aux>
-			<aux name="SLR driven retreat of coastal assets 1" access="input">
+			<aux name="SLR driven retreat of coastal assets 1" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -4158,7 +4165,7 @@ As in CIAM: 75% of capital are immobile</doc>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>bc$/year</units>
 			</aux>
-			<aux name="Total asset retreat costs">
+			<aux name="Total asset retreat costs" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -4166,7 +4173,7 @@ As in CIAM: 75% of capital are immobile</doc>
 				<isee:summing/>
 				<units>bc$/year</units>
 			</aux>
-			<aux name="Opportunity costs of\ninundated coastal land" access="input">
+			<aux name="Opportunity costs of\ninundated coastal land" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -4174,7 +4181,7 @@ As in CIAM: 75% of capital are immobile</doc>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>bc$/year</units>
 			</aux>
-			<aux name="Loss of assets\nduring retreat">
+			<aux name="Loss of assets\nduring retreat" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -4182,7 +4189,7 @@ As in CIAM: 75% of capital are immobile</doc>
 				<eqn>Proactive_retreat_of_coastal_assets*(1.0 - Mobile_assets_fraction[Run]) * Not_depreciated_fraction_of_assets_at_time_of_retreat[Run]</eqn>
 				<units>bc$/year</units>
 			</aux>
-			<aux name="Not depreciated fraction of assets at time of retreat">
+			<aux name="Not depreciated fraction of assets at time of retreat" ai_state="B">
 				<doc>${Assumption,Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -4192,7 +4199,7 @@ As in CIAM: 75% of capital are immobile</doc>
 				<range min="0" max="0.2"/>
 				<units>1</units>
 			</aux>
-			<aux name="Annual opportunity costs of flood protection" access="input">
+			<aux name="Annual opportunity costs of flood protection" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -4200,7 +4207,7 @@ As in CIAM: 75% of capital are immobile</doc>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>bc$/year</units>
 			</aux>
-			<aux name="Total opportunity costs of SLR">
+			<aux name="Total opportunity costs of SLR" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -4208,7 +4215,7 @@ As in CIAM: 75% of capital are immobile</doc>
 				<isee:summing/>
 				<units>bc$/year</units>
 			</aux>
-			<aux name="All storm damage" access="input">
+			<aux name="All storm damage" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -4216,14 +4223,14 @@ As in CIAM: 75% of capital are immobile</doc>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>bc$/year</units>
 			</aux>
-			<aux name="Total net SLR fp maintenance costs">
+			<aux name="Total net SLR fp maintenance costs" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>Total_fp_maintenance_costs-Total_reference_fp_maintenance_costs</eqn>
 				<units>bc$/year</units>
 			</aux>
-			<aux name="Population" access="input">
+			<aux name="Population" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -4237,7 +4244,7 @@ As in CIAM: 75% of capital are immobile</doc>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>b$/bc$</units>
 			</aux>
-			<aux name="Total nominal SLR\nprotection cost" access="output">
+			<aux name="Total nominal SLR\nprotection cost" ai_state="B" access="output">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -4247,14 +4254,14 @@ ELSE
 Total_SLR_protection_costs*&quot;inflation_adjustment_b$_per_bc$_1&quot;</eqn>
 				<units>b$/year</units>
 			</aux>
-			<aux name="Total nominal opportunity costs of SLR">
+			<aux name="Total nominal opportunity costs of SLR" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>Total_opportunity_costs_of_SLR*&quot;inflation_adjustment_b$_per_bc$_1&quot;</eqn>
 				<units>b$/year</units>
 			</aux>
-			<aux name="Total number of people flooded">
+			<aux name="Total number of people flooded" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -4262,20 +4269,20 @@ Total_SLR_protection_costs*&quot;inflation_adjustment_b$_per_bc$_1&quot;</eqn>
 				<isee:summing/>
 				<units>Mp/year</units>
 			</aux>
-			<aux name="Proportion of working\npopulation affected by flooding">
+			<aux name="Proportion of working\npopulation affected by flooding" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>Time_over_which_people_are_flooded*Total_number_of_people_flooded*(Employed/Population_1) / Employed</eqn>
 				<units>1</units>
 			</aux>
-			<aux name="Time over which people are flooded">
+			<aux name="Time over which people are flooded" ai_state="B">
 				<doc>${Unit}
 </doc>
 				<eqn>1</eqn>
 				<units>year</units>
 			</aux>
-			<aux name="Productivity reduction\nfactor from coastal flooding" access="output" isee:autocreated="true">
+			<aux name="Productivity reduction\nfactor from coastal flooding" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -4285,7 +4292,7 @@ ELSE
 1 - Proportion_of_working_population_affected_by_flooding*Relative_productivity_loss_of_people_being_flooded</eqn>
 				<units>1</units>
 			</aux>
-			<aux name="Relative productivity loss\nof people being flooded">
+			<aux name="Relative productivity loss\nof people being flooded" ai_state="B">
 				<doc>${Assumption,Internal Calibration Parameter}
 In FUND, People that are flooded work two weeks less per year (4% reduction of productivity for each flooded worker).</doc>
 				<dimensions>
@@ -4302,7 +4309,7 @@ In FUND, People that are flooded work two weeks less per year (4% reduction of p
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>Mp</units>
 			</aux>
-			<stock name="Employed" access="input">
+			<stock name="Employed" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -4310,7 +4317,7 @@ In FUND, People that are flooded work two weeks less per year (4% reduction of p
 				<non_negative/>
 				<units>Mp</units>
 			</stock>
-			<aux name="Total loss of assets from SLR">
+			<aux name="Total loss of assets from SLR" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -4318,7 +4325,7 @@ In FUND, People that are flooded work two weeks less per year (4% reduction of p
 				<isee:summing/>
 				<units>bc$/year</units>
 			</aux>
-			<aux name="Total storm surge damages" access="output" isee:autocreated="true">
+			<aux name="Total storm surge damages" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -4326,7 +4333,7 @@ In FUND, People that are flooded work two weeks less per year (4% reduction of p
 				<isee:summing/>
 				<units>bc$/year</units>
 			</aux>
-			<aux name="Total nominal loss of assets from SLR" access="output" isee:autocreated="true">
+			<aux name="Total nominal loss of assets from SLR" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -4336,14 +4343,14 @@ ELSE
 Total_loss_of_assets_from_SLR*&quot;inflation_adjustment_b$_per_bc$&quot;</eqn>
 				<units>b$/year</units>
 			</aux>
-			<aux name="inflation adjustment b$ per bc$" access="input">
+			<aux name="inflation adjustment b$ per bc$" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>b$/bc$</units>
 			</aux>
-			<aux name="Total nominal people\nretreat costs" access="output" isee:autocreated="true">
+			<aux name="Total nominal people\nretreat costs" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -4353,7 +4360,7 @@ ELSE
 &quot;inflation_adjustment_b$_per_bc$_1&quot;*(Total_people_retreat_costs + Total_asset_retreat_costs)</eqn>
 				<units>b$/year</units>
 			</aux>
-			<aux name="General lost land" access="input">
+			<aux name="General lost land" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -4361,34 +4368,34 @@ ELSE
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>km^2</units>
 			</aux>
-			<aux name="Total land lost or abandoned">
+			<aux name="Total land lost or abandoned" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>General_lost_land[Run,insufficient]+General_lost_land[Run,well_protected]</eqn>
 				<units>km^2</units>
 			</aux>
-			<aux name="switch sea level\nrise finance damage" access="input">
+			<aux name="switch sea level\nrise finance damage" ai_state="B" access="input">
 				<eqn>1</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="switch sea level\nrise fatalities damage" access="input">
+			<aux name="switch sea level\nrise fatalities damage" ai_state="B" access="input">
 				<eqn>1</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="switch sea level rise\nproductivity damage" access="input">
+			<aux name="switch sea level rise\nproductivity damage" ai_state="B" access="input">
 				<eqn>1</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="switch sea level rise\nrelocation damage" access="input">
+			<aux name="switch sea level rise\nrelocation damage" ai_state="B" access="input">
 				<eqn>1</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="switch sea level\nrise protection cost damage" access="input">
+			<aux name="switch sea level\nrise protection cost damage" ai_state="B" access="input">
 				<eqn>1</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="climate impact stoptime" access="input">
+			<aux name="climate impact stoptime" ai_state="B" access="input">
 				<eqn>2025</eqn>
 				<units>year</units>
 			</aux>
@@ -4400,7 +4407,7 @@ ELSE
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>Mp/year</units>
 			</aux>
-			<aux name="Total fatalities due to coastal floods" isee:derived_units="true">
+			<aux name="Total fatalities due to coastal floods" ai_state="B" isee:derived_units="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>

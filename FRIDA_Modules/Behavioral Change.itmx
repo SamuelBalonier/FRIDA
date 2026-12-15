@@ -22,7 +22,7 @@
 		</dim>
 		<dim name="Run" size="1"/>
 	</dimensions>
-	<isee:prefs saved_runs="10" keep="false" show_module_prefix="true" live_update_on_drag="false" show_restore_buttons="false" layer="model" isee:design="Deluxe Prev-Next Blue Green Pastel" isee:design_custom="false" interface_secure_mode="true" interface_scale_ui="true" interface_max_page_width="10000" interface_max_page_height="10000" interface_min_page_width="0" interface_min_page_height="0" rifp="true">
+	<isee:prefs saved_runs="10" keep="false" show_module_prefix="true" live_update_on_drag="true" show_restore_buttons="false" layer="model" isee:design="Deluxe Prev-Next Blue Green Pastel" isee:design_custom="false" interface_secure_mode="true" interface_scale_ui="true" interface_max_page_width="10000" interface_max_page_height="10000" interface_min_page_width="0" interface_min_page_height="0" rifp="true">
 		<isee:tag_styles>
 			<isee:tag_style tag="Assumption"/>
 			<isee:tag_style tag="Calibrated Output"/>
@@ -55,7 +55,7 @@
 		<isee:time_format name="Builtin" type="adaptive"/>
 	</isee:time_formats>
 	<isee:number_format_extenders/>
-	<default_format scale_by="1"/>
+	<default_format/>
 	<model_units>
 		<unit name="Gh">
 			<eqn>Giga*h</eqn>
@@ -233,11 +233,22 @@
 			<alias>dmnl</alias>
 			<alias>unitless</alias>
 		</unit>
+		<unit name="G">
+			<eqn>Giga</eqn>
+		</unit>
+		<unit name="GtCO2">
+			<eqn>Giga*tCO2</eqn>
+		</unit>
+		<unit name="GtCH4">
+			<eqn>Giga*tCH4</eqn>
+		</unit>
+		<unit name="GtN2O">
+			<eqn>Giga*tN2O</eqn>
+		</unit>
 	</model_units>
 	<model name="Behavioral_Change">
 		<variables>
-			<module name="Climate Risk\nPerception" isee:label="">
-				<format scale_by="auto"/>
+			<module name="Climate Risk\nPerception" isee:label="" ai_state="B">
 				<connect to="Animal_Products_Demand.perceived_climate_risk" from="Climate_Risk_Perception.perceived_climate_change_risk"/>
 				<connect2 to="Animal_Products_Demand.perceived_climate_risk" from="Climate_Risk_Perception.perceived_climate_change_risk"/>
 				<connect to="Total_Food_Demand.perceived_climate_risk" from="Climate_Risk_Perception.perceived_climate_change_risk"/>
@@ -246,8 +257,6 @@
 				<connect2 to="Transportation_Energy_Demand.perceived_climate_risk" from="Climate_Risk_Perception.perceived_climate_change_risk"/>
 				<connect to="Animal_Products_Demand.start_year" from="Climate_Risk_Perception.start_year"/>
 				<connect2 to="Animal_Products_Demand.start_year" from="Climate_Risk_Perception.start_year"/>
-				<connect to="Income_Inequality.Surface_Temperature_Anomaly" from="Climate_Risk_Perception.Surface_Temperature_Anomaly"/>
-				<connect2 to="Income_Inequality.Surface_Temperature_Anomaly" from="Climate_Risk_Perception.Surface_Temperature_Anomaly"/>
 				<connect to="Climate_Risk_Perception.additional_environmental_consciousness_policy" from="Behavioral_Choices.additional_environmental_consciousness_policy"/>
 				<connect2 to="Climate_Risk_Perception.additional_environmental_consciousness_policy" from="Behavioral_Choices.additional_environmental_consciousness_policy"/>
 				<connect to="Climate_Risk_Perception.Climate_indices_with_record_breaking_exposure_per_person_per_year" from="Energy_Balance_Model.Climate_indices_with_record_breaking_exposure_per_person_per_year"/>
@@ -269,16 +278,9 @@
 				<connect to="Climate_Risk_Perception.today" from="Climate.climate_impact_stoptime"/>
 				<connect2 to="Climate_Risk_Perception.today" from="Climate.climate_impact_stoptime"/>
 			</module>
-			<module name="Animal Products\nDemand" isee:label="">
-				<format scale_by="auto"/>
+			<module name="Animal Products\nDemand" isee:label="" ai_state="B">
 				<connect to="Food_Demand.average_yearly_demand_per_capita" from="Animal_Products_Demand.average_yearly_demand_per_capita"/>
 				<connect2 to="Food_Demand.average_yearly_demand_per_capita" from="Animal_Products_Demand.average_yearly_demand_per_capita"/>
-				<connect to="Income_Inequality.producer_waste_fraction" from="Animal_Products_Demand.producer_waste_fraction"/>
-				<connect2 to="Income_Inequality.producer_waste_fraction" from="Animal_Products_Demand.producer_waste_fraction"/>
-				<connect to="Hunger.real_GDP_per_person_1" from="Animal_Products_Demand.real_GDP_per_person_1"/>
-				<connect2 to="Hunger.real_GDP_per_person_1" from="Animal_Products_Demand.real_GDP_per_person_1"/>
-				<connect to='Poverty."UNIT_c$_per_billion_c$"' from='Animal_Products_Demand."UNIT_c$_per_billion_c$"'/>
-				<connect2 to='Poverty."UNIT_c$_per_billion_c$"' from='Animal_Products_Demand."UNIT_c$_per_billion_c$"'/>
 				<connect to="Animal_Products_Demand.additional_environmental_consciousness_policy" from="Behavioral_Choices.additional_environmental_consciousness_policy"/>
 				<connect2 to="Animal_Products_Demand.additional_environmental_consciousness_policy" from="Behavioral_Choices.additional_environmental_consciousness_policy"/>
 				<connect to="Animal_Products_Demand.animal_products_production_1" from="Animal_Products.animal_products_production"/>
@@ -306,12 +308,9 @@
 				<connect to="Animal_Products_Demand.value_shift_policy_on_minimum_socioeconomic_effect" from="Behavior_Change_Policy.APD_value_shift_policy"/>
 				<connect2 to="Animal_Products_Demand.value_shift_policy_on_minimum_socioeconomic_effect" from="Behavior_Change_Policy.APD_value_shift_policy"/>
 			</module>
-			<module name="Total Food\nDemand" isee:label="">
-				<format scale_by="auto"/>
+			<module name="Total Food\nDemand" isee:label="" ai_state="B">
 				<connect to="Food_Demand.Average_Daily_Demand_Per_Capita" from="Total_Food_Demand.average_daily_demand_per_capita"/>
 				<connect2 to="Food_Demand.Average_Daily_Demand_Per_Capita" from="Total_Food_Demand.average_daily_demand_per_capita"/>
-				<connect to="Hunger.average_daily_demand_per_capita_1" from="Total_Food_Demand.average_daily_demand_per_capita"/>
-				<connect2 to="Hunger.average_daily_demand_per_capita_1" from="Total_Food_Demand.average_daily_demand_per_capita"/>
 				<connect to="Total_Food_Demand.animal_products_production_1" from="Animal_Products.animal_products_production"/>
 				<connect2 to="Total_Food_Demand.animal_products_production_1" from="Animal_Products.animal_products_production"/>
 				<connect to="Total_Food_Demand.crop_supply_for_vegetal_products_1" from="Food_Demand.crop_supply_for_vegetal_products"/>
@@ -331,15 +330,12 @@
 				<connect to="Total_Food_Demand.TFD_value_shift_policy_on_minimum_socioeconomic_effect" from="Behavior_Change_Policy.TFD_value_shift_policy"/>
 				<connect2 to="Total_Food_Demand.TFD_value_shift_policy_on_minimum_socioeconomic_effect" from="Behavior_Change_Policy.TFD_value_shift_policy"/>
 			</module>
-			<isee:placeholder name="behavior change\ncalibration data">
+			<isee:placeholder name="behavior change\ncalibration data" ai_state="B">
 				<eqn>Animal_Products.animal_products_production[1] + Animal_Products_Demand.average_daily_demand_per_capita[1] + Crop.crop_production[1] + Food_Demand.direct_food_demand_per_person_per_day[1] + Food_Demand.crop_demand_for_food[1] + Food_Demand.animal_products_demand[1]</eqn>
 			</isee:placeholder>
-			<module name="Transportation\nEnergy Demand" isee:label="">
-				<format scale_by="auto"/>
+			<module name="Transportation\nEnergy Demand" isee:label="" ai_state="B">
 				<connect to="Energy_demand.average_yearly_demand_per_capita" from="Transportation_Energy_Demand.average_yearly_demand_per_capita"/>
 				<connect2 to="Energy_demand.average_yearly_demand_per_capita" from="Transportation_Energy_Demand.average_yearly_demand_per_capita"/>
-				<connect to="Income_Inequality.Health_risk_from_pm25_emissions_exposure" from="Transportation_Energy_Demand.Health_risk_from_pm25_emissions_exposure"/>
-				<connect2 to="Income_Inequality.Health_risk_from_pm25_emissions_exposure" from="Transportation_Energy_Demand.Health_risk_from_pm25_emissions_exposure"/>
 				<connect to="Transportation_Energy_Demand.Clean_energy_Output_share" from="Energy_supply.Clean_energy_Output_share"/>
 				<connect2 to="Transportation_Energy_Demand.Clean_energy_Output_share" from="Energy_supply.Clean_energy_Output_share"/>
 				<connect to="Transportation_Energy_Demand.Energy_Balance" from="Energy_supply_vs_demand.Energy_Balance"/>
@@ -353,8 +349,7 @@
 				<connect to="Transportation_Energy_Demand.real_GDP_per_person_1" from="Food_Demand.real_GDP_per_person"/>
 				<connect2 to="Transportation_Energy_Demand.real_GDP_per_person_1" from="Food_Demand.real_GDP_per_person"/>
 			</module>
-			<module name="Fertilizer\nDemand" isee:label="">
-				<format scale_by="auto"/>
+			<module name="Fertilizer\nDemand" isee:label="" ai_state="B">
 				<connect to="Land_Nutrients.total_yearly_demand" from="Fertilizer_Demand.total_yearly_demand"/>
 				<connect2 to="Land_Nutrients.total_yearly_demand" from="Fertilizer_Demand.total_yearly_demand"/>
 				<connect to="Fertilizer_Demand.Cropland" from="Land_Use.Cropland"/>
@@ -368,8 +363,7 @@
 				<connect to="Fertilizer_Demand.share_of_man_made_fertilizer" from="Land_Nutrients.share_of_man_made_fertilizer"/>
 				<connect2 to="Fertilizer_Demand.share_of_man_made_fertilizer" from="Land_Nutrients.share_of_man_made_fertilizer"/>
 			</module>
-			<module name="Behavior Change\nPolicy" isee:label="" url="/Users/samuel/Desktop/MA/Git/FRIDA/FRIDA_Modules/Behavior Change Policy.itmx">
-				<format scale_by="auto"/>
+			<module name="Behavior Change\nPolicy" isee:label="" ai_state="B" url="/Users/samuel/Desktop/MA/Git/FRIDA/FRIDA_Modules/Behavior Change Policy.itmx">
 				<connect to="Animal_Products_Demand.APD_climate_attribution_policy" from="Behavior_Change_Policy.APD_climate_attribution_policy"/>
 				<connect2 to="Animal_Products_Demand.APD_climate_attribution_policy" from="Behavior_Change_Policy.APD_climate_attribution_policy"/>
 				<connect to="Animal_Products_Demand.APD_consumption_risk_policy_on_sensitivity_of_personal_norms" from="Behavior_Change_Policy.APD_consumption_risk_policy"/>
@@ -438,7 +432,7 @@
 				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
 				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="770" page_height="559" isee:page_cols="3" isee:page_rows="2" zoom="120" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="818" page_height="571" isee:page_cols="2" isee:page_rows="2" zoom="120" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
 					<stock color="blue" background="white" font_color="blue" font_size="11pt" label_side="top">
 						<shape type="rectangle" width="45" height="35"/>
@@ -521,14 +515,14 @@
 	</model>
 	<model name="Animal_Products_Demand">
 		<variables>
-			<flow name="change in desired demand per capita">
+			<flow name="change in desired demand per capita" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(indicated_average_desired_demand_per_capita-Desired_Average_Daily_Demand_Per_Capita)/time_to_adjust_consumption_pattern</eqn>
 				<units>kcal/person/day/Year</units>
 			</flow>
-			<stock name="Desired Average Daily\nDemand Per Capita">
+			<stock name="Desired Average Daily\nDemand Per Capita" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -536,32 +530,32 @@
 				<inflow>change_in_desired_demand_per_capita</inflow>
 				<units>kcal/person/day</units>
 			</stock>
-			<aux name="UNIT cal per pcal">
+			<aux name="UNIT cal per pcal" ai_state="B">
 				<doc>${Unit}
 </doc>
 				<eqn>1000000000000</eqn>
 				<units>KCal/PCal</units>
 			</aux>
-			<aux name="average yearly\ndemand per capita" access="output" isee:autocreated="true">
+			<aux name="average yearly\ndemand per capita" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>average_daily_demand_per_capita*UNIT_days_per_year*UNIT_p_per_Mp/UNIT_cal_per_pcal</eqn>
 				<units>PCal/Mp/Year</units>
 			</aux>
-			<aux name="UNIT days per year">
+			<aux name="UNIT days per year" ai_state="B">
 				<doc>${Unit}
 </doc>
 				<eqn>365</eqn>
 				<units>days/year</units>
 			</aux>
-			<aux name="UNIT p per Mp">
+			<aux name="UNIT p per Mp" ai_state="B">
 				<doc>${Unit}
 </doc>
 				<eqn>1000000</eqn>
 				<units>person/Mp</units>
 			</aux>
-			<aux name="time to adjust\nconsumption pattern">
+			<aux name="time to adjust\nconsumption pattern" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -573,7 +567,7 @@
 				<range min="1" max="10"/>
 				<units>years</units>
 			</aux>
-			<aux name="average daily demand\nper capita in 1980">
+			<aux name="average daily demand\nper capita in 1980" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -585,21 +579,21 @@
 				<range min="350" max="400"/>
 				<units>kcal/person/day</units>
 			</aux>
-			<aux name="total yearly\nconsumption">
+			<aux name="total yearly\nconsumption" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>MIN(total_yearly_demand, animal_products_production_1)</eqn>
 				<units>PCal/Year</units>
 			</aux>
-			<aux name="average daily\nconsumption per capita">
+			<aux name="average daily\nconsumption per capita" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>total_yearly_consumption/Population_1/UNIT_days_per_year/UNIT_p_per_Mp*UNIT_cal_per_pcal</eqn>
 				<units>kcal/person/day</units>
 			</aux>
-			<stock name="Perceived Average\nConsumption">
+			<stock name="Perceived Average\nConsumption" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -607,14 +601,14 @@
 				<inflow>updating_perceived_consumption</inflow>
 				<units>kcal/person/day</units>
 			</stock>
-			<flow name="updating perceived\nconsumption">
+			<flow name="updating perceived\nconsumption" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(average_daily_consumption_per_capita-Perceived_Average_Consumption)/time_to_perceive_average_consumption</eqn>
 				<units>kcal/person/day/Year</units>
 			</flow>
-			<aux name="time to perceive\naverage consumption">
+			<aux name="time to perceive\naverage consumption" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -626,7 +620,7 @@
 				<range min="1" max="5"/>
 				<units>year</units>
 			</aux>
-			<stock name="Reference\nShort Term\nConsumption">
+			<stock name="Reference\nShort Term\nConsumption" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -634,14 +628,14 @@
 				<inflow>updating_short_term_reference_consumption</inflow>
 				<units>kcal/person/day</units>
 			</stock>
-			<flow name="updating short term\nreference consumption">
+			<flow name="updating short term\nreference consumption" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(Perceived_Average_Consumption-Reference_Short_Term_Consumption)/time_horizon_for_short_term_perception</eqn>
 				<units>kcal/person/day/Year</units>
 			</flow>
-			<aux name="time horizon for\nshort term perception">
+			<aux name="time horizon for\nshort term perception" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -653,7 +647,7 @@
 				<range min="1" max="20"/>
 				<units>year</units>
 			</aux>
-			<stock name="Reference\nLong Term\nConsumption">
+			<stock name="Reference\nLong Term\nConsumption" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -661,14 +655,14 @@
 				<inflow>updating_long_term_reference_consumption</inflow>
 				<units>kcal/person/day</units>
 			</stock>
-			<flow name="updating long term\nreference consumption">
+			<flow name="updating long term\nreference consumption" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(Perceived_Average_Consumption-Reference_Long_Term_Consumption)/time_horizon_for_long_term_perception</eqn>
 				<units>kcal/person/day/Year</units>
 			</flow>
-			<aux name="time horizon for\nlong term perception">
+			<aux name="time horizon for\nlong term perception" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -680,14 +674,14 @@
 				<range min="20" max="100"/>
 				<units>year</units>
 			</aux>
-			<aux name="indicated short term\ntrend">
+			<aux name="indicated short term\ntrend" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(Perceived_Average_Consumption-Reference_Short_Term_Consumption)/Reference_Short_Term_Consumption/time_horizon_for_short_term_perception</eqn>
 				<units>dmnl/year</units>
 			</aux>
-			<aux name="desired demand\nfrom descriptive norm">
+			<aux name="desired demand\nfrom descriptive norm" ai_state="B">
 				<doc>${Explanatory Variable}
 </doc>
 				<dimensions>
@@ -696,21 +690,21 @@
 				<eqn>Desired_Average_Daily_Demand_Per_Capita*(1+ indicated_short_term_trend*expectation_time_horizon)</eqn>
 				<units>kcal/person/day</units>
 			</aux>
-			<aux name="supply demand\nbalance">
+			<aux name="supply demand\nbalance" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>animal_products_production_1/total_yearly_demand</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="scarcity of products\ncompared to alternative">
+			<aux name="scarcity of products\ncompared to alternative" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(supply_demand_balance/crop_balance_1)</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="time to adjust desired\ndemand from accessibility">
+			<aux name="time to adjust desired\ndemand from accessibility" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -722,14 +716,14 @@
 				<range min="1" max="5"/>
 				<units>years</units>
 			</aux>
-			<aux name="perceived consumption\nrelative to long term average">
+			<aux name="perceived consumption\nrelative to long term average" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>Perceived_Average_Consumption/Reference_Long_Term_Consumption</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="desired demand\nfrom personal norm">
+			<aux name="desired demand\nfrom personal norm" ai_state="B">
 				<doc>${Explanatory Variable}
 </doc>
 				<dimensions>
@@ -738,7 +732,7 @@
 				<eqn>Desired_Average_Daily_Demand_Per_Capita*effect_of_climate_risk_on_personal_norm*effect_of_consumption_risk_on_personal_norm*effect_of_social_value_on_personal_norm</eqn>
 				<units>kcal/person/day</units>
 			</aux>
-			<aux name="sensitivity of personal norm\nto climate risk">
+			<aux name="sensitivity of personal norm\nto climate risk" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -748,7 +742,7 @@ ELSE
 normal_sensitivity_of_personal_norm_to_climate_risk</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="sensitivity of personal norm\nto social value">
+			<aux name="sensitivity of personal norm\nto social value" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<dimensions>
@@ -760,27 +754,27 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="0.1" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="expectation\ntime horizon">
+			<aux name="expectation\ntime horizon" ai_state="B">
 				<doc>${Assumption}
 </doc>
 				<eqn>1</eqn>
 				<units>year</units>
 			</aux>
-			<aux name="healthy reference\ndaily consumption\nper capita">
+			<aux name="healthy reference\ndaily consumption\nper capita" ai_state="B">
 				<doc>${External Parameter}
 Planetary health diet from EAT Lancet https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(18)31788-4/fulltext#seccestitle80
 </doc>
 				<eqn>304</eqn>
 				<units>kcal/person/day</units>
 			</aux>
-			<aux name="consumption relative\nto healthy reference">
+			<aux name="consumption relative\nto healthy reference" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>average_daily_consumption_per_capita/healthy_reference_daily_consumption_per_capita</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="perceived\nconsumption risk">
+			<aux name="perceived\nconsumption risk" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -788,7 +782,7 @@ Planetary health diet from EAT Lancet https://www.thelancet.com/journals/lancet/
 				<isee:delay_aux/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="time to observe\nconsequences">
+			<aux name="time to observe\nconsequences" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -800,7 +794,7 @@ Planetary health diet from EAT Lancet https://www.thelancet.com/journals/lancet/
 				<range min="10" max="30"/>
 				<units>years</units>
 			</aux>
-			<aux name="sensitivity of personal norm\nto consumption risk">
+			<aux name="sensitivity of personal norm\nto consumption risk" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<dimensions>
@@ -812,56 +806,56 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="-1" max="-0.1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Population 1" access="input">
+			<aux name="Population 1" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>Mp</units>
 			</aux>
-			<aux name="crop balance 1" access="input">
+			<aux name="crop balance 1" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="animal products production 1" access="input">
+			<aux name="animal products production 1" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>PCal/Year</units>
 			</aux>
-			<aux name="effect of climate\nrisk on personal norm">
+			<aux name="effect of climate\nrisk on personal norm" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>perceived_climate_risk^(sensitivity_of_personal_norm_to_climate_risk*APD_climate_attribution_policy)</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="effect of consumption\nrisk on personal norm">
+			<aux name="effect of consumption\nrisk on personal norm" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>perceived_consumption_risk^(sensitivity_of_personal_norm_to_consumption_risk*APD_consumption_risk_policy_on_sensitivity_of_personal_norms)</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="effect of social value\non personal norm">
+			<aux name="effect of social value\non personal norm" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>Perceived_Social_Value^sensitivity_of_personal_norm_to_social_value</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="perceived climate risk" access="input">
+			<aux name="perceived climate risk" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>dmnl</units>
 			</aux>
-			<stock name="Perceived\nSocial Value">
+			<stock name="Perceived\nSocial Value" ai_state="B">
 				<doc>${Explanatory Variable}
 </doc>
 				<dimensions>
@@ -871,21 +865,21 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<inflow>change_in_value_perception</inflow>
 				<units>dmnl</units>
 			</stock>
-			<flow name="change in value perception">
+			<flow name="change in value perception" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(indicated_social_value-Perceived_Social_Value)/time_to_adjust_value_perception</eqn>
 				<units>dmnl/year</units>
 			</flow>
-			<aux name="indicated social value">
+			<aux name="indicated social value" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>normal_perceived_social_value*effect_of_relative_long_term_consumption_on_social_value_perception*APD_cultural_revaluation_policy</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="time to adjust\nvalue perception">
+			<aux name="time to adjust\nvalue perception" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -897,13 +891,13 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="3" max="50"/>
 				<units>years</units>
 			</aux>
-			<aux name="UNIT c$ per billion c$" access="output" isee:autocreated="true">
+			<aux name="UNIT c$ per billion c$" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Unit}
 </doc>
 				<eqn>1000000000</eqn>
 				<units>c$/bc$</units>
 			</aux>
-			<aux name="sensitivity of demand\nto relative scarcity">
+			<aux name="sensitivity of demand\nto relative scarcity" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -915,27 +909,27 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="effect of\nrelative scarcity\non demand">
+			<aux name="effect of\nrelative scarcity\non demand" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>scarcity_of_products_compared_to_alternative^sensitivity_of_demand_to_relative_scarcity</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="normal perceived\nsocial value">
+			<aux name="normal perceived\nsocial value" ai_state="B">
 				<doc>${Assumption}
 </doc>
 				<eqn>1</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="producer waste fraction" access="output" isee:autocreated="true">
+			<aux name="producer waste fraction" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(animal_products_production_1-total_yearly_consumption)/animal_products_production_1</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="indicated\naverage desired demand per capita">
+			<aux name="indicated\naverage desired demand per capita" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -943,14 +937,14 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 (weight_of_personal_norm*desired_demand_from_personal_norm + desired_demand_from_descriptive_norm*weight_of_descriptive_norm + weight_of_accessibility*Desired_Demand_from_Accessibility))</eqn>
 				<units>kcal/person/day</units>
 			</aux>
-			<aux name="indicated demand\nfrom accessibility">
+			<aux name="indicated demand\nfrom accessibility" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>Average_Daily_Demand_Per_Capita_1*share_of_demand_from_consumption_domain</eqn>
 				<units>kcal/person/day</units>
 			</aux>
-			<stock name="Desired Demand\nfrom Accessibility">
+			<stock name="Desired Demand\nfrom Accessibility" ai_state="B">
 				<doc>${Explanatory Variable}
 </doc>
 				<dimensions>
@@ -960,14 +954,14 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<inflow>change_in_desired_demand_from_accessibility</inflow>
 				<units>kcal/person/day</units>
 			</stock>
-			<flow name="change in desired\ndemand from accessibility">
+			<flow name="change in desired\ndemand from accessibility" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(indicated_demand_from_accessibility-Desired_Demand_from_Accessibility)/time_to_adjust_desired_demand_from_accessibility</eqn>
 				<units>kcal/person/day/Year</units>
 			</flow>
-			<aux name="initial share of demand\nfrom consumption domain">
+			<aux name="initial share of demand\nfrom consumption domain" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -979,14 +973,14 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="0.15" max="0.3"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="share of demand\nfrom consumption domain">
+			<aux name="share of demand\nfrom consumption domain" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>MIN(1,  initial_share_of_demand_from_consumption_domain*effect_of_GDP_per_capita_on_demand*effect_of_relative_scarcity_on_demand)</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="weight of\naccessibility">
+			<aux name="weight of\naccessibility" ai_state="B">
 				<doc>${Assumption}
 </doc>
 				<dimensions>
@@ -995,21 +989,21 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<eqn>reference_weight_of_accessibility*socioeconomic_effect_on_weight_of_accessibility</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="weight of\npersonal norm">
+			<aux name="weight of\npersonal norm" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(1-weight_of_accessibility)*relative_weight_of_personal_norm</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="weight of\ndescriptive norm">
+			<aux name="weight of\ndescriptive norm" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(1-weight_of_accessibility)*(1-relative_weight_of_personal_norm)</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="relative weight\nof personal norm">
+			<aux name="relative weight\nof personal norm" ai_state="B">
 				<doc>${Assumption}
 </doc>
 				<dimensions>
@@ -1018,14 +1012,14 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<eqn>0.5</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="total yearly demand">
+			<aux name="total yearly demand" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>average_yearly_demand_per_capita*Population_1</eqn>
 				<units>PCal/Year</units>
 			</aux>
-			<aux name="average daily\ndemand per capita">
+			<aux name="average daily\ndemand per capita" ai_state="B">
 				<doc>${Calibrated Output,Explanatory Variable}
 </doc>
 				<dimensions>
@@ -1034,21 +1028,21 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<eqn>MIN(Desired_Average_Daily_Demand_Per_Capita, Desired_Demand_from_Accessibility)</eqn>
 				<units>kcal/person/day</units>
 			</aux>
-			<aux name="Average Daily\nDemand Per Capita 1" access="input">
+			<aux name="Average Daily\nDemand Per Capita 1" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>kCal/Person/Day</units>
 			</aux>
-			<aux name="effect of GDP per capita\non demand">
+			<aux name="effect of GDP per capita\non demand" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(real_GDP_per_person/INIT(real_GDP_per_person))^elasticity_of_demand_to_GDP</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="elasticity of demand\nto GDP">
+			<aux name="elasticity of demand\nto GDP" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -1060,7 +1054,7 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="reference GDP per person\nfor socioeconomic effect">
+			<aux name="reference GDP per person\nfor socioeconomic effect" ai_state="B">
 				<doc>${External Parameter}
 </doc>
 				<dimensions>
@@ -1070,35 +1064,35 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="35000" max="45000"/>
 				<units>c$/person/year</units>
 			</aux>
-			<aux name="real GDP per person">
+			<aux name="real GDP per person" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>real_GDP_per_person_1*&quot;UNIT_c$_per_billion_c$&quot;/UNIT_p_per_Mp</eqn>
 				<units>c$/person/year</units>
 			</aux>
-			<aux name="relative GDP per person">
+			<aux name="relative GDP per person" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>real_GDP_per_person/reference_GDP_per_person_for_socioeconomic_effect</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="socioeconomic effect\non weight of accessibility">
+			<aux name="socioeconomic effect\non weight of accessibility" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>minimum_socioeconomic_effect + (maximum_socioeconomic_effect-minimum_socioeconomic_effect)/(1+EXP(growth_rate_of_socioeconomic_effect*(inflection_point_of_relative_GDP-relative_GDP_per_person)))</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="real GDP per person 1" access="output" throughput="true" isee:autocreated="true">
+			<aux name="real GDP per person 1" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>bc$/Mp/year</units>
 			</aux>
-			<aux name="reference weight\nof accessibility">
+			<aux name="reference weight\nof accessibility" ai_state="B">
 				<doc>${Assumption}
 </doc>
 				<dimensions>
@@ -1107,13 +1101,13 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<eqn>0.333333333333</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="inflection point of\nrelative GDP">
+			<aux name="inflection point of\nrelative GDP" ai_state="B">
 				<doc>${Assumption}
 </doc>
 				<eqn>1</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="growth rate of\nsocioeconomic effect">
+			<aux name="growth rate of\nsocioeconomic effect" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -1123,7 +1117,7 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="-7.5" max="-2.5"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="maximum\nsocioeconomic effect">
+			<aux name="maximum\nsocioeconomic effect" ai_state="B">
 				<doc>${Assumption}
 </doc>
 				<dimensions>
@@ -1132,7 +1126,7 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<eqn>1+range_of_socioeconomic_effect/2</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="minimum\nsocioeconomic effect">
+			<aux name="minimum\nsocioeconomic effect" ai_state="B">
 				<doc>${Assumption}
 </doc>
 				<dimensions>
@@ -1141,14 +1135,14 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<eqn>(1-(range_of_socioeconomic_effect)/2)*value_shift_policy_on_minimum_socioeconomic_effect</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="effect of relative long term consumption on social value perception">
+			<aux name="effect of relative long term consumption on social value perception" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>1 + sensitivity_of_social_value_perception*(perceived_consumption_relative_to_long_term_average-1)</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="sensitivity of social value perception">
+			<aux name="sensitivity of social value perception" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<dimensions>
@@ -1160,7 +1154,7 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="0.1" max="2"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="range of\nsocioeconomic effect">
+			<aux name="range of\nsocioeconomic effect" ai_state="B">
 				<doc>${Assumption}
 </doc>
 				<dimensions>
@@ -1170,7 +1164,7 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="0.5" max="1.5"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="normal sensitivity of\npersonal norm\nto climate risk">
+			<aux name="normal sensitivity of\npersonal norm\nto climate risk" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<dimensions>
@@ -1182,7 +1176,7 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="-1" max="-0.01"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="maximum effect of additional\nenvironmental consciousness">
+			<aux name="maximum effect of additional\nenvironmental consciousness" ai_state="B">
 				<doc>${Assumption}
 </doc>
 				<dimensions>
@@ -1192,7 +1186,7 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="0.25" max="0.75"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="additional environmental consciousness policy" access="input">
+			<aux name="additional environmental consciousness policy" ai_state="B" access="input">
 				<eqn>TIME</eqn>
 				<gf>
 					<xscale min="1980" max="2150"/>
@@ -1201,36 +1195,36 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				</gf>
 				<units>dmnl</units>
 			</aux>
-			<aux name="switch environmental\nconsciousness policy" access="input">
+			<aux name="switch environmental\nconsciousness policy" ai_state="B" access="input">
 				<eqn>0</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="start year" access="input">
+			<aux name="start year" ai_state="B" access="input">
 				<eqn>2025</eqn>
 				<units>Year</units>
 			</aux>
-			<aux name="value shift policy on minimum socioeconomic effect" access="input">
+			<aux name="value shift policy on minimum socioeconomic effect" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="APD consumption risk policy on\nsensitivity of personal norms" access="input">
+			<aux name="APD consumption risk policy on\nsensitivity of personal norms" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="APD climate attribution policy" access="input">
+			<aux name="APD climate attribution policy" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="APD cultural\nrevaluation policy" access="input">
+			<aux name="APD cultural\nrevaluation policy" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -1919,14 +1913,14 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 	</model>
 	<model name="Climate_Risk_Perception">
 		<variables>
-			<aux name="Surface Temperature Anomaly" access="output" throughput="true" isee:autocreated="true">
+			<aux name="Surface Temperature Anomaly" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>deg C</units>
 			</aux>
-			<aux name="Perceived Temperature Anomaly">
+			<aux name="Perceived Temperature Anomaly" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -1937,7 +1931,7 @@ SMTH3(Surface_Temperature_Anomaly, time_to_report_and_perceive_climate_informati
 				<isee:delay_aux/>
 				<units>deg C</units>
 			</aux>
-			<aux name="time to report and perceive\nclimate information">
+			<aux name="time to report and perceive\nclimate information" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -1949,7 +1943,7 @@ SMTH3(Surface_Temperature_Anomaly, time_to_report_and_perceive_climate_informati
 				<range min="1" max="10"/>
 				<units>years</units>
 			</aux>
-			<stock name="Reference Temperature\nAnomaly">
+			<stock name="Reference Temperature\nAnomaly" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -1957,14 +1951,14 @@ SMTH3(Surface_Temperature_Anomaly, time_to_report_and_perceive_climate_informati
 				<inflow>updating_reference_temperature_anomaly</inflow>
 				<units>deg C</units>
 			</stock>
-			<flow name="updating reference temperature anomaly">
+			<flow name="updating reference temperature anomaly" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(Perceived_Temperature_Anomaly-Reference_Temperature_Anomaly)/time_horizon_of_reference_temperature_anomaly</eqn>
 				<units>deg C/Year</units>
 			</flow>
-			<aux name="additional time horizon of reference\ntemperature anomaly">
+			<aux name="additional time horizon of reference\ntemperature anomaly" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -1974,7 +1968,7 @@ ELSE
 normal_additional_time_horizon_of_reference_temperature_anomaly</eqn>
 				<units>year</units>
 			</aux>
-			<stock name="Perceived Climate\nExtremes Exposure">
+			<stock name="Perceived Climate\nExtremes Exposure" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -1982,7 +1976,7 @@ normal_additional_time_horizon_of_reference_temperature_anomaly</eqn>
 				<inflow>updating_climate_extremes_perception</inflow>
 				<units>Indices/person/year</units>
 			</stock>
-			<flow name="updating climate extremes perception">
+			<flow name="updating climate extremes perception" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -1992,7 +1986,7 @@ ELSE
 (Climate_indices_with_record_breaking_exposure_per_person_per_year-Perceived_Climate_Extremes_Exposure)/time_to_perceive_climate_extremes_exposure</eqn>
 				<units>Indices/person/year/Year</units>
 			</flow>
-			<stock name="Reference Climate\nExtremes Exposure">
+			<stock name="Reference Climate\nExtremes Exposure" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -2000,14 +1994,14 @@ ELSE
 				<inflow>updating_reference_climate_extremes_exposure</inflow>
 				<units>Indices/person/year</units>
 			</stock>
-			<flow name="updating reference\nclimate extremes exposure">
+			<flow name="updating reference\nclimate extremes exposure" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(Perceived_Climate_Extremes_Exposure-Reference_Climate_Extremes_Exposure)/time_horizon_of_reference_climate_extremes_exposure</eqn>
 				<units>Indices/person/year/Year</units>
 			</flow>
-			<aux name="additional time horizon of reference\nclimate extremes exposure">
+			<aux name="additional time horizon of reference\nclimate extremes exposure" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -2019,7 +2013,7 @@ ELSE
 				<range min="10" max="100"/>
 				<units>year</units>
 			</aux>
-			<aux name="time to perceive\nclimate extremes exposure">
+			<aux name="time to perceive\nclimate extremes exposure" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -2032,14 +2026,14 @@ ELSE
 				<range min="1" max="10"/>
 				<units>year</units>
 			</aux>
-			<aux name="relative perceived\ntemperature anomaly\ninformation">
+			<aux name="relative perceived\ntemperature anomaly\ninformation" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>Perceived_Temperature_Anomaly/Reference_Temperature_Anomaly</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="relative perceived\nclimate extremes exposure">
+			<aux name="relative perceived\nclimate extremes exposure" ai_state="B">
 				<doc>
 
 Magalhães SdS, Miranda DK, Miranda DMd, Malloy-Diniz LF, Romano-Silva MA (2018) The Extreme Climate Event Database (EXCEED): Development of a picture database composed of drought and flood stimuli. PLOS ONE 13(9): e0204093. https://doi.org/10.1371/journal.pone.0204093
@@ -2050,14 +2044,14 @@ Magalhães SdS, Miranda DK, Miranda DMd, Malloy-Diniz LF, Romano-Silva MA (2018)
 				<eqn>Perceived_Climate_Extremes_Exposure//Reference_Climate_Extremes_Exposure</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="cognitive effect of climate information\non risk perception">
+			<aux name="cognitive effect of climate information\non risk perception" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>relative_perceived_temperature_anomaly_information^(sensitivity_to_climate_information*CRP_climate_attribution_policy)</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="sensitivity to climate information">
+			<aux name="sensitivity to climate information" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -2067,7 +2061,7 @@ ELSE
 normal_sensitivity_to_climate_information</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="perceived climate change risk" access="output" isee:autocreated="true">
+			<aux name="perceived climate change risk" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Explanatory Variable}
 </doc>
 				<dimensions>
@@ -2076,7 +2070,7 @@ normal_sensitivity_to_climate_information</eqn>
 				<eqn>normal_perceived_climate_change_risk*experiential_effect_of_climatic_events_on_risk_perception*cognitive_effect_of_climate_information_on_risk_perception</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="sensitivity to\nclimatic events exposure">
+			<aux name="sensitivity to\nclimatic events exposure" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -2088,7 +2082,7 @@ normal_sensitivity_to_climate_information</eqn>
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="experiential effect of climatic events on risk perception">
+			<aux name="experiential effect of climatic events on risk perception" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -2096,36 +2090,36 @@ normal_sensitivity_to_climate_information</eqn>
 relative_perceived_SLR_exposure)^(sensitivity_to_climatic_events_exposure*CRP_climate_attribution_policy)</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Climate indices with record breaking\nexposure per person per year" access="input">
+			<aux name="Climate indices with record breaking\nexposure per person per year" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>Indices/(person*year)</units>
 			</aux>
-			<aux name="time horizon of reference\ntemperature anomaly">
+			<aux name="time horizon of reference\ntemperature anomaly" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>time_to_report_and_perceive_climate_information+additional_time_horizon_of_reference_temperature_anomaly</eqn>
 				<units>year</units>
 			</aux>
-			<aux name="time horizon of reference\nclimate extremes exposure">
+			<aux name="time horizon of reference\nclimate extremes exposure" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>time_to_perceive_climate_extremes_exposure[Run]+additional_time_horizon_of_reference_climate_extremes_exposure[Run]</eqn>
 				<units>year</units>
 			</aux>
-			<aux name="switch behavioral impact" access="input">
+			<aux name="switch behavioral impact" ai_state="B" access="input">
 				<eqn>1</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="today" access="input">
+			<aux name="today" ai_state="B" access="input">
 				<eqn>2025</eqn>
 				<units>year</units>
 			</aux>
-			<aux name="Number of\npeople flooded\nannually in storm surges" access="input">
+			<aux name="Number of\npeople flooded\nannually in storm surges" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="Coastal_Protection_level"/>
@@ -2133,14 +2127,14 @@ relative_perceived_SLR_exposure)^(sensitivity_to_climatic_events_exposure*CRP_cl
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>Mp/year</units>
 			</aux>
-			<aux name="total people\nflooded annually from\nsea level rise">
+			<aux name="total people\nflooded annually from\nsea level rise" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>SUM(Number_of_people_flooded_annually_in_storm_surges[Run,*])</eqn>
 				<units>Mp/year</units>
 			</aux>
-			<stock name="Perceived SLR\nFlooding Exposure">
+			<stock name="Perceived SLR\nFlooding Exposure" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -2148,7 +2142,7 @@ relative_perceived_SLR_exposure)^(sensitivity_to_climatic_events_exposure*CRP_cl
 				<inflow>updating_SLR_flooding_exposure</inflow>
 				<units>Mp/year</units>
 			</stock>
-			<flow name="updating SLR flooding exposure">
+			<flow name="updating SLR flooding exposure" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -2158,7 +2152,7 @@ ELSE
 (total_people_flooded_annually_from_sea_level_rise-Perceived_SLR_Flooding_Exposure)/time_to_perceive_SLR_flooding_exposure</eqn>
 				<units>Mp/year/Year</units>
 			</flow>
-			<stock name="Reference SLR\nFlooding Exposure">
+			<stock name="Reference SLR\nFlooding Exposure" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -2166,14 +2160,14 @@ ELSE
 				<inflow>updating_reference_SLR_flooding_exposure</inflow>
 				<units>Mp/year</units>
 			</stock>
-			<flow name="updating reference\nSLR flooding exposure">
+			<flow name="updating reference\nSLR flooding exposure" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(MAX(minimum_reference_for_SLR_flooding_exposure, indicated_reference_SLR_flooding_exposure) - Reference_SLR_Flooding_Exposure)/DT</eqn>
 				<units>Mp/year/Year</units>
 			</flow>
-			<aux name="additional time horizon of reference\nSLR flooding exposure">
+			<aux name="additional time horizon of reference\nSLR flooding exposure" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -2183,7 +2177,7 @@ ELSE
 				<range min="10" max="100"/>
 				<units>year</units>
 			</aux>
-			<aux name="time to perceive\nSLR flooding exposure">
+			<aux name="time to perceive\nSLR flooding exposure" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -2196,14 +2190,14 @@ ELSE
 				<range min="1" max="10"/>
 				<units>year</units>
 			</aux>
-			<aux name="time horizon of updating reference\nSLR flooding exposure">
+			<aux name="time horizon of updating reference\nSLR flooding exposure" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>time_to_perceive_SLR_flooding_exposure[Run]+additional_time_horizon_of_reference_SLR_flooding_exposure[Run]</eqn>
 				<units>year</units>
 			</aux>
-			<aux name="relative perceived\nSLR exposure">
+			<aux name="relative perceived\nSLR exposure" ai_state="B">
 				<doc>
 
 Magalhães SdS, Miranda DK, Miranda DMd, Malloy-Diniz LF, Romano-Silva MA (2018) The Extreme Climate Event Database (EXCEED): Development of a picture database composed of drought and flood stimuli. PLOS ONE 13(9): e0204093. https://doi.org/10.1371/journal.pone.0204093
@@ -2214,14 +2208,14 @@ Magalhães SdS, Miranda DK, Miranda DMd, Malloy-Diniz LF, Romano-Silva MA (2018)
 				<eqn>Perceived_SLR_Flooding_Exposure//Reference_SLR_Flooding_Exposure</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="indicated updating\nReference SLR flooding exposure">
+			<aux name="indicated updating\nReference SLR flooding exposure" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(Perceived_SLR_Flooding_Exposure-Reference_SLR_Flooding_Exposure)/time_horizon_of_updating_reference_SLR_flooding_exposure</eqn>
 				<units>Mp/year/Year</units>
 			</aux>
-			<aux name="minimum reference for\nSLR flooding exposure">
+			<aux name="minimum reference for\nSLR flooding exposure" ai_state="B">
 				<doc>${Assumption}
 </doc>
 				<dimensions>
@@ -2231,20 +2225,20 @@ Magalhães SdS, Miranda DK, Miranda DMd, Malloy-Diniz LF, Romano-Silva MA (2018)
 				<range min="5" max="15"/>
 				<units>Mp/year</units>
 			</aux>
-			<aux name="indicated reference\nSLR flooding exposure">
+			<aux name="indicated reference\nSLR flooding exposure" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>Reference_SLR_Flooding_Exposure + indicated_updating_Reference_SLR_flooding_exposure*DT</eqn>
 				<units>Mp/year</units>
 			</aux>
-			<aux name="normal perceived\nclimate change risk">
+			<aux name="normal perceived\nclimate change risk" ai_state="B">
 				<doc>${Assumption}
 </doc>
 				<eqn>1</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="maximum effect of additional\nenvironmental consciousness\non reference time horizon">
+			<aux name="maximum effect of additional\nenvironmental consciousness\non reference time horizon" ai_state="B">
 				<doc>${Assumption}
 </doc>
 				<dimensions>
@@ -2254,7 +2248,7 @@ Magalhães SdS, Miranda DK, Miranda DMd, Malloy-Diniz LF, Romano-Silva MA (2018)
 				<range min="2.5" max="7.5"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="normal additional\ntime horizon of reference\ntemperature anomaly">
+			<aux name="normal additional\ntime horizon of reference\ntemperature anomaly" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -2266,11 +2260,11 @@ Magalhães SdS, Miranda DK, Miranda DMd, Malloy-Diniz LF, Romano-Silva MA (2018)
 				<range min="10" max="100"/>
 				<units>year</units>
 			</aux>
-			<aux name="switch environmental\nconsciousness policy" access="input">
+			<aux name="switch environmental\nconsciousness policy" ai_state="B" access="input">
 				<eqn>0</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="additional environmental consciousness policy" access="input">
+			<aux name="additional environmental consciousness policy" ai_state="B" access="input">
 				<eqn>TIME</eqn>
 				<gf>
 					<xscale min="1980" max="2150"/>
@@ -2279,7 +2273,7 @@ Magalhães SdS, Miranda DK, Miranda DMd, Malloy-Diniz LF, Romano-Silva MA (2018)
 				</gf>
 				<units>dmnl</units>
 			</aux>
-			<aux name="maximum effect of additional\nenvironmental consciousness\non climate information sensitivity">
+			<aux name="maximum effect of additional\nenvironmental consciousness\non climate information sensitivity" ai_state="B">
 				<doc>${Assumption}
 </doc>
 				<dimensions>
@@ -2289,7 +2283,7 @@ Magalhães SdS, Miranda DK, Miranda DMd, Malloy-Diniz LF, Romano-Silva MA (2018)
 				<range min="0.25" max="0.75"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="normal sensitivity to\nclimate information">
+			<aux name="normal sensitivity to\nclimate information" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -2301,15 +2295,15 @@ Magalhães SdS, Miranda DK, Miranda DMd, Malloy-Diniz LF, Romano-Silva MA (2018)
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="start year" access="output" throughput="true" isee:autocreated="true">
+			<aux name="start year" ai_state="B" access="output" throughput="true" isee:autocreated="true">
 				<eqn>2025</eqn>
 				<units>Year</units>
 			</aux>
-			<aux name="switch sea level\nrise climate risk perception" access="input">
+			<aux name="switch sea level\nrise climate risk perception" ai_state="B" access="input">
 				<eqn>1</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="CRP climate\nattribution policy" access="input">
+			<aux name="CRP climate\nattribution policy" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -2772,14 +2766,14 @@ Magalhães SdS, Miranda DK, Miranda DMd, Malloy-Diniz LF, Romano-Silva MA (2018)
 	</model>
 	<model name="Fertilizer_Demand">
 		<variables>
-			<flow name="change in desired yearly\ndemand">
+			<flow name="change in desired yearly\ndemand" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(indicated_desired_yearly_demand-Desired_Yearly_Demand)/time_to_adjust_demand_pattern</eqn>
 				<units>MtN/year/Year</units>
 			</flow>
-			<stock name="Desired Yearly\nDemand">
+			<stock name="Desired Yearly\nDemand" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -2787,7 +2781,7 @@ Magalhães SdS, Miranda DK, Miranda DMd, Malloy-Diniz LF, Romano-Silva MA (2018)
 				<inflow>change_in_desired_yearly_demand</inflow>
 				<units>MtN/year</units>
 			</stock>
-			<aux name="time to adjust\ndemand pattern">
+			<aux name="time to adjust\ndemand pattern" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -2799,14 +2793,14 @@ Magalhães SdS, Miranda DK, Miranda DMd, Malloy-Diniz LF, Romano-Silva MA (2018)
 				<range min="1" max="10"/>
 				<units>years</units>
 			</aux>
-			<aux name="total yearly\nconsumption">
+			<aux name="total yearly\nconsumption" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>total_yearly_demand</eqn>
 				<units>MtN/year</units>
 			</aux>
-			<stock name="Perceived Yearly\nConsumption">
+			<stock name="Perceived Yearly\nConsumption" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -2814,14 +2808,14 @@ Magalhães SdS, Miranda DK, Miranda DMd, Malloy-Diniz LF, Romano-Silva MA (2018)
 				<inflow>updating_perceived_consumption</inflow>
 				<units>MtN/year</units>
 			</stock>
-			<flow name="updating perceived\nconsumption">
+			<flow name="updating perceived\nconsumption" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(total_yearly_consumption-Perceived_Yearly_Consumption)/time_to_perceive_yearly_consumption</eqn>
 				<units>MtN/year/Year</units>
 			</flow>
-			<aux name="time to perceive\nyearly consumption">
+			<aux name="time to perceive\nyearly consumption" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -2833,7 +2827,7 @@ Magalhães SdS, Miranda DK, Miranda DMd, Malloy-Diniz LF, Romano-Silva MA (2018)
 				<range min="1" max="5"/>
 				<units>year</units>
 			</aux>
-			<stock name="Reference\nShort Term\nConsumption">
+			<stock name="Reference\nShort Term\nConsumption" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -2841,14 +2835,14 @@ Magalhães SdS, Miranda DK, Miranda DMd, Malloy-Diniz LF, Romano-Silva MA (2018)
 				<inflow>updating_short_term_reference_consumption</inflow>
 				<units>MtN/year</units>
 			</stock>
-			<flow name="updating short term\nreference consumption">
+			<flow name="updating short term\nreference consumption" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(Perceived_Yearly_Consumption-Reference_Short_Term_Consumption)/time_horizon_for_short_term_perception</eqn>
 				<units>MtN/year/Year</units>
 			</flow>
-			<aux name="time horizon for\nshort term perception">
+			<aux name="time horizon for\nshort term perception" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -2860,7 +2854,7 @@ Magalhães SdS, Miranda DK, Miranda DMd, Malloy-Diniz LF, Romano-Silva MA (2018)
 				<range min="1" max="20"/>
 				<units>year</units>
 			</aux>
-			<stock name="Reference\nLong Term\nConsumption">
+			<stock name="Reference\nLong Term\nConsumption" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -2868,14 +2862,14 @@ Magalhães SdS, Miranda DK, Miranda DMd, Malloy-Diniz LF, Romano-Silva MA (2018)
 				<inflow>updating_long_term_reference_consumption</inflow>
 				<units>MtN/year</units>
 			</stock>
-			<flow name="updating long term\nreference consumption">
+			<flow name="updating long term\nreference consumption" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(Perceived_Yearly_Consumption-Reference_Long_Term_Consumption)/time_horizon_for_long_term_perception</eqn>
 				<units>MtN/year/Year</units>
 			</flow>
-			<aux name="time horizon for\nlong term perception">
+			<aux name="time horizon for\nlong term perception" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -2887,14 +2881,14 @@ Magalhães SdS, Miranda DK, Miranda DMd, Malloy-Diniz LF, Romano-Silva MA (2018)
 				<range min="20" max="100"/>
 				<units>year</units>
 			</aux>
-			<aux name="indicated short term\ntrend">
+			<aux name="indicated short term\ntrend" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(Perceived_Yearly_Consumption-Reference_Short_Term_Consumption)/Reference_Short_Term_Consumption/time_horizon_for_short_term_perception</eqn>
 				<units>dmnl/year</units>
 			</aux>
-			<aux name="desired demand\nfrom descriptive norm">
+			<aux name="desired demand\nfrom descriptive norm" ai_state="B">
 				<doc>${Explanatory Variable}
 </doc>
 				<dimensions>
@@ -2903,7 +2897,7 @@ Magalhães SdS, Miranda DK, Miranda DMd, Malloy-Diniz LF, Romano-Silva MA (2018)
 				<eqn>Desired_Yearly_Demand*(1+ indicated_short_term_trend*expectation_time_horizon)</eqn>
 				<units>MtN/year</units>
 			</aux>
-			<aux name="time to adjust desired\ndemand from accessibility">
+			<aux name="time to adjust desired\ndemand from accessibility" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -2915,14 +2909,14 @@ Magalhães SdS, Miranda DK, Miranda DMd, Malloy-Diniz LF, Romano-Silva MA (2018)
 				<range min="1" max="5"/>
 				<units>years</units>
 			</aux>
-			<aux name="perceived consumption\nrelative to long term average">
+			<aux name="perceived consumption\nrelative to long term average" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>Perceived_Yearly_Consumption/Reference_Long_Term_Consumption</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="desired demand\nfrom personal norm">
+			<aux name="desired demand\nfrom personal norm" ai_state="B">
 				<doc>${Explanatory Variable}
 </doc>
 				<dimensions>
@@ -2931,7 +2925,7 @@ Magalhães SdS, Miranda DK, Miranda DMd, Malloy-Diniz LF, Romano-Silva MA (2018)
 				<eqn>Desired_Yearly_Demand*effect_of_consumption_risk_on_personal_norm*effect_of_social_value_on_personal_norm</eqn>
 				<units>MtN/year</units>
 			</aux>
-			<aux name="sensitivity of personal norm\nto social value">
+			<aux name="sensitivity of personal norm\nto social value" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<dimensions>
@@ -2943,13 +2937,13 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="0.1" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="expectation\ntime horizon">
+			<aux name="expectation\ntime horizon" ai_state="B">
 				<doc>${Assumption}
 </doc>
 				<eqn>1</eqn>
 				<units>year</units>
 			</aux>
-			<aux name="maximum useful\nfertilizer per year">
+			<aux name="maximum useful\nfertilizer per year" ai_state="B">
 				<doc>${External Parameter}
 Planetary health diet from EAT Lancet https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(18)31788-4/fulltext#seccestitle80
 </doc>
@@ -2959,14 +2953,14 @@ Planetary health diet from EAT Lancet https://www.thelancet.com/journals/lancet/
 				<eqn>Cropland*maximum_useful_fertilizer_per_Mha</eqn>
 				<units>MtN/year</units>
 			</aux>
-			<aux name="consumption relative\nto healthy reference">
+			<aux name="consumption relative\nto healthy reference" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>total_yearly_consumption/maximum_useful_fertilizer_per_year</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="perceived\nconsumption risk">
+			<aux name="perceived\nconsumption risk" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -2974,7 +2968,7 @@ Planetary health diet from EAT Lancet https://www.thelancet.com/journals/lancet/
 				<isee:delay_aux/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="time to observe\nconsequences">
+			<aux name="time to observe\nconsequences" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -2986,7 +2980,7 @@ Planetary health diet from EAT Lancet https://www.thelancet.com/journals/lancet/
 				<range min="1" max="30"/>
 				<units>years</units>
 			</aux>
-			<aux name="sensitivity of personal norm\nto consumption risk">
+			<aux name="sensitivity of personal norm\nto consumption risk" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<dimensions>
@@ -2998,21 +2992,21 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="-2" max="-0.1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="effect of consumption\nrisk on personal norm">
+			<aux name="effect of consumption\nrisk on personal norm" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>perceived_consumption_risk^sensitivity_of_personal_norm_to_consumption_risk</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="effect of social value\non personal norm">
+			<aux name="effect of social value\non personal norm" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>MAX(0, Perceived_Social_Value)^sensitivity_of_personal_norm_to_social_value</eqn>
 				<units>dmnl</units>
 			</aux>
-			<stock name="Perceived\nSocial Value">
+			<stock name="Perceived\nSocial Value" ai_state="B">
 				<doc>${Explanatory Variable}
 </doc>
 				<dimensions>
@@ -3022,21 +3016,21 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<inflow>change_in_value_perception</inflow>
 				<units>dmnl</units>
 			</stock>
-			<flow name="change in value perception">
+			<flow name="change in value perception" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(indicated_social_value-Perceived_Social_Value)/time_to_adjust_value_perception</eqn>
 				<units>dmnl/year</units>
 			</flow>
-			<aux name="indicated social value">
+			<aux name="indicated social value" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>normal_perceived_social_value*effect_of_relative_long_term_consumption_on_social_value_perception</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="time to adjust\nvalue perception">
+			<aux name="time to adjust\nvalue perception" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -3048,40 +3042,40 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="3" max="50"/>
 				<units>years</units>
 			</aux>
-			<aux name="UNIT c$ per billion c$">
+			<aux name="UNIT c$ per billion c$" ai_state="B">
 				<doc>${Unit}
 </doc>
 				<eqn>1000000000</eqn>
 				<units>c$/bc$</units>
 			</aux>
-			<aux name="normal perceived\nsocial value">
+			<aux name="normal perceived\nsocial value" ai_state="B">
 				<doc>${Assumption}
 </doc>
 				<eqn>1</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="indicated\ndesired yearly\ndemand">
+			<aux name="indicated\ndesired yearly\ndemand" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>MIN((weight_of_personal_norm*desired_demand_from_personal_norm + desired_demand_from_descriptive_norm*weight_of_descriptive_norm + weight_of_accessibility*Desired_Demand_from_Accessibility), Desired_Demand_from_Accessibility)</eqn>
 				<units>MtN/year</units>
 			</aux>
-			<aux name="indicated demand\nfrom accessibility">
+			<aux name="indicated demand\nfrom accessibility" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>initial_fertilizer_demand_in_1980*effect_of_GDP_per_capita_on_demand*effect_of_scarcity_on_demand*effect_of_cost_of_natural_gas_on_demand*effect_of_natural_gas_scarcity_on_accessibility</eqn>
 				<units>MtN/year</units>
 			</aux>
-			<flow name="change in desired\ndemand from accessibility">
+			<flow name="change in desired\ndemand from accessibility" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(indicated_demand_from_accessibility-Desired_Demand_from_Accessibility)/time_to_adjust_desired_demand_from_accessibility</eqn>
 				<units>MtN/year/Year</units>
 			</flow>
-			<aux name="weight of\naccessibility">
+			<aux name="weight of\naccessibility" ai_state="B">
 				<doc>${Assumption}
 </doc>
 				<dimensions>
@@ -3090,21 +3084,21 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<eqn>reference_weight_of_accessibility*socioeconomic_effect_on_weight_of_accessibility</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="weight of\npersonal norm">
+			<aux name="weight of\npersonal norm" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(1-weight_of_accessibility)*relative_weight_of_personal_norm</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="weight of\ndescriptive norm">
+			<aux name="weight of\ndescriptive norm" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(1-weight_of_accessibility)*(1-relative_weight_of_personal_norm)</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="relative weight\nof personal norm">
+			<aux name="relative weight\nof personal norm" ai_state="B">
 				<doc>${Assumption}
 </doc>
 				<dimensions>
@@ -3113,7 +3107,7 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<eqn>0.5</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="total yearly demand" access="output" isee:autocreated="true">
+			<aux name="total yearly demand" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Calibrated Output,Explanatory Variable}
 </doc>
 				<dimensions>
@@ -3122,7 +3116,7 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<eqn>MIN(Desired_Yearly_Demand, Desired_Demand_from_Accessibility)</eqn>
 				<units>MtN/year</units>
 			</aux>
-			<stock name="Desired Demand\nfrom Accessibility">
+			<stock name="Desired Demand\nfrom Accessibility" ai_state="B">
 				<doc>${Explanatory Variable}
 </doc>
 				<dimensions>
@@ -3132,7 +3126,7 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<inflow>change_in_desired_demand_from_accessibility</inflow>
 				<units>MtN/year</units>
 			</stock>
-			<aux name="initial fertilizer demand\nin 1980">
+			<aux name="initial fertilizer demand\nin 1980" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -3142,21 +3136,21 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="80" max="90"/>
 				<units>MtN/year</units>
 			</aux>
-			<aux name="real GDP per person 1" access="output" throughput="true" isee:autocreated="true">
+			<aux name="real GDP per person 1" ai_state="B" access="output" throughput="true" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>bc$/Mp/year</units>
 			</aux>
-			<aux name="effect of GDP per capita\non demand">
+			<aux name="effect of GDP per capita\non demand" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(real_GDP_per_person/INIT(real_GDP_per_person))^elasticity_of_demand_to_GDP</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="elasticity of demand\nto GDP">
+			<aux name="elasticity of demand\nto GDP" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -3168,14 +3162,14 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="0" max="2"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="real GDP per person">
+			<aux name="real GDP per person" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>real_GDP_per_person_1*&quot;UNIT_c$_per_billion_c$&quot;/UNIT_p_per_Mp</eqn>
 				<units>c$/person/year</units>
 			</aux>
-			<aux name="reference GDP per person\nfor socioeconomic effect">
+			<aux name="reference GDP per person\nfor socioeconomic effect" ai_state="B">
 				<doc>${External Parameter}
 </doc>
 				<dimensions>
@@ -3185,21 +3179,21 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="45000" max="55000"/>
 				<units>c$/person/year</units>
 			</aux>
-			<aux name="relative GDP per person">
+			<aux name="relative GDP per person" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>real_GDP_per_person/reference_GDP_per_person_for_socioeconomic_effect</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="socioeconomic effect\non weight of accessibility">
+			<aux name="socioeconomic effect\non weight of accessibility" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>minimum_socioeconomic_effect + (maximum_socioeconomic_effect-minimum_socioeconomic_effect)/(1+EXP(growth_rate_of_socioeconomic_effect*(inflection_point_of_relative_GDP-relative_GDP_per_person)))</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="reference weight\nof accessibility">
+			<aux name="reference weight\nof accessibility" ai_state="B">
 				<doc>${Assumption}
 </doc>
 				<dimensions>
@@ -3208,13 +3202,13 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<eqn>0.333333333333</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="inflection point of\nrelative GDP">
+			<aux name="inflection point of\nrelative GDP" ai_state="B">
 				<doc>${Assumption}
 </doc>
 				<eqn>1</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="growth rate of\nsocioeconomic effect">
+			<aux name="growth rate of\nsocioeconomic effect" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -3224,14 +3218,14 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="-7.5" max="-0.5"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="effect of relative long term consumption on social value perception">
+			<aux name="effect of relative long term consumption on social value perception" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>1 + sensitivity_of_social_value_perception*(perceived_consumption_relative_to_long_term_average-1)</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="sensitivity of social value perception">
+			<aux name="sensitivity of social value perception" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<dimensions>
@@ -3243,21 +3237,21 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="0.1" max="2"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="maximum\nsocioeconomic effect">
+			<aux name="maximum\nsocioeconomic effect" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>1+range_of_socioeconomic_effect/2</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="minimum\nsocioeconomic effect">
+			<aux name="minimum\nsocioeconomic effect" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>1-(range_of_socioeconomic_effect)/2</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="range of\nsocioeconomic effect">
+			<aux name="range of\nsocioeconomic effect" ai_state="B">
 				<doc>${Assumption}
 </doc>
 				<dimensions>
@@ -3267,14 +3261,14 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="0.5" max="1.5"/>
 				<units>dmnl</units>
 			</aux>
-			<stock name="Cropland" access="input">
+			<stock name="Cropland" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>Mha</units>
 			</stock>
-			<aux name="maximum useful fertilizer per Mha">
+			<aux name="maximum useful fertilizer per Mha" ai_state="B">
 				<doc>${External Parameter}
 The range was defined based on observed values of fertilizer use per hectare of cropland for nitrogen in 2015 from the Food and Agriculture Organization of the United Nations (FAO).
 
@@ -3289,20 +3283,20 @@ https://www.fao.org/faostat/en/#data</doc>
 				<range min="0.065" max="0.235"/>
 				<units>(MtN/year)/Mha</units>
 			</aux>
-			<aux name="UNIT p per Mp">
+			<aux name="UNIT p per Mp" ai_state="B">
 				<doc>${Unit}
 </doc>
 				<eqn>1000000</eqn>
 				<units>person/Mp</units>
 			</aux>
-			<aux name="one year growth rate in yearly demand">
+			<aux name="one year growth rate in yearly demand" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>TREND(total_yearly_demand, 1, initial_yearly_growth_rate_demand)</eqn>
 				<units>1/year</units>
 			</aux>
-			<aux name="initial yearly growth rate demand">
+			<aux name="initial yearly growth rate demand" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -3312,14 +3306,14 @@ https://www.fao.org/faostat/en/#data</doc>
 				<range min="-0.1" max="0.1"/>
 				<units>1/year</units>
 			</aux>
-			<aux name="ten year growth rate\nin yearly demand">
+			<aux name="ten year growth rate\nin yearly demand" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>TREND(total_yearly_demand, supplier_forecasting_adjustment_time, initial_ten_year_growth_rate_demand)</eqn>
 				<units>1/year</units>
 			</aux>
-			<aux name="initial ten year\ngrowth rate demand">
+			<aux name="initial ten year\ngrowth rate demand" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -3329,14 +3323,14 @@ https://www.fao.org/faostat/en/#data</doc>
 				<range min="-0.045" max="0.05"/>
 				<units>1/year</units>
 			</aux>
-			<aux name="relative scarcity">
+			<aux name="relative scarcity" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(1+(one_year_growth_rate_in_yearly_demand-ten_year_growth_rate_in_yearly_demand))/referenced_scarcity</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="supplier forecasting adjustment time">
+			<aux name="supplier forecasting adjustment time" ai_state="B">
 				<doc>${Assumption}
 </doc>
 				<dimensions>
@@ -3346,7 +3340,7 @@ https://www.fao.org/faostat/en/#data</doc>
 				<range min="3" max="20"/>
 				<units>Year</units>
 			</aux>
-			<aux name="sensitivity scarcity\nto changes in demand">
+			<aux name="sensitivity scarcity\nto changes in demand" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -3356,7 +3350,7 @@ https://www.fao.org/faostat/en/#data</doc>
 				<range min="0" max="0.85"/>
 				<units>Dimensionless</units>
 			</aux>
-			<aux name="referenced scarcity">
+			<aux name="referenced scarcity" ai_state="B">
 				<doc>${Assumption}
 </doc>
 				<dimensions>
@@ -3365,21 +3359,21 @@ https://www.fao.org/faostat/en/#data</doc>
 				<eqn>1</eqn>
 				<units>1/year</units>
 			</aux>
-			<aux name="effect of scarcity on demand">
+			<aux name="effect of scarcity on demand" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>relative_scarcity^sensitivity_scarcity_to_changes_in_demand</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="effect of cost of natural gas\non demand">
+			<aux name="effect of cost of natural gas\non demand" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>1 + ((((Price_of_fertilizer_feedstock/INIT(Price_of_fertilizer_feedstock))^elasticity_of_demand_to_natural_gas)-1)*share_of_man_made_fertilizer)</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="elasticity of demand\nto natural gas">
+			<aux name="elasticity of demand\nto natural gas" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -3391,14 +3385,14 @@ https://www.fao.org/faostat/en/#data</doc>
 				<range min="-2" max="-0.05"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Fossil Fuel Extraction\nProductivity" access="input">
+			<aux name="Fossil Fuel Extraction\nProductivity" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/c$/Years</units>
 			</aux>
-			<aux name="C per N in fertillizer">
+			<aux name="C per N in fertillizer" ai_state="B">
 				<doc>${External Parameter}
 The parameter represents corresponds to a physical constant derived from the chemical equation of the fertilizer production process.
 
@@ -3408,7 +3402,7 @@ The parameter value was derived with technical support from Magdalena Blanz.
 				<eqn>0.321</eqn>
 				<units>tC/tN</units>
 			</aux>
-			<aux name="Energy factor">
+			<aux name="Energy factor" ai_state="B">
 				<doc>${External Parameter}
 The parameter represents the additional energy required in fertilizer production beyond the carbon used as feedstock. In conventional ammonia production via steam methane reforming (SMR), roughly two-thirds of natural gas is used as feedstock and one-third is combusted to supply process heat, implying total natural gas input of about 1.5× the feedstock requirement. 
 This relationship is consistent with estimates reported in the literature on ammonia production technologies. 
@@ -3420,47 +3414,47 @@ Synthesis Gas reformers https://www.owlnet.rice.edu/~ceng403/nh3ref97.html
 				<eqn>1.5</eqn>
 				<units>Dimensionless</units>
 			</aux>
-			<aux name="Price of fertilizer feedstock">
+			<aux name="Price of fertilizer feedstock" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>UNIT_GtC_per_MtN_in_fertilizer*Energy_factor/Fossil_Fuel_Extraction_Productivity</eqn>
 				<units>c$*Year/(Million*tN)</units>
 			</aux>
-			<aux name="UNIT tC per GtC">
+			<aux name="UNIT tC per GtC" ai_state="B">
 				<doc>${Unit}
 </doc>
 				<eqn>1000000000</eqn>
 				<units>tC/GtC</units>
 			</aux>
-			<aux name="UNIT tN per MtN">
+			<aux name="UNIT tN per MtN" ai_state="B">
 				<doc>${Unit}
 </doc>
 				<eqn>1000000</eqn>
 				<units>tN/MtN</units>
 			</aux>
-			<aux name="UNIT GtC per MtN in fertilizer">
+			<aux name="UNIT GtC per MtN in fertilizer" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(C_per_N_in_fertillizer/UNIT_tC_per_GtC)*UNIT_tN_per_MtN</eqn>
 				<units>GtC/MtN</units>
 			</aux>
-			<aux name="Amount of natural gas needed for fertilizer">
+			<aux name="Amount of natural gas needed for fertilizer" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>Energy_factor*total_yearly_consumption*C_per_N_in_fertillizer/UNIT_MtC_to_GtC</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="Fossil Fuel Extraction Carbon" access="input">
+			<aux name="Fossil Fuel Extraction Carbon" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>gtC/Year</units>
 			</aux>
-			<aux name="UNIT MtC to GtC">
+			<aux name="UNIT MtC to GtC" ai_state="B">
 				<doc>${Unit}
 </doc>
 				<dimensions>
@@ -3469,21 +3463,21 @@ Synthesis Gas reformers https://www.owlnet.rice.edu/~ceng403/nh3ref97.html
 				<eqn>1000</eqn>
 				<units>(Million*tC)/GtC</units>
 			</aux>
-			<aux name="Ratio of natural gas needed for fertilizer over natural gas production">
+			<aux name="Ratio of natural gas needed for fertilizer over natural gas production" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>Amount_of_natural_gas_needed_for_fertilizer/Fossil_Fuel_Extraction_Carbon</eqn>
 				<units>Dimensionless</units>
 			</aux>
-			<aux name="effect of natural gas scarcity on accessibility">
+			<aux name="effect of natural gas scarcity on accessibility" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>1-Ratio_of_natural_gas_needed_for_fertilizer_over_natural_gas_production</eqn>
 				<units>Dimensionless</units>
 			</aux>
-			<aux name="share of man made fertilizer" access="input">
+			<aux name="share of man made fertilizer" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -3539,7 +3533,7 @@ Synthesis Gas reformers https://www.owlnet.rice.edu/~ceng403/nh3ref97.html
 				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
 				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="770" page_height="559" isee:page_cols="3" isee:page_rows="3" zoom="80" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="768" page_height="588" isee:page_cols="3" isee:page_rows="3" isee:scroll_x="660" zoom="80" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
 					<stock color="blue" background="white" font_color="blue" font_size="11pt" label_side="top">
 						<shape type="rectangle" width="45" height="35"/>
@@ -4137,14 +4131,14 @@ Synthesis Gas reformers https://www.owlnet.rice.edu/~ceng403/nh3ref97.html
 	</model>
 	<model name="Total_Food_Demand">
 		<variables>
-			<flow name="change in desired demand per capita">
+			<flow name="change in desired demand per capita" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(indicated_average_desired_demand_per_capita-Desired_Average_Daily_Demand_Per_Capita)/time_to_adjust_consumption_pattern</eqn>
 				<units>kcal/person/day/Year</units>
 			</flow>
-			<stock name="Desired Average Daily\nDemand Per Capita">
+			<stock name="Desired Average Daily\nDemand Per Capita" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -4152,32 +4146,32 @@ Synthesis Gas reformers https://www.owlnet.rice.edu/~ceng403/nh3ref97.html
 				<inflow>change_in_desired_demand_per_capita</inflow>
 				<units>kcal/person/day</units>
 			</stock>
-			<aux name="UNIT cal per pcal">
+			<aux name="UNIT cal per pcal" ai_state="B">
 				<doc>${Unit}
 </doc>
 				<eqn>1000000000000</eqn>
 				<units>KCal/PCal</units>
 			</aux>
-			<aux name="average yearly\ndemand per capita" access="output" isee:autocreated="true">
+			<aux name="average yearly\ndemand per capita" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>average_daily_demand_per_capita*UNIT_days_per_year*UNIT_p_per_Mp/UNIT_cal_per_pcal</eqn>
 				<units>PCal/Mp/Year</units>
 			</aux>
-			<aux name="UNIT days per year">
+			<aux name="UNIT days per year" ai_state="B">
 				<doc>${Unit}
 </doc>
 				<eqn>365</eqn>
 				<units>days/year</units>
 			</aux>
-			<aux name="UNIT p per Mp">
+			<aux name="UNIT p per Mp" ai_state="B">
 				<doc>${Unit}
 </doc>
 				<eqn>1000000</eqn>
 				<units>person/Mp</units>
 			</aux>
-			<aux name="time to adjust\nconsumption pattern">
+			<aux name="time to adjust\nconsumption pattern" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -4189,21 +4183,21 @@ Synthesis Gas reformers https://www.owlnet.rice.edu/~ceng403/nh3ref97.html
 				<range min="1" max="10"/>
 				<units>years</units>
 			</aux>
-			<aux name="total yearly\nconsumption">
+			<aux name="total yearly\nconsumption" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>MIN(total_yearly_demand, total_food_supply)</eqn>
 				<units>PCal/Year</units>
 			</aux>
-			<aux name="average daily\nconsumption per capita">
+			<aux name="average daily\nconsumption per capita" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>total_yearly_consumption/Population_1/UNIT_days_per_year/UNIT_p_per_Mp*UNIT_cal_per_pcal</eqn>
 				<units>kcal/person/day</units>
 			</aux>
-			<stock name="Perceived Average\nConsumption">
+			<stock name="Perceived Average\nConsumption" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -4211,14 +4205,14 @@ Synthesis Gas reformers https://www.owlnet.rice.edu/~ceng403/nh3ref97.html
 				<inflow>updating_perceived_consumption</inflow>
 				<units>kcal/person/day</units>
 			</stock>
-			<flow name="updating perceived\nconsumption">
+			<flow name="updating perceived\nconsumption" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(average_daily_consumption_per_capita-Perceived_Average_Consumption)/time_to_perceive_average_consumption</eqn>
 				<units>kcal/person/day/Year</units>
 			</flow>
-			<aux name="time to perceive\naverage consumption">
+			<aux name="time to perceive\naverage consumption" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -4230,7 +4224,7 @@ Synthesis Gas reformers https://www.owlnet.rice.edu/~ceng403/nh3ref97.html
 				<range min="1" max="5"/>
 				<units>year</units>
 			</aux>
-			<stock name="Reference\nShort Term\nConsumption">
+			<stock name="Reference\nShort Term\nConsumption" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -4238,14 +4232,14 @@ Synthesis Gas reformers https://www.owlnet.rice.edu/~ceng403/nh3ref97.html
 				<inflow>updating_short_term_reference_consumption</inflow>
 				<units>kcal/person/day</units>
 			</stock>
-			<flow name="updating short term\nreference consumption">
+			<flow name="updating short term\nreference consumption" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(Perceived_Average_Consumption-Reference_Short_Term_Consumption)/time_horizon_for_short_term_perception</eqn>
 				<units>kcal/person/day/Year</units>
 			</flow>
-			<aux name="time horizon for\nshort term perception">
+			<aux name="time horizon for\nshort term perception" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -4257,7 +4251,7 @@ Synthesis Gas reformers https://www.owlnet.rice.edu/~ceng403/nh3ref97.html
 				<range min="1" max="20"/>
 				<units>year</units>
 			</aux>
-			<stock name="Reference\nLong Term\nConsumption">
+			<stock name="Reference\nLong Term\nConsumption" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -4265,14 +4259,14 @@ Synthesis Gas reformers https://www.owlnet.rice.edu/~ceng403/nh3ref97.html
 				<inflow>updating_long_term_reference_consumption</inflow>
 				<units>kcal/person/day</units>
 			</stock>
-			<flow name="updating long term\nreference consumption">
+			<flow name="updating long term\nreference consumption" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(Perceived_Average_Consumption-Reference_Long_Term_Consumption)/time_horizon_for_long_term_perception</eqn>
 				<units>kcal/person/day/Year</units>
 			</flow>
-			<aux name="time horizon for\nlong term perception">
+			<aux name="time horizon for\nlong term perception" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -4284,14 +4278,14 @@ Synthesis Gas reformers https://www.owlnet.rice.edu/~ceng403/nh3ref97.html
 				<range min="20" max="100"/>
 				<units>year</units>
 			</aux>
-			<aux name="indicated short term\ntrend">
+			<aux name="indicated short term\ntrend" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(Perceived_Average_Consumption-Reference_Short_Term_Consumption)/Reference_Short_Term_Consumption/time_horizon_for_short_term_perception</eqn>
 				<units>dmnl/year</units>
 			</aux>
-			<aux name="desired demand\nfrom descriptive norm">
+			<aux name="desired demand\nfrom descriptive norm" ai_state="B">
 				<doc>${Explanatory Variable}
 </doc>
 				<dimensions>
@@ -4300,21 +4294,21 @@ Synthesis Gas reformers https://www.owlnet.rice.edu/~ceng403/nh3ref97.html
 				<eqn>Desired_Average_Daily_Demand_Per_Capita*(1+ indicated_short_term_trend*expectation_time_horizon)</eqn>
 				<units>kcal/person/day</units>
 			</aux>
-			<aux name="total food supply">
+			<aux name="total food supply" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>animal_products_production_1+crop_supply_for_vegetal_products_1</eqn>
 				<units>PCal/Year</units>
 			</aux>
-			<aux name="food scarcity">
+			<aux name="food scarcity" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>total_food_supply/total_yearly_demand</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="time to adjust desired\ndemand from accessibility">
+			<aux name="time to adjust desired\ndemand from accessibility" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -4326,14 +4320,14 @@ Synthesis Gas reformers https://www.owlnet.rice.edu/~ceng403/nh3ref97.html
 				<range min="1" max="5"/>
 				<units>years</units>
 			</aux>
-			<aux name="perceived consumption\nrelative to long term average">
+			<aux name="perceived consumption\nrelative to long term average" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>Perceived_Average_Consumption/Reference_Long_Term_Consumption</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="desired demand\nfrom personal norm">
+			<aux name="desired demand\nfrom personal norm" ai_state="B">
 				<doc>${Explanatory Variable}
 </doc>
 				<dimensions>
@@ -4342,7 +4336,7 @@ Synthesis Gas reformers https://www.owlnet.rice.edu/~ceng403/nh3ref97.html
 				<eqn>MAXSOFT(Desired_Average_Daily_Demand_Per_Capita*effect_of_climate_risk_on_personal_norm*effect_of_consumption_risk_on_personal_norm*effect_of_social_value_on_personal_norm,  minimum_required_daily_caloric_intake,  tolerance_of_minimum_required_caloric_intake)</eqn>
 				<units>kcal/person/day</units>
 			</aux>
-			<aux name="sensitivity of personal norm\nto climate risk">
+			<aux name="sensitivity of personal norm\nto climate risk" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<dimensions>
@@ -4354,7 +4348,7 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="-1" max="-0.01"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="sensitivity of personal norm\nto social value">
+			<aux name="sensitivity of personal norm\nto social value" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<dimensions>
@@ -4366,27 +4360,27 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="0.1" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="expectation\ntime horizon">
+			<aux name="expectation\ntime horizon" ai_state="B">
 				<doc>${Assumption}
 </doc>
 				<eqn>1</eqn>
 				<units>year</units>
 			</aux>
-			<aux name="healthy reference\ndaily consumption\nper capita">
+			<aux name="healthy reference\ndaily consumption\nper capita" ai_state="B">
 				<doc>${External Parameter}
 Planetary health diet from EAT Lancet https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(18)31788-4/fulltext#seccestitle80
 </doc>
 				<eqn>2500</eqn>
 				<units>kcal/person/day</units>
 			</aux>
-			<aux name="consumption relative\nto healthy reference">
+			<aux name="consumption relative\nto healthy reference" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>average_daily_consumption_per_capita/healthy_reference_daily_consumption_per_capita</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="perceived\nconsumption risk">
+			<aux name="perceived\nconsumption risk" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -4394,7 +4388,7 @@ Planetary health diet from EAT Lancet https://www.thelancet.com/journals/lancet/
 				<isee:delay_aux/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="time to observe\nconsequences">
+			<aux name="time to observe\nconsequences" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -4406,7 +4400,7 @@ Planetary health diet from EAT Lancet https://www.thelancet.com/journals/lancet/
 				<range min="5" max="30"/>
 				<units>years</units>
 			</aux>
-			<aux name="sensitivity of personal norm\nto consumption risk">
+			<aux name="sensitivity of personal norm\nto consumption risk" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<dimensions>
@@ -4418,49 +4412,49 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="-1" max="-0.1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Population 1" access="input">
+			<aux name="Population 1" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>Mp</units>
 			</aux>
-			<aux name="animal products production 1" access="input">
+			<aux name="animal products production 1" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>PCal/Year</units>
 			</aux>
-			<aux name="effect of climate\nrisk on personal norm">
+			<aux name="effect of climate\nrisk on personal norm" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>perceived_climate_risk^(sensitivity_of_personal_norm_to_climate_risk*TFD_climate_attribution_policy)</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="effect of consumption\nrisk on personal norm">
+			<aux name="effect of consumption\nrisk on personal norm" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>perceived_consumption_risk^(sensitivity_of_personal_norm_to_consumption_risk*TFD_consumption_risk_policy_on_sensitivity_of_personal_norms)</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="effect of social value\non personal norm">
+			<aux name="effect of social value\non personal norm" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>Perceived_Social_Value^sensitivity_of_personal_norm_to_social_value</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="perceived climate risk" access="input">
+			<aux name="perceived climate risk" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>dmnl</units>
 			</aux>
-			<stock name="Perceived\nSocial Value">
+			<stock name="Perceived\nSocial Value" ai_state="B">
 				<doc>${Explanatory Variable}
 </doc>
 				<dimensions>
@@ -4470,21 +4464,21 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<inflow>change_in_value_perception</inflow>
 				<units>dmnl</units>
 			</stock>
-			<flow name="change in value perception">
+			<flow name="change in value perception" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(indicated_social_value-Perceived_Social_Value)/time_to_adjust_value_perception</eqn>
 				<units>dmnl/year</units>
 			</flow>
-			<aux name="indicated social value">
+			<aux name="indicated social value" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>normal_perceived_social_value*effect_of_relative_long_term_consumption_on_social_value_perception*TFD_cultural_revaluation_policy</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="time to adjust\nvalue perception">
+			<aux name="time to adjust\nvalue perception" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -4496,13 +4490,13 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="3" max="50"/>
 				<units>years</units>
 			</aux>
-			<aux name="UNIT c$ per billion c$">
+			<aux name="UNIT c$ per billion c$" ai_state="B">
 				<doc>${Unit}
 </doc>
 				<eqn>1000000000</eqn>
 				<units>c$/bc$</units>
 			</aux>
-			<aux name="sensitivity of demand\nto scarcity">
+			<aux name="sensitivity of demand\nto scarcity" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -4514,48 +4508,48 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="effect of\nfood scarcity\non demand">
+			<aux name="effect of\nfood scarcity\non demand" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>food_scarcity^sensitivity_of_demand_to_scarcity</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="normal perceived\nsocial value">
+			<aux name="normal perceived\nsocial value" ai_state="B">
 				<doc>${Assumption}
 </doc>
 				<eqn>1</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="producer waste fraction">
+			<aux name="producer waste fraction" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(total_food_supply-total_yearly_consumption)/total_food_supply</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="indicated\naverage desired demand per capita">
+			<aux name="indicated\naverage desired demand per capita" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>MIN((weight_of_personal_norm*desired_demand_from_personal_norm + desired_demand_from_descriptive_norm*weight_of_descriptive_norm + weight_of_accessibility*Desired_Demand_from_Accessibility), Desired_Demand_from_Accessibility)</eqn>
 				<units>kcal/person/day</units>
 			</aux>
-			<aux name="indicated demand\nfrom accessibility">
+			<aux name="indicated demand\nfrom accessibility" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>average_daily_demand_per_capita_in_1980*effect_of_food_scarcity_on_demand*effect_of_GDP_per_capita_on_demand</eqn>
 				<units>kcal/person/day</units>
 			</aux>
-			<flow name="change in desired\ndemand from accessibility">
+			<flow name="change in desired\ndemand from accessibility" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(indicated_demand_from_accessibility-Desired_Demand_from_Accessibility)/time_to_adjust_desired_demand_from_accessibility</eqn>
 				<units>kcal/person/day/Year</units>
 			</flow>
-			<aux name="weight of\naccessibility">
+			<aux name="weight of\naccessibility" ai_state="B">
 				<doc>${Assumption}
 </doc>
 				<dimensions>
@@ -4564,21 +4558,21 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<eqn>reference_weight_of_accessibility*socioeconomic_effect_on_weight_of_accessibility</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="weight of\npersonal norm">
+			<aux name="weight of\npersonal norm" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(1-weight_of_accessibility)*relative_weight_of_personal_norm</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="weight of\ndescriptive norm">
+			<aux name="weight of\ndescriptive norm" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(1-weight_of_accessibility)*(1-relative_weight_of_personal_norm)</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="relative weight\nof personal norm">
+			<aux name="relative weight\nof personal norm" ai_state="B">
 				<doc>${Assumption}
 </doc>
 				<dimensions>
@@ -4587,14 +4581,14 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<eqn>0.5</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="total yearly demand">
+			<aux name="total yearly demand" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>average_yearly_demand_per_capita*Population_1</eqn>
 				<units>PCal/Year</units>
 			</aux>
-			<aux name="average daily\ndemand per capita" access="output" isee:autocreated="true">
+			<aux name="average daily\ndemand per capita" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Calibrated Output,Explanatory Variable}
 </doc>
 				<dimensions>
@@ -4603,7 +4597,7 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<eqn>MIN(Desired_Average_Daily_Demand_Per_Capita, Desired_Demand_from_Accessibility)</eqn>
 				<units>kcal/person/day</units>
 			</aux>
-			<stock name="Desired Demand\nfrom Accessibility">
+			<stock name="Desired Demand\nfrom Accessibility" ai_state="B">
 				<doc>${Explanatory Variable}
 </doc>
 				<dimensions>
@@ -4613,14 +4607,14 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<inflow>change_in_desired_demand_from_accessibility</inflow>
 				<units>kcal/person/day</units>
 			</stock>
-			<aux name="crop supply\nfor vegetal products 1" access="input">
+			<aux name="crop supply\nfor vegetal products 1" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>PCal/Year</units>
 			</aux>
-			<aux name="average daily demand\nper capita in 1980">
+			<aux name="average daily demand\nper capita in 1980" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -4630,21 +4624,21 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="2300" max="2500"/>
 				<units>kCal/Person/Day</units>
 			</aux>
-			<aux name="real GDP per person 1" access="output" throughput="true" isee:autocreated="true">
+			<aux name="real GDP per person 1" ai_state="B" access="output" throughput="true" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>bc$/Mp/year</units>
 			</aux>
-			<aux name="effect of GDP per capita\non demand">
+			<aux name="effect of GDP per capita\non demand" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(real_GDP_per_person/INIT(real_GDP_per_person))^elasticity_of_demand_to_GDP</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="elasticity of demand\nto GDP">
+			<aux name="elasticity of demand\nto GDP" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -4656,14 +4650,14 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="real GDP per person">
+			<aux name="real GDP per person" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>real_GDP_per_person_1*&quot;UNIT_c$_per_billion_c$&quot;/UNIT_p_per_Mp</eqn>
 				<units>c$/person/year</units>
 			</aux>
-			<aux name="reference GDP per person\nfor socioeconomic effect">
+			<aux name="reference GDP per person\nfor socioeconomic effect" ai_state="B">
 				<doc>${External Parameter}
 </doc>
 				<dimensions>
@@ -4673,21 +4667,21 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="45000" max="55000"/>
 				<units>c$/person/year</units>
 			</aux>
-			<aux name="relative GDP per person">
+			<aux name="relative GDP per person" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>real_GDP_per_person/reference_GDP_per_person_for_socioeconomic_effect</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="socioeconomic effect\non weight of accessibility">
+			<aux name="socioeconomic effect\non weight of accessibility" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>minimum_socioeconomic_effect + (maximum_socioeconomic_effect-minimum_socioeconomic_effect)/(1+EXP(growth_rate_of_socioeconomic_effect*(inflection_point_of_relative_GDP-relative_GDP_per_person)))</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="reference weight\nof accessibility">
+			<aux name="reference weight\nof accessibility" ai_state="B">
 				<doc>${Assumption}
 </doc>
 				<dimensions>
@@ -4696,13 +4690,13 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<eqn>0.333333333333</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="inflection point of\nrelative GDP">
+			<aux name="inflection point of\nrelative GDP" ai_state="B">
 				<doc>${Assumption}
 </doc>
 				<eqn>1</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="growth rate of\nsocioeconomic effect">
+			<aux name="growth rate of\nsocioeconomic effect" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -4712,14 +4706,14 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="-7.5" max="-2.5"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="effect of relative long term consumption on social value perception">
+			<aux name="effect of relative long term consumption on social value perception" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>1 + sensitivity_of_social_value_perception*(perceived_consumption_relative_to_long_term_average-1)</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="sensitivity of social value perception">
+			<aux name="sensitivity of social value perception" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<dimensions>
@@ -4731,7 +4725,7 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="0.1" max="2"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="tolerance of minimum required caloric intake">
+			<aux name="tolerance of minimum required caloric intake" ai_state="B">
 				<doc>${Assumption}
 </doc>
 				<dimensions>
@@ -4740,27 +4734,27 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<eqn>100</eqn>
 				<units>kCal/Person/Day</units>
 			</aux>
-			<aux name="minimum required\ndaily caloric intake">
+			<aux name="minimum required\ndaily caloric intake" ai_state="B">
 				<doc>${External Parameter}
 </doc>
 				<eqn>1800</eqn>
 				<units>kCal/Person/Day</units>
 			</aux>
-			<aux name="maximum\nsocioeconomic effect">
+			<aux name="maximum\nsocioeconomic effect" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>1+range_of_socioeconomic_effect/2</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="minimum\nsocioeconomic effect">
+			<aux name="minimum\nsocioeconomic effect" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(1-(range_of_socioeconomic_effect)/2)*TFD_value_shift_policy_on_minimum_socioeconomic_effect</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="range of\nsocioeconomic effect">
+			<aux name="range of\nsocioeconomic effect" ai_state="B">
 				<doc>${Assumption}
 </doc>
 				<dimensions>
@@ -4770,28 +4764,28 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="0.5" max="1.5"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="TFD value shift policy on\nminimum socioeconomic effect" access="input">
+			<aux name="TFD value shift policy on\nminimum socioeconomic effect" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="TFD consumption risk policy on\nsensitivity of personal norms" access="input">
+			<aux name="TFD consumption risk policy on\nsensitivity of personal norms" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="TFD climate attribution policy" access="input">
+			<aux name="TFD climate attribution policy" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="TFD cultural\nrevaluation policy" access="input">
+			<aux name="TFD cultural\nrevaluation policy" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -4847,7 +4841,7 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
 				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="770" page_height="559" isee:page_cols="3" isee:page_rows="3" isee:scroll_x="130" isee:scroll_y="1" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="818" page_height="571" isee:page_cols="3" isee:page_rows="3" isee:scroll_x="371.429" isee:scroll_y="442.143" zoom="140" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
 					<stock color="blue" background="white" font_color="blue" font_size="11pt" label_side="top">
 						<shape type="rectangle" width="45" height="35"/>
@@ -5431,14 +5425,14 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 	</model>
 	<model name="Transportation_Energy_Demand">
 		<variables>
-			<flow name="change in desired demand per capita">
+			<flow name="change in desired demand per capita" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(indicated_average_desired_demand_per_capita-Desired_Average_Daily_Demand_Per_Capita)/time_to_adjust_consumption_pattern</eqn>
 				<units>MWh/person/day/Year</units>
 			</flow>
-			<stock name="Desired Average Daily\nDemand Per Capita">
+			<stock name="Desired Average Daily\nDemand Per Capita" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -5446,26 +5440,26 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<inflow>change_in_desired_demand_per_capita</inflow>
 				<units>MWh/person/day</units>
 			</stock>
-			<aux name="average yearly\ndemand per capita" access="output" isee:autocreated="true">
+			<aux name="average yearly\ndemand per capita" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>average_daily_demand_per_capita*UNIT_days_per_year*UNIT_p_per_Mp</eqn>
 				<units>MWh/Mp/Year</units>
 			</aux>
-			<aux name="UNIT days per year">
+			<aux name="UNIT days per year" ai_state="B">
 				<doc>${Unit}
 </doc>
 				<eqn>365</eqn>
 				<units>days/year</units>
 			</aux>
-			<aux name="UNIT p per Mp">
+			<aux name="UNIT p per Mp" ai_state="B">
 				<doc>${Unit}
 </doc>
 				<eqn>1000000</eqn>
 				<units>person/Mp</units>
 			</aux>
-			<aux name="time to adjust\nconsumption pattern">
+			<aux name="time to adjust\nconsumption pattern" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -5477,21 +5471,21 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="1" max="10"/>
 				<units>years</units>
 			</aux>
-			<aux name="total yearly\nconsumption">
+			<aux name="total yearly\nconsumption" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>total_yearly_demand</eqn>
 				<units>MWh/year</units>
 			</aux>
-			<aux name="average daily\nconsumption per capita">
+			<aux name="average daily\nconsumption per capita" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>total_yearly_consumption/Population_1/UNIT_days_per_year/UNIT_p_per_Mp</eqn>
 				<units>MWh/person/day</units>
 			</aux>
-			<stock name="Perceived Average\nConsumption">
+			<stock name="Perceived Average\nConsumption" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -5499,14 +5493,14 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<inflow>updating_perceived_consumption</inflow>
 				<units>MWh/person/day</units>
 			</stock>
-			<flow name="updating perceived\nconsumption">
+			<flow name="updating perceived\nconsumption" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(average_daily_consumption_per_capita-Perceived_Average_Consumption)/time_to_perceive_average_consumption</eqn>
 				<units>MWh/person/day/Year</units>
 			</flow>
-			<aux name="time to perceive\naverage consumption">
+			<aux name="time to perceive\naverage consumption" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -5518,7 +5512,7 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="1" max="5"/>
 				<units>year</units>
 			</aux>
-			<stock name="Reference\nShort Term\nConsumption">
+			<stock name="Reference\nShort Term\nConsumption" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -5526,14 +5520,14 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<inflow>updating_short_term_reference_consumption</inflow>
 				<units>MWh/person/day</units>
 			</stock>
-			<flow name="updating short term\nreference consumption">
+			<flow name="updating short term\nreference consumption" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(Perceived_Average_Consumption-Reference_Short_Term_Consumption)/time_horizon_for_short_term_perception</eqn>
 				<units>MWh/person/day/Year</units>
 			</flow>
-			<aux name="time horizon for\nshort term perception">
+			<aux name="time horizon for\nshort term perception" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -5545,7 +5539,7 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="1" max="20"/>
 				<units>year</units>
 			</aux>
-			<stock name="Reference\nLong Term\nConsumption">
+			<stock name="Reference\nLong Term\nConsumption" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -5553,14 +5547,14 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<inflow>updating_long_term_reference_consumption</inflow>
 				<units>MWh/person/day</units>
 			</stock>
-			<flow name="updating long term\nreference consumption">
+			<flow name="updating long term\nreference consumption" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(Perceived_Average_Consumption-Reference_Long_Term_Consumption)/time_horizon_for_long_term_perception</eqn>
 				<units>MWh/person/day/Year</units>
 			</flow>
-			<aux name="time horizon for\nlong term perception">
+			<aux name="time horizon for\nlong term perception" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -5572,14 +5566,14 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="20" max="100"/>
 				<units>year</units>
 			</aux>
-			<aux name="indicated short term\ntrend">
+			<aux name="indicated short term\ntrend" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(Perceived_Average_Consumption-Reference_Short_Term_Consumption)/Reference_Short_Term_Consumption/time_horizon_for_short_term_perception</eqn>
 				<units>dmnl/year</units>
 			</aux>
-			<aux name="desired demand\nfrom descriptive norm">
+			<aux name="desired demand\nfrom descriptive norm" ai_state="B">
 				<doc>${Explanatory Variable}
 </doc>
 				<dimensions>
@@ -5588,7 +5582,7 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<eqn>Desired_Average_Daily_Demand_Per_Capita*(1+ indicated_short_term_trend*expectation_time_horizon)</eqn>
 				<units>MWh/person/day</units>
 			</aux>
-			<aux name="time to adjust desired\ndemand from accessibility">
+			<aux name="time to adjust desired\ndemand from accessibility" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -5600,14 +5594,14 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="1" max="5"/>
 				<units>years</units>
 			</aux>
-			<aux name="perceived consumption\nrelative to long term average">
+			<aux name="perceived consumption\nrelative to long term average" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>Perceived_Average_Consumption/Reference_Long_Term_Consumption</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="desired demand\nfrom personal norm">
+			<aux name="desired demand\nfrom personal norm" ai_state="B">
 				<doc>${Explanatory Variable}
 </doc>
 				<dimensions>
@@ -5616,7 +5610,7 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<eqn>Desired_Average_Daily_Demand_Per_Capita*effect_of_climate_risk_on_personal_norm*effect_of_social_value_on_personal_norm*effect_of_consumption_risk_on_personal_norm</eqn>
 				<units>MWh/person/day</units>
 			</aux>
-			<aux name="sensitivity of personal norm\nto climate risk">
+			<aux name="sensitivity of personal norm\nto climate risk" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<dimensions>
@@ -5628,7 +5622,7 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="-6" max="-0.01"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="sensitivity of personal norm\nto social value">
+			<aux name="sensitivity of personal norm\nto social value" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -5640,13 +5634,13 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="0.1" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="expectation\ntime horizon">
+			<aux name="expectation\ntime horizon" ai_state="B">
 				<doc>${Assumption}
 </doc>
 				<eqn>1</eqn>
 				<units>year</units>
 			</aux>
-			<aux name="perceived\nconsumption risk">
+			<aux name="perceived\nconsumption risk" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -5654,7 +5648,7 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<isee:delay_aux/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="time to observe\nconsequences">
+			<aux name="time to observe\nconsequences" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -5666,7 +5660,7 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="5" max="30"/>
 				<units>years</units>
 			</aux>
-			<aux name="sensitivity of personal norm\nto consumption risk">
+			<aux name="sensitivity of personal norm\nto consumption risk" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<dimensions>
@@ -5678,42 +5672,42 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="-1" max="-0.1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Population 1" access="input">
+			<aux name="Population 1" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>Mp</units>
 			</aux>
-			<aux name="effect of climate\nrisk on personal norm">
+			<aux name="effect of climate\nrisk on personal norm" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(perceived_marginal_climate_change_risk_accounting_with_clean_energy_share^(sensitivity_of_personal_norm_to_climate_risk))</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="effect of consumption\nrisk on personal norm">
+			<aux name="effect of consumption\nrisk on personal norm" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>perceived_consumption_risk^sensitivity_of_personal_norm_to_consumption_risk</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="effect of social value\non personal norm">
+			<aux name="effect of social value\non personal norm" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>Perceived_Social_Value^sensitivity_of_personal_norm_to_social_value</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="perceived climate risk" access="input">
+			<aux name="perceived climate risk" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>dmnl</units>
 			</aux>
-			<stock name="Perceived\nSocial Value">
+			<stock name="Perceived\nSocial Value" ai_state="B">
 				<doc>${Explanatory Variable}
 </doc>
 				<dimensions>
@@ -5723,21 +5717,21 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<inflow>change_in_value_perception</inflow>
 				<units>dmnl</units>
 			</stock>
-			<flow name="change in value perception">
+			<flow name="change in value perception" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(indicated_social_value-Perceived_Social_Value)/time_to_adjust_value_perception</eqn>
 				<units>dmnl/year</units>
 			</flow>
-			<aux name="indicated social value">
+			<aux name="indicated social value" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>normal_perceived_social_value*effect_of_relative_long_term_consumption_on_social_value_perception</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="time to adjust\nvalue perception">
+			<aux name="time to adjust\nvalue perception" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -5749,13 +5743,13 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="3" max="50"/>
 				<units>years</units>
 			</aux>
-			<aux name="UNIT c$ per billion c$">
+			<aux name="UNIT c$ per billion c$" ai_state="B">
 				<doc>${Unit}
 </doc>
 				<eqn>1000000000</eqn>
 				<units>c$/bc$</units>
 			</aux>
-			<aux name="sensitivity of demand\nto scarcity">
+			<aux name="sensitivity of demand\nto scarcity" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -5767,41 +5761,41 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="-1" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="effect of\nenergy scarcity\non demand">
+			<aux name="effect of\nenergy scarcity\non demand" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>Energy_Balance^sensitivity_of_demand_to_scarcity</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="normal perceived\nsocial value">
+			<aux name="normal perceived\nsocial value" ai_state="B">
 				<doc>${Assumption}
 </doc>
 				<eqn>1</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="indicated\naverage desired demand per capita">
+			<aux name="indicated\naverage desired demand per capita" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>MIN((weight_of_personal_norm*desired_demand_from_personal_norm + desired_demand_from_descriptive_norm*weight_of_descriptive_norm + weight_of_accessibility*Desired_Demand_from_Accessibility), Desired_Demand_from_Accessibility)</eqn>
 				<units>MWh/p/day</units>
 			</aux>
-			<aux name="indicated demand\nfrom accessibility">
+			<aux name="indicated demand\nfrom accessibility" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>average_daily_demand_per_capita_in_1980*effect_of_energy_scarcity_on_demand*effect_of_GDP_per_capita_on_demand</eqn>
 				<units>MWh/person/day</units>
 			</aux>
-			<flow name="change in desired\ndemand from accessibility">
+			<flow name="change in desired\ndemand from accessibility" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(indicated_demand_from_accessibility-Desired_Demand_from_Accessibility)/time_to_adjust_desired_demand_from_accessibility</eqn>
 				<units>MWh/person/day/Year</units>
 			</flow>
-			<aux name="weight of\naccessibility">
+			<aux name="weight of\naccessibility" ai_state="B">
 				<doc>${Assumption}
 </doc>
 				<dimensions>
@@ -5810,21 +5804,21 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<eqn>reference_weight_of_accessibility*socioeconomic_effect_on_weight_of_accessibility</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="weight of\npersonal norm">
+			<aux name="weight of\npersonal norm" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(1-weight_of_accessibility)*relative_weight_of_personal_norm</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="weight of\ndescriptive norm">
+			<aux name="weight of\ndescriptive norm" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(1-weight_of_accessibility)*(1-relative_weight_of_personal_norm)</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="relative weight\nof personal norm">
+			<aux name="relative weight\nof personal norm" ai_state="B">
 				<doc>${Assumption}
 </doc>
 				<dimensions>
@@ -5833,7 +5827,7 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<eqn>0.5</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="total yearly demand">
+			<aux name="total yearly demand" ai_state="B">
 				<doc>https://www.iea.org/world/energy-mix</doc>
 				<dimensions>
 					<dim name="Run"/>
@@ -5841,7 +5835,7 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<eqn>average_yearly_demand_per_capita*Population_1</eqn>
 				<units>MWh/year</units>
 			</aux>
-			<aux name="average daily\ndemand per capita" access="output" isee:autocreated="true">
+			<aux name="average daily\ndemand per capita" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Calibrated Output,Explanatory Variable}
 </doc>
 				<dimensions>
@@ -5850,7 +5844,7 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<eqn>MIN(Desired_Average_Daily_Demand_Per_Capita, Desired_Demand_from_Accessibility)</eqn>
 				<units>MWh/person/day</units>
 			</aux>
-			<stock name="Desired Demand\nfrom Accessibility">
+			<stock name="Desired Demand\nfrom Accessibility" ai_state="B">
 				<doc>${Explanatory Variable}
 </doc>
 				<dimensions>
@@ -5860,7 +5854,7 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<inflow>change_in_desired_demand_from_accessibility</inflow>
 				<units>MWh/person/day</units>
 			</stock>
-			<aux name="average daily demand\nper capita in 1980">
+			<aux name="average daily demand\nper capita in 1980" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -5870,21 +5864,21 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="0.00005" max="1"/>
 				<units>MWh/person/day</units>
 			</aux>
-			<aux name="real GDP per person 1" access="output" throughput="true" isee:autocreated="true">
+			<aux name="real GDP per person 1" ai_state="B" access="output" throughput="true" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>bc$/Mp/year</units>
 			</aux>
-			<aux name="effect of GDP per capita\non demand">
+			<aux name="effect of GDP per capita\non demand" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(real_GDP_per_person/INIT(real_GDP_per_person))^elasticity_of_demand_to_GDP</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="elasticity of demand\nto GDP">
+			<aux name="elasticity of demand\nto GDP" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -5896,14 +5890,14 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="real GDP per person">
+			<aux name="real GDP per person" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>real_GDP_per_person_1*&quot;UNIT_c$_per_billion_c$&quot;/UNIT_p_per_Mp</eqn>
 				<units>c$/person/year</units>
 			</aux>
-			<aux name="reference GDP per person\nfor socioeconomic effect">
+			<aux name="reference GDP per person\nfor socioeconomic effect" ai_state="B">
 				<doc>${External Parameter}
 </doc>
 				<dimensions>
@@ -5913,21 +5907,21 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="45000" max="55000"/>
 				<units>c$/person/year</units>
 			</aux>
-			<aux name="relative GDP per person">
+			<aux name="relative GDP per person" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>real_GDP_per_person/reference_GDP_per_person_for_socioeconomic_effect</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="socioeconomic effect\non weight of accessibility">
+			<aux name="socioeconomic effect\non weight of accessibility" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>minimum_socioeconomic_effect + (maximum_socioeconomic_effect-minimum_socioeconomic_effect)/(1+EXP(growth_rate_of_socioeconomic_effect*(inflection_point_of_relative_GDP-relative_GDP_per_person)))</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="reference weight\nof accessibility">
+			<aux name="reference weight\nof accessibility" ai_state="B">
 				<doc>${Assumption}
 </doc>
 				<dimensions>
@@ -5936,13 +5930,13 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<eqn>0.333333333333</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="inflection point of\nrelative GDP">
+			<aux name="inflection point of\nrelative GDP" ai_state="B">
 				<doc>${Assumption}
 </doc>
 				<eqn>1</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="growth rate of\nsocioeconomic effect">
+			<aux name="growth rate of\nsocioeconomic effect" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -5952,14 +5946,14 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="-7.5" max="-2.5"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="effect of relative long term\nconsumption on social\nvalue perception">
+			<aux name="effect of relative long term\nconsumption on social\nvalue perception" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>1 + sensitivity_of_social_value_perception*(perceived_consumption_relative_to_long_term_average-1)</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="sensitivity of social value perception">
+			<aux name="sensitivity of social value perception" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<dimensions>
@@ -5971,21 +5965,21 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="0.1" max="2"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="maximum\nsocioeconomic effect">
+			<aux name="maximum\nsocioeconomic effect" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>1+range_of_socioeconomic_effect/2</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="minimum\nsocioeconomic effect">
+			<aux name="minimum\nsocioeconomic effect" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>1-(range_of_socioeconomic_effect)/2</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="range of\nsocioeconomic effect">
+			<aux name="range of\nsocioeconomic effect" ai_state="B">
 				<doc>${Assumption}
 </doc>
 				<dimensions>
@@ -5995,35 +5989,35 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<range min="0.5" max="1.5"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Energy Balance" access="input">
+			<aux name="Energy Balance" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Clean energy Output share" access="input">
+			<aux name="Clean energy Output share" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="pm25 emissions" access="input">
+			<aux name="pm25 emissions" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>MtPM25</units>
 			</aux>
-			<aux name="Health risk from pm25\nemissions exposure" access="output" isee:autocreated="true">
+			<aux name="Health risk from pm25\nemissions exposure" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>MAX(0, (LN(pm25_emissions)/LN(base_of_health_risk_of_emissions))+start_value_of_Health_risk_of_emissions)</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="base of health\nrisk of emissions">
+			<aux name="base of health\nrisk of emissions" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 https://pmc.ncbi.nlm.nih.gov/articles/PMC3984213/#abstract1</doc>
 				<dimensions>
@@ -6033,7 +6027,7 @@ https://pmc.ncbi.nlm.nih.gov/articles/PMC3984213/#abstract1</doc>
 				<range min="2" max="12"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="start value of Health\nrisk of emissions">
+			<aux name="start value of Health\nrisk of emissions" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 https://pmc.ncbi.nlm.nih.gov/articles/PMC3984213/#abstract1</doc>
 				<dimensions>
@@ -6043,21 +6037,21 @@ https://pmc.ncbi.nlm.nih.gov/articles/PMC3984213/#abstract1</doc>
 				<range min="0.5" max="6"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="perceived clean energy\nshare in transport">
+			<aux name="perceived clean energy\nshare in transport" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>SMTH1(Clean_energy_Output_share, Delay_for_clean_energy_to_be_perceived_in_transportation)</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="perceived marginal climate change\nrisk accounting with\nclean energy share">
+			<aux name="perceived marginal climate change\nrisk accounting with\nclean energy share" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>1+(perceived_climate_risk-1)*(1-perceived_clean_energy_share_in_transport)</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Delay for clean energy to be perceived in transportation">
+			<aux name="Delay for clean energy to be perceived in transportation" ai_state="B">
 				<doc>${Assumption}
 </doc>
 				<dimensions>
@@ -6116,7 +6110,7 @@ https://pmc.ncbi.nlm.nih.gov/articles/PMC3984213/#abstract1</doc>
 				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
 				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="770" page_height="559" isee:page_cols="3" isee:page_rows="3" isee:scroll_x="492" isee:scroll_y="402" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="768" page_height="588" isee:page_cols="3" isee:page_rows="3" isee:scroll_x="214" isee:scroll_y="60" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
 					<stock color="blue" background="white" font_color="blue" font_size="11pt" label_side="top">
 						<shape type="rectangle" width="45" height="35"/>

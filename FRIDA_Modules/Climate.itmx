@@ -25,7 +25,7 @@
 		</dim>
 		<dim name="Run" size="1"/>
 	</dimensions>
-	<isee:prefs saved_runs="10" keep="false" show_module_prefix="true" live_update_on_drag="false" show_restore_buttons="false" layer="model" isee:design="Deluxe Prev-Next Blue Green Pastel" isee:design_custom="false" interface_secure_mode="true" interface_scale_ui="true" interface_max_page_width="10000" interface_max_page_height="10000" interface_min_page_width="0" interface_min_page_height="0" rifp="true">
+	<isee:prefs saved_runs="10" keep="false" show_module_prefix="true" live_update_on_drag="true" show_restore_buttons="false" layer="model" isee:design="Deluxe Prev-Next Blue Green Pastel" isee:design_custom="false" interface_secure_mode="true" interface_scale_ui="true" interface_max_page_width="10000" interface_max_page_height="10000" interface_min_page_width="0" interface_min_page_height="0" rifp="true">
 		<isee:tag_styles>
 			<isee:tag_style tag="Assumption"/>
 			<isee:tag_style tag="Calibrated Output"/>
@@ -58,7 +58,7 @@
 		<isee:time_format name="Builtin" type="adaptive"/>
 	</isee:time_formats>
 	<isee:number_format_extenders/>
-	<default_format scale_by="1"/>
+	<default_format/>
 	<model_units>
 		<unit name="Gh">
 			<eqn>Giga*h</eqn>
@@ -236,11 +236,22 @@
 			<alias>dmnl</alias>
 			<alias>unitless</alias>
 		</unit>
+		<unit name="G">
+			<eqn>Giga</eqn>
+		</unit>
+		<unit name="GtCO2">
+			<eqn>Giga*tCO2</eqn>
+		</unit>
+		<unit name="GtCH4">
+			<eqn>Giga*tCH4</eqn>
+		</unit>
+		<unit name="GtN2O">
+			<eqn>Giga*tN2O</eqn>
+		</unit>
 	</model_units>
 	<model name="Climate">
 		<variables>
-			<module name="Sea Level" isee:label="" url="/Users/samuel/Desktop/MA/Git/FRIDA/FRIDA_Modules/Sea Level.itmx">
-				<format scale_by="auto"/>
+			<module name="Sea Level" isee:label="" ai_state="B" url="/Users/samuel/Desktop/MA/Git/FRIDA/FRIDA_Modules/Sea Level.itmx">
 				<connect to="Freshwater.Land_water_storage_from_water_impoundment" from="Sea_Level.Land_water_storage_from_water_impoundment"/>
 				<connect2 to="Freshwater.Land_water_storage_from_water_impoundment" from="Sea_Level.Land_water_storage_from_water_impoundment"/>
 				<connect to="Coastal_sea_level_rise.SLR_from_Antarctic_Ice_Sheet" from="Sea_Level.Sea_level_anomaly_from_Antarctic_Ice_Sheet"/>
@@ -281,12 +292,11 @@
 				<connect2 to="Sea_Level.total_groundwater_anomaly" from="Freshwater.total_groundwater_anomaly"/>
 			</module>
 			<module name="Ocean" isee:label="Ocean
-Carbon" url="/Users/samuel/Desktop/MA/Git/FRIDA/FRIDA_Modules/Ocean.itmx">
-				<format scale_by="auto"/>
+Carbon" ai_state="B" url="/Users/samuel/Desktop/MA/Git/FRIDA/FRIDA_Modules/Ocean.itmx">
 				<connect to="CO2_Forcing.Air_sea_co2_flux_1" from="Ocean.Air_sea_co2_flux"/>
 				<connect2 to="CO2_Forcing.Air_sea_co2_flux_1" from="Ocean.Air_sea_co2_flux"/>
-				<connect to="Income_Inequality.pH" from="Ocean.pH"/>
-				<connect2 to="Income_Inequality.pH" from="Ocean.pH"/>
+				<connect to="SDG_Indicators.pH_1" from="Ocean.pH"/>
+				<connect2 to="SDG_Indicators.pH_1" from="Ocean.pH"/>
 				<connect to="Ocean.Atmospheric_CO2_Concentration" from="CO2_Forcing.Atmospheric_CO2_Concentration"/>
 				<connect2 to="Ocean.Atmospheric_CO2_Concentration" from="CO2_Forcing.Atmospheric_CO2_Concentration"/>
 				<connect to="Ocean.selected_climate_case" from="Climate_Units.selected_climate_case"/>
@@ -316,7 +326,7 @@ Carbon" url="/Users/samuel/Desktop/MA/Git/FRIDA/FRIDA_Modules/Ocean.itmx">
 				<connect to="Ocean.UNIT_Sv_to_Cubic_metre" from="Climate_Units.UNIT_Sv_to_Cubic_metre"/>
 				<connect2 to="Ocean.UNIT_Sv_to_Cubic_metre" from="Climate_Units.UNIT_Sv_to_Cubic_metre"/>
 			</module>
-			<aux name="climate impact stoptime" access="output" isee:autocreated="true">
+			<aux name="climate impact stoptime" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${No Sensi}
 </doc>
 				<eqn>1979</eqn>
@@ -324,7 +334,7 @@ Carbon" url="/Users/samuel/Desktop/MA/Git/FRIDA/FRIDA_Modules/Ocean.itmx">
 				<range min="1979" max="2130"/>
 				<units>year</units>
 			</aux>
-			<aux name="switch finance damage" access="output">
+			<aux name="switch finance damage" ai_state="B" access="output">
 				<doc>${No Sensi}
 </doc>
 				<eqn>1</eqn>
@@ -332,7 +342,7 @@ Carbon" url="/Users/samuel/Desktop/MA/Git/FRIDA/FRIDA_Modules/Ocean.itmx">
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="switch energy damage" access="output">
+			<aux name="switch energy damage" ai_state="B" access="output">
 				<doc>${No Sensi}
 </doc>
 				<eqn>1</eqn>
@@ -340,7 +350,7 @@ Carbon" url="/Users/samuel/Desktop/MA/Git/FRIDA/FRIDA_Modules/Ocean.itmx">
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="switch landuse damage" access="output">
+			<aux name="switch landuse damage" ai_state="B" access="output">
 				<doc>${No Sensi}
 </doc>
 				<eqn>1</eqn>
@@ -348,7 +358,7 @@ Carbon" url="/Users/samuel/Desktop/MA/Git/FRIDA/FRIDA_Modules/Ocean.itmx">
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="switch demography damage" access="output">
+			<aux name="switch demography damage" ai_state="B" access="output">
 				<doc>${No Sensi}
 </doc>
 				<eqn>1</eqn>
@@ -356,7 +366,7 @@ Carbon" url="/Users/samuel/Desktop/MA/Git/FRIDA/FRIDA_Modules/Ocean.itmx">
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="switch behavioral impact" access="output" isee:autocreated="true">
+			<aux name="switch behavioral impact" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${No Sensi}
 </doc>
 				<eqn>1</eqn>
@@ -364,7 +374,7 @@ Carbon" url="/Users/samuel/Desktop/MA/Git/FRIDA/FRIDA_Modules/Ocean.itmx">
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="switch internal to climate\nland carbon impact" access="output" isee:autocreated="true">
+			<aux name="switch internal to climate\nland carbon impact" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${No Sensi}
 </doc>
 				<eqn>1</eqn>
@@ -372,7 +382,7 @@ Carbon" url="/Users/samuel/Desktop/MA/Git/FRIDA/FRIDA_Modules/Ocean.itmx">
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="switch sea level rise damage" access="output">
+			<aux name="switch sea level rise damage" ai_state="B" access="output">
 				<doc>${No Sensi}
 </doc>
 				<eqn>1</eqn>
@@ -380,7 +390,7 @@ Carbon" url="/Users/samuel/Desktop/MA/Git/FRIDA/FRIDA_Modules/Ocean.itmx">
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="switch labor damage" access="output" isee:autocreated="true">
+			<aux name="switch labor damage" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${No Sensi}
 </doc>
 				<eqn>1</eqn>
@@ -388,7 +398,7 @@ Carbon" url="/Users/samuel/Desktop/MA/Git/FRIDA/FRIDA_Modules/Ocean.itmx">
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="switch concrete impact" access="output" isee:autocreated="true">
+			<aux name="switch concrete impact" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${No Sensi}
 </doc>
 				<eqn>1</eqn>
@@ -396,8 +406,7 @@ Carbon" url="/Users/samuel/Desktop/MA/Git/FRIDA/FRIDA_Modules/Ocean.itmx">
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<module name="Climate Units" isee:label="">
-				<format scale_by="auto"/>
+			<module name="Climate Units" isee:label="" ai_state="B">
 				<connect to="CH4_Forcing.Mass_of_the_Atmosphere" from="Climate_Units.Mass_of_the_Atmosphere"/>
 				<connect2 to="CH4_Forcing.Mass_of_the_Atmosphere" from="Climate_Units.Mass_of_the_Atmosphere"/>
 				<connect to="CO2_Forcing.Mass_of_the_Atmosphere" from="Climate_Units.Mass_of_the_Atmosphere"/>
@@ -577,8 +586,7 @@ Carbon" url="/Users/samuel/Desktop/MA/Git/FRIDA/FRIDA_Modules/Ocean.itmx">
 				<connect to="CO2_Forcing.UNIT_weight_ratio_of_CO2_over_C" from="Climate_Units.UNIT_weight_ratio_of_CO2_over_C"/>
 				<connect2 to="CO2_Forcing.UNIT_weight_ratio_of_CO2_over_C" from="Climate_Units.UNIT_weight_ratio_of_CO2_over_C"/>
 			</module>
-			<module name="Energy\nBalance\nModel" isee:label="">
-				<format scale_by="auto"/>
+			<module name="Energy\nBalance\nModel" isee:label="" ai_state="B">
 				<connect to="Concrete.Absolute_Surface_Temperature" from="Energy_Balance_Model.Absolute_Surface_Temperature"/>
 				<connect2 to="Concrete.Absolute_Surface_Temperature" from="Energy_Balance_Model.Absolute_Surface_Temperature"/>
 				<connect to="Crop.Absolute_Surface_Temperature" from="Energy_Balance_Model.Absolute_Surface_Temperature"/>
@@ -629,6 +637,8 @@ Carbon" url="/Users/samuel/Desktop/MA/Git/FRIDA/FRIDA_Modules/Ocean.itmx">
 				<connect2 to="Land_Use.Surface_Temperature_Anomaly" from="Energy_Balance_Model.Surface_Temperature_Anomaly"/>
 				<connect to="Ocean.Surface_Temperature_Anomaly" from="Energy_Balance_Model.Surface_Temperature_Anomaly"/>
 				<connect2 to="Ocean.Surface_Temperature_Anomaly" from="Energy_Balance_Model.Surface_Temperature_Anomaly"/>
+				<connect to="SDG_Indicators.Surface_Temperature_Anomaly_1" from="Energy_Balance_Model.Surface_Temperature_Anomaly"/>
+				<connect2 to="SDG_Indicators.Surface_Temperature_Anomaly_1" from="Energy_Balance_Model.Surface_Temperature_Anomaly"/>
 				<connect to="Sea_Level.Surface_Temperature_Anomaly" from="Energy_Balance_Model.Surface_Temperature_Anomaly"/>
 				<connect2 to="Sea_Level.Surface_Temperature_Anomaly" from="Energy_Balance_Model.Surface_Temperature_Anomaly"/>
 				<connect to="Wind_energy.Surface_Temperature_Anomaly" from="Energy_Balance_Model.Surface_Temperature_Anomaly"/>
@@ -644,8 +654,7 @@ Carbon" url="/Users/samuel/Desktop/MA/Git/FRIDA/FRIDA_Modules/Ocean.itmx">
 				<connect to="Energy_Balance_Model.Total_Effective_Radiative_Forcing" from="Forcing.Total_Effective_Radiative_Forcing"/>
 				<connect2 to="Energy_Balance_Model.Total_Effective_Radiative_Forcing" from="Forcing.Total_Effective_Radiative_Forcing"/>
 			</module>
-			<module name="Emissions" isee:label="" url="/Users/samuel/Desktop/MA/Git/FRIDA/FRIDA_Modules/Emissions.itmx">
-				<format scale_by="auto"/>
+			<module name="Emissions" isee:label="" ai_state="B" url="/Users/samuel/Desktop/MA/Git/FRIDA/FRIDA_Modules/Emissions.itmx">
 				<connect to="Ozone_Forcing.Baseline_CO_emissions" from="Emissions.Baseline_CO_Emissions"/>
 				<connect2 to="Ozone_Forcing.Baseline_CO_emissions" from="Emissions.Baseline_CO_Emissions"/>
 				<connect to="CH4_Forcing.Baseline_NOx_Emissions_1" from="Emissions.Baseline_NOx_Emissions"/>
@@ -670,16 +679,10 @@ Carbon" url="/Users/samuel/Desktop/MA/Git/FRIDA/FRIDA_Modules/Ocean.itmx">
 				<connect2 to="CCS.CO2_emissions_from_burning_biofuels" from="Emissions.CO2_emissions_from_burning_biofuels"/>
 				<connect to="CCS.CO2_emissions_from_coal" from="Emissions.CO2_emissions_from_coal"/>
 				<connect2 to="CCS.CO2_emissions_from_coal" from="Emissions.CO2_emissions_from_coal"/>
-				<connect to="Income_Inequality.CO2_emissions_from_coal" from="Emissions.CO2_emissions_from_coal"/>
-				<connect2 to="Income_Inequality.CO2_emissions_from_coal" from="Emissions.CO2_emissions_from_coal"/>
 				<connect to="CCS.CO2_emissions_from_gas" from="Emissions.CO2_emissions_from_gas"/>
 				<connect2 to="CCS.CO2_emissions_from_gas" from="Emissions.CO2_emissions_from_gas"/>
-				<connect to="Income_Inequality.CO2_emissions_from_gas" from="Emissions.CO2_emissions_from_gas"/>
-				<connect2 to="Income_Inequality.CO2_emissions_from_gas" from="Emissions.CO2_emissions_from_gas"/>
 				<connect to="CCS.CO2_emissions_from_oil" from="Emissions.CO2_emissions_from_oil"/>
 				<connect2 to="CCS.CO2_emissions_from_oil" from="Emissions.CO2_emissions_from_oil"/>
-				<connect to="Income_Inequality.CO2_emissions_from_oil" from="Emissions.CO2_emissions_from_oil"/>
-				<connect2 to="Income_Inequality.CO2_emissions_from_oil" from="Emissions.CO2_emissions_from_oil"/>
 				<connect to="Bio_fuel_energy.coupling_factor_of_fossil_fuels_and_CH4_emissions" from="Emissions.coupling_factor_of_fossil_fuels_and_CH4_emissions"/>
 				<connect2 to="Bio_fuel_energy.coupling_factor_of_fossil_fuels_and_CH4_emissions" from="Emissions.coupling_factor_of_fossil_fuels_and_CH4_emissions"/>
 				<connect to="Fossil_energy_coal.coupling_factor_of_fossil_fuels_and_CH4_emissions" from="Emissions.coupling_factor_of_fossil_fuels_and_CH4_emissions"/>
@@ -720,16 +723,12 @@ Carbon" url="/Users/samuel/Desktop/MA/Git/FRIDA/FRIDA_Modules/Ocean.itmx">
 				<connect2 to="Terrestrial_Carbon_Balance.land_carbon_sink" from="Emissions.land_carbon_sink"/>
 				<connect to="N2O_Forcing.N2O_Baseline_emissions" from="Emissions.N2O_Baseline_Emissions"/>
 				<connect2 to="N2O_Forcing.N2O_Baseline_emissions" from="Emissions.N2O_Baseline_Emissions"/>
-				<connect to="Income_Inequality.pm25_emissions" from="Emissions.pm25_emissions"/>
-				<connect2 to="Income_Inequality.pm25_emissions" from="Emissions.pm25_emissions"/>
 				<connect to="Transportation_Energy_Demand.pm25_emissions" from="Emissions.pm25_emissions"/>
 				<connect2 to="Transportation_Energy_Demand.pm25_emissions" from="Emissions.pm25_emissions"/>
 				<connect to="Employment.Population_1" from="Emissions.Population"/>
 				<connect2 to="Employment.Population_1" from="Emissions.Population"/>
 				<connect to="CCS.Realized_CO2_emissions_from_Energy" from="Emissions.Realized_CO2_emissions_from_Energy"/>
 				<connect2 to="CCS.Realized_CO2_emissions_from_Energy" from="Emissions.Realized_CO2_emissions_from_Energy"/>
-				<connect to="Income_Inequality.Realized_CO2_emissions_from_Energy" from="Emissions.Realized_CO2_emissions_from_Energy"/>
-				<connect2 to="Income_Inequality.Realized_CO2_emissions_from_Energy" from="Emissions.Realized_CO2_emissions_from_Energy"/>
 				<connect to="Bio_fuel_energy.share_of_total_carbon_from_biofuels_that_is_process_emissions" from="Emissions.share_of_total_carbon_from_biofuels_that_is_process_emissions"/>
 				<connect2 to="Bio_fuel_energy.share_of_total_carbon_from_biofuels_that_is_process_emissions" from="Emissions.share_of_total_carbon_from_biofuels_that_is_process_emissions"/>
 				<connect to="Aerosol_Forcing.SO2_Baseline_Emissions" from="Emissions.SO2_Baseline_Emissions"/>
@@ -742,8 +741,10 @@ Carbon" url="/Users/samuel/Desktop/MA/Git/FRIDA/FRIDA_Modules/Ocean.itmx">
 				<connect2 to='CO2_Forcing."Total_CO2_Emissions_without_land-use"' from="Emissions.Total_CO2_Emissions"/>
 				<connect to="Coastal_sea_level_rise.Total_CO2_Emissions" from="Emissions.Total_CO2_Emissions"/>
 				<connect2 to="Coastal_sea_level_rise.Total_CO2_Emissions" from="Emissions.Total_CO2_Emissions"/>
-				<connect to="Income_Inequality.Total_CO2_Emissions" from="Emissions.Total_CO2_Emissions"/>
-				<connect2 to="Income_Inequality.Total_CO2_Emissions" from="Emissions.Total_CO2_Emissions"/>
+				<connect to="SDG_Indicators.Total_CO2_Emissions_1" from="Emissions.Total_CO2_Emissions"/>
+				<connect2 to="SDG_Indicators.Total_CO2_Emissions_1" from="Emissions.Total_CO2_Emissions"/>
+				<connect to="SDG_Indicators.Total_CO2_Emissions_2" from="Emissions.Total_CO2_Emissions"/>
+				<connect2 to="SDG_Indicators.Total_CO2_Emissions_2" from="Emissions.Total_CO2_Emissions"/>
 				<connect to="N2O_Forcing.Total_N2O_Emissions" from="Emissions.Total_N2O_Emissions"/>
 				<connect2 to="N2O_Forcing.Total_N2O_Emissions" from="Emissions.Total_N2O_Emissions"/>
 				<connect to="CH4_Forcing.Total_NOx_emissions" from="Emissions.Total_NOx_Emissions"/>
@@ -820,8 +821,7 @@ Carbon" url="/Users/samuel/Desktop/MA/Git/FRIDA/FRIDA_Modules/Ocean.itmx">
 				<connect2 to="Emissions.UNIT_MtCO2_to_tCO2e" from="Climate_Units.UNIT_MtCO2_to_tCO2e"/>
 			</module>
 			<module name="Forcing" isee:label="Radiative
-Forcing" url="/Users/samuel/Desktop/MA/Git/FRIDA/FRIDA_Modules/Forcing.itmx">
-				<format scale_by="auto"/>
+Forcing" ai_state="B" url="/Users/samuel/Desktop/MA/Git/FRIDA/FRIDA_Modules/Forcing.itmx">
 				<connect to="Biosphere_Indicators.Anthropogenic_Effective_Radiative_Forcing" from="Forcing.Anthropogenic_Effective_Radiative_Forcing"/>
 				<connect2 to="Biosphere_Indicators.Anthropogenic_Effective_Radiative_Forcing" from="Forcing.Anthropogenic_Effective_Radiative_Forcing"/>
 				<connect to="Energy_Balance_Model.Total_Effective_Radiative_Forcing" from="Forcing.Total_Effective_Radiative_Forcing"/>
@@ -967,7 +967,7 @@ Forcing" url="/Users/samuel/Desktop/MA/Git/FRIDA/FRIDA_Modules/Forcing.itmx">
 				<connect to="Stratospheric_Water_Vapour_Forcing.selected_climate_case" from="Climate_Units.selected_climate_case"/>
 				<connect2 to="Stratospheric_Water_Vapour_Forcing.selected_climate_case" from="Climate_Units.selected_climate_case"/>
 			</module>
-			<aux name="switch government damage" access="output" isee:autocreated="true">
+			<aux name="switch government damage" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${No Sensi}
 </doc>
 				<eqn>1</eqn>
@@ -975,8 +975,7 @@ Forcing" url="/Users/samuel/Desktop/MA/Git/FRIDA/FRIDA_Modules/Forcing.itmx">
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<module name="Terrestrial\nCarbon\nBalance" isee:label="">
-				<format scale_by="auto"/>
+			<module name="Terrestrial\nCarbon\nBalance" isee:label="" ai_state="B">
 				<connect to="Emissions.Annual_realized_CO2_emissions_from_land_use_transitions" from="Terrestrial_Carbon_Balance.Annual_realized_CO2_emissions_from_land_use_transitions"/>
 				<connect2 to="Emissions.Annual_realized_CO2_emissions_from_land_use_transitions" from="Terrestrial_Carbon_Balance.Annual_realized_CO2_emissions_from_land_use_transitions"/>
 				<connect to="Bio_fuel_energy.crop_production_GtC" from="Terrestrial_Carbon_Balance.crop_production_GtC"/>
@@ -1170,7 +1169,7 @@ Forcing" url="/Users/samuel/Desktop/MA/Git/FRIDA/FRIDA_Modules/Forcing.itmx">
 				<connect to="Grassland_carbon_balance.soil_carbon_emissions_grassland_GtC" from="grassland_soil_carbon.soil_carbon_emissions_grassland_GtC"/>
 				<connect2 to="Grassland_carbon_balance.soil_carbon_emissions_grassland_GtC" from="grassland_soil_carbon.soil_carbon_emissions_grassland_GtC"/>
 			</module>
-			<aux name="switch sea level\nrise finance damage" access="output">
+			<aux name="switch sea level\nrise finance damage" ai_state="B" access="output">
 				<doc>${No Sensi}
 </doc>
 				<eqn>1</eqn>
@@ -1178,7 +1177,7 @@ Forcing" url="/Users/samuel/Desktop/MA/Git/FRIDA/FRIDA_Modules/Forcing.itmx">
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="switch sea level rise\nproductivity reduction damage" access="output">
+			<aux name="switch sea level rise\nproductivity reduction damage" ai_state="B" access="output">
 				<doc>${No Sensi}
 </doc>
 				<eqn>1</eqn>
@@ -1186,7 +1185,7 @@ Forcing" url="/Users/samuel/Desktop/MA/Git/FRIDA/FRIDA_Modules/Forcing.itmx">
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="switch sea level\nrise fatalities damage" access="output">
+			<aux name="switch sea level\nrise fatalities damage" ai_state="B" access="output">
 				<doc>${No Sensi}
 </doc>
 				<eqn>1</eqn>
@@ -1194,7 +1193,7 @@ Forcing" url="/Users/samuel/Desktop/MA/Git/FRIDA/FRIDA_Modules/Forcing.itmx">
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="switch sea level rise\nrelocation cost damage" access="output">
+			<aux name="switch sea level rise\nrelocation cost damage" ai_state="B" access="output">
 				<doc>${No Sensi}
 </doc>
 				<eqn>1</eqn>
@@ -1202,7 +1201,7 @@ Forcing" url="/Users/samuel/Desktop/MA/Git/FRIDA/FRIDA_Modules/Forcing.itmx">
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="switch sea level\nrise protection cost damage" access="output">
+			<aux name="switch sea level\nrise protection cost damage" ai_state="B" access="output">
 				<doc>${No Sensi}
 </doc>
 				<eqn>1</eqn>
@@ -1210,7 +1209,7 @@ Forcing" url="/Users/samuel/Desktop/MA/Git/FRIDA/FRIDA_Modules/Forcing.itmx">
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="switch sea level\nrise climate risk perception" access="output">
+			<aux name="switch sea level\nrise climate risk perception" ai_state="B" access="output">
 				<doc>${No Sensi}
 </doc>
 				<eqn>1</eqn>
@@ -1244,7 +1243,7 @@ Forcing" url="/Users/samuel/Desktop/MA/Git/FRIDA/FRIDA_Modules/Forcing.itmx">
 				<table color="black" background="#E0E0E0" text_align="right" font_size="12pt" orientation="vertical" wrap_text="false" isee:auto_fit="true" isee:use_alternate_row_colors="false" isee:unlimited_table_length="false" blank_column_width="80" column_width="160" interval="1" report_balances="beginning" report_flows="instantaneous" header_font_style="normal" header_font_weight="normal" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="12pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 				<button color="black" background="#E0E0E0" font_size="12pt" border_width="thin" border_style="solid" transparent="false" corner_radius="0" isee:flat="false" icon_side="top" isee:highlight_on_hover="false" isee:highlight_color="#959595"/>
 				<isee:annotation color="black" background="#E0E0E0" font_size="12pt" border_width="thin" border_style="solid" transparent="false" corner_radius="0" isee:flat="false" icon_side="top" isee:highlight_on_hover="false" isee:highlight_color="#959595" popup_corner_radius="0" popup_background_color="#FFFECF"/>
-				<slider color="#66CC66" background="#E0E0E0" font_size="12pt" num_ticks="3" label_side="top" wrap_title="true" vertical="false" isee:fancy_appearance="false" isee:show_hover_tip="when_deciding" input_expands="true" input_width="100"/>
+				<slider color="#0075FF" background="#E0E0E0" font_size="12pt" num_ticks="3" label_side="top" wrap_title="true" vertical="false" isee:fancy_appearance="false" isee:show_hover_tip="when_deciding" input_expands="true" input_width="100"/>
 				<isee:stacked_container color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" padding="6 8" border_color="#999999" border_width="thin" border_style="solid" item_spacing="0" corner_radius="4" selected_item_color="black" selected_item_background="white" item_background="#DDDDDD" transparent_bg="false"/>
 				<isee:dual_slider color="#66CC66" background="silver" font_size="12pt" num_ticks="3" label_side="top" wrap_title="true" isee:show_hover_tip="when_deciding" input_expands="true" input_width="100"/>
 				<isee:sim_speed_slider color="black" background="white"/>
@@ -1267,7 +1266,7 @@ Forcing" url="/Users/samuel/Desktop/MA/Git/FRIDA/FRIDA_Modules/Forcing.itmx">
 				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
 				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="770" page_height="559" isee:page_cols="2" isee:page_rows="3" zoom="120" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="768" page_height="588" isee:page_cols="2" isee:page_rows="3" isee:scroll_x="167.5" zoom="120" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
 					<stock color="blue" background="white" font_color="blue" font_size="9pt" label_side="top">
 						<shape type="rectangle" width="45" height="35"/>
@@ -1395,7 +1394,7 @@ Forcing" url="/Users/samuel/Desktop/MA/Git/FRIDA/FRIDA_Modules/Forcing.itmx">
 	</model>
 	<model name="Climate_Units">
 		<variables>
-			<aux name="selected climate case" access="output" isee:autocreated="true">
+			<aux name="selected climate case" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${No Sensi}
 </doc>
 				<dimensions>
@@ -1406,121 +1405,121 @@ Forcing" url="/Users/samuel/Desktop/MA/Git/FRIDA/FRIDA_Modules/Forcing.itmx">
 				</element>
 				<units>dmnl</units>
 			</aux>
-			<aux name="UNIT ppm to ppb" access="output">
+			<aux name="UNIT ppm to ppb" ai_state="B" access="output">
 				<doc>${Unit}
 </doc>
 				<eqn>1000</eqn>
 				<units>ppb/ppm</units>
 			</aux>
-			<aux name="UNIT MtCO2 to GtCO2" access="output">
+			<aux name="UNIT MtCO2 to GtCO2" ai_state="B" access="output">
 				<doc>${Unit}
 </doc>
 				<eqn>0.001</eqn>
 				<units>GtCO2/MtCO2</units>
 			</aux>
-			<aux name="Molecular Weight of Air" access="output">
+			<aux name="Molecular Weight of Air" ai_state="B" access="output">
 				<doc>${Unit}
 </doc>
 				<eqn>28.97</eqn>
 				<units>g/mol</units>
 			</aux>
-			<aux name="UNIT fraction to ppm" access="output">
+			<aux name="UNIT fraction to ppm" ai_state="B" access="output">
 				<doc>${Unit}
 </doc>
 				<eqn>1000000</eqn>
 				<units>ppm</units>
 			</aux>
-			<aux name="UNIT ktN2O to MtN2O" access="output">
+			<aux name="UNIT ktN2O to MtN2O" ai_state="B" access="output">
 				<doc>${Unit}
 </doc>
 				<eqn>0.001</eqn>
 				<units>MtN2O/ktN2O</units>
 			</aux>
-			<aux name="Mass of the Atmosphere" access="output">
+			<aux name="Mass of the Atmosphere" ai_state="B" access="output">
 				<doc>${Unit}
 </doc>
 				<eqn>5135200000000000000</eqn>
 				<units>kilogram</units>
 			</aux>
-			<aux name="UNIT ppm to ppt" access="output" isee:autocreated="true">
+			<aux name="UNIT ppm to ppt" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Unit}
 </doc>
 				<eqn>1000000</eqn>
 				<units>ppt/ppm</units>
 			</aux>
-			<aux name="UNIT kt to kg" access="output" isee:autocreated="true">
+			<aux name="UNIT kt to kg" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Unit}
 </doc>
 				<eqn>1000000</eqn>
 				<units>kg/kt</units>
 			</aux>
-			<aux name="UNIT ppt to ppb" access="output" isee:autocreated="true">
+			<aux name="UNIT ppt to ppb" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Unit}
 </doc>
 				<eqn>0.001</eqn>
 				<units>ppb/ppt</units>
 			</aux>
-			<aux name="UNIT deg C to unitless" access="output" isee:autocreated="true">
+			<aux name="UNIT deg C to unitless" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Unit}
 </doc>
 				<eqn>1</eqn>
 				<format precision="full"/>
 				<units>1/deg C</units>
 			</aux>
-			<aux name="UNIT Kelvin at 0 deg C unitless" access="output" isee:autocreated="true">
+			<aux name="UNIT Kelvin at 0 deg C unitless" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Unit}
 This variable is unitless to avoid units issues with parameters in the downstream equations. The downstream parameters have been specific in the equations rather than separately, as these are numerous and generated externally.</doc>
 				<eqn>273.15</eqn>
 				<format precision="full"/>
 				<units>1</units>
 			</aux>
-			<aux name="UNIT GtC to kmol" access="output" isee:autocreated="true">
+			<aux name="UNIT GtC to kmol" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Unit}
 </doc>
 				<eqn>83259093975</eqn>
 				<format precision="full"/>
 				<units>kmol/GtC</units>
 			</aux>
-			<aux name="UNIT Sv to Cubic metre" access="output" isee:autocreated="true">
+			<aux name="UNIT Sv to Cubic metre" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Unit}
 </doc>
 				<eqn>1000000</eqn>
 				<units>metre^3/Sv</units>
 			</aux>
-			<aux name="UNIT weight ratio of CO2 over C" access="output" isee:autocreated="true">
+			<aux name="UNIT weight ratio of CO2 over C" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Unit}
 </doc>
 				<eqn>3.664149467</eqn>
 				<units>GtCO2/GtC</units>
 			</aux>
-			<aux name="UNIT Seconds per year" access="output" isee:autocreated="true">
+			<aux name="UNIT Seconds per year" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Unit}
 </doc>
 				<eqn>31557600</eqn>
 				<units>1/year</units>
 			</aux>
-			<aux name="UNIT MtCO2 to tCO2e" access="output" isee:autocreated="true">
+			<aux name="UNIT MtCO2 to tCO2e" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Unit}
 </doc>
 				<eqn>UNIT_GWP100_CO2*UNIT_MtCO2_to_tCO2</eqn>
 				<units>tCO2e/MtCO2</units>
 			</aux>
-			<aux name="UNIT MtCH4 to tCO2e" access="output">
+			<aux name="UNIT MtCH4 to tCO2e" ai_state="B" access="output">
 				<eqn>UNIT_GWP100_CH4*UNIT_MtCH4_to_tCH4</eqn>
 				<units>tCO2e/MtCH4</units>
 			</aux>
-			<aux name="UNIT ktN2O to tCO2e" access="output">
+			<aux name="UNIT ktN2O to tCO2e" ai_state="B" access="output">
 				<doc>IPCC AR6 WG1 Ch7 Table 7.SM.7 https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_Chapter07_SM.pdf</doc>
 				<eqn>UNIT_GWP100_N2O*UNIT_ktN2O_to_tN2O</eqn>
 				<units>tCO2e/ktN2O</units>
 			</aux>
-			<aux name="MtSO2 to tSO2" access="output">
+			<aux name="MtSO2 to tSO2" ai_state="B" access="output">
 				<doc>${Unit}
 </doc>
 				<eqn>1000000</eqn>
 				<units>tSO2/MtSO2</units>
 			</aux>
-			<aux name="selected energy\nsupply thermoelectric damages case" access="output" isee:autocreated="true">
+			<aux name="selected energy\nsupply thermoelectric damages case" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${No Sensi}
 </doc>
 				<dimensions>
@@ -1531,7 +1530,7 @@ This variable is unitless to avoid units issues with parameters in the downstrea
 				</element>
 				<units>dmnl</units>
 			</aux>
-			<aux name="selected energy\nsupply hydroelectric\ndamages case" access="output" isee:autocreated="true">
+			<aux name="selected energy\nsupply hydroelectric\ndamages case" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${No Sensi}
 </doc>
 				<dimensions>
@@ -1542,7 +1541,7 @@ This variable is unitless to avoid units issues with parameters in the downstrea
 				</element>
 				<units>dmnl</units>
 			</aux>
-			<aux name="selected cold mortality impact case" access="output" isee:autocreated="true">
+			<aux name="selected cold mortality impact case" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${No Sensi}
 </doc>
 				<dimensions>
@@ -1553,7 +1552,7 @@ This variable is unitless to avoid units issues with parameters in the downstrea
 				</element>
 				<units>dmnl</units>
 			</aux>
-			<aux name="selected hot\nmortality impact case" access="output" isee:autocreated="true">
+			<aux name="selected hot\nmortality impact case" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${No Sensi}
 </doc>
 				<dimensions>
@@ -1564,7 +1563,7 @@ This variable is unitless to avoid units issues with parameters in the downstrea
 				</element>
 				<units>dmnl</units>
 			</aux>
-			<aux name="selected extremes exposure\ndamages case" access="output" isee:autocreated="true">
+			<aux name="selected extremes exposure\ndamages case" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${No Sensi}
 </doc>
 				<dimensions>
@@ -1575,7 +1574,7 @@ This variable is unitless to avoid units issues with parameters in the downstrea
 				</element>
 				<units>dmnl</units>
 			</aux>
-			<aux name="selected crops\ndamages case" access="output" isee:autocreated="true">
+			<aux name="selected crops\ndamages case" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${No Sensi}
 </doc>
 				<dimensions>
@@ -1586,59 +1585,59 @@ This variable is unitless to avoid units issues with parameters in the downstrea
 				</element>
 				<units>dmnl</units>
 			</aux>
-			<aux name="UNIT GWP100 CO2">
+			<aux name="UNIT GWP100 CO2" ai_state="B">
 				<doc>${Unit}
 IPCC AR6 WG1 Ch7 Table 7.SM.7 https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_Chapter07_SM.pdf</doc>
 				<eqn>1</eqn>
 				<units>tCO2e/tCO2e</units>
 			</aux>
-			<aux name="UNIT GWP100 N2O">
+			<aux name="UNIT GWP100 N2O" ai_state="B">
 				<doc>${Unit}
 IPCC AR6 WG1 Ch7 Table 7.SM.7 https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_Chapter07_SM.pdf</doc>
 				<eqn>273</eqn>
 				<units>tCO2e/tN2O</units>
 			</aux>
-			<aux name="UNIT GWP100 CH4">
+			<aux name="UNIT GWP100 CH4" ai_state="B">
 				<doc>${Unit}
 IPCC AR6 WG1 Ch7 Table 7.SM.7 https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_Chapter07_SM.pdf</doc>
 				<eqn>27.9</eqn>
 				<units>tCO2e/tCH4</units>
 			</aux>
-			<aux name="UNIT MtCO2 to tCO2">
+			<aux name="UNIT MtCO2 to tCO2" ai_state="B">
 				<doc>${Unit}
 </doc>
 				<eqn>1000000</eqn>
 				<units>tCO2e/MtCO2</units>
 			</aux>
-			<aux name="UNIT ktN2O to tN2O">
+			<aux name="UNIT ktN2O to tN2O" ai_state="B">
 				<doc>${Unit}
 </doc>
 				<eqn>1000</eqn>
 				<units>tN2O/ktN2O</units>
 			</aux>
-			<aux name="UNIT MtCH4 to tCH4">
+			<aux name="UNIT MtCH4 to tCH4" ai_state="B">
 				<doc>${Unit}
 </doc>
 				<eqn>1000000</eqn>
 				<units>tCH4/MtCH4</units>
 			</aux>
-			<aux name="UNIT GWP100 HFC134a-eq">
+			<aux name="UNIT GWP100 HFC134a-eq" ai_state="B">
 				<doc>${Unit}
 IPCC AR6 WG1 Ch7 Table 7.SM.7 https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_Chapter07_SM.pdf</doc>
 				<eqn>1530</eqn>
 				<units>tCO2e/t</units>
 			</aux>
-			<aux name="UNIT kt to t">
+			<aux name="UNIT kt to t" ai_state="B">
 				<doc>${Unit}
 </doc>
 				<eqn>1000</eqn>
 				<units>t/kt</units>
 			</aux>
-			<aux name="UNIT kt HFC134a-eq to tCO2e" access="output" isee:autocreated="true">
+			<aux name="UNIT kt HFC134a-eq to tCO2e" ai_state="B" access="output" isee:autocreated="true">
 				<eqn>&quot;UNIT_GWP100_HFC134a-eq&quot;*UNIT_kt_to_t</eqn>
 				<units>tCO2e/kt</units>
 			</aux>
-			<aux name="selected burned\narea case" access="output" isee:autocreated="true">
+			<aux name="selected burned\narea case" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${No Sensi}
 </doc>
 				<dimensions>
@@ -1810,28 +1809,28 @@ IPCC AR6 WG1 Ch7 Table 7.SM.7 https://www.ipcc.ch/report/ar6/wg1/downloads/repor
 	</model>
 	<model name="Energy_Balance_Model">
 		<variables>
-			<flow name="Change in Land &amp; Ocean\nSurface Temperature" access="output">
+			<flow name="Change in Land &amp; Ocean\nSurface Temperature" ai_state="B" access="output">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>-1/&quot;Heat_Capacity_of_Land_&amp;_Ocean_Surface&quot;[selected_climate_case[Run]]*(Total_Effective_Radiative_Forcing-&quot;Heat_Transfer_Coefficient_between_Land_&amp;_Ocean_Surface_and_Space&quot;[selected_climate_case[Run]]*&quot;Land_&amp;_Ocean_Surface_Temperature&quot;-Heat_Transfer_Coefficient_between_Surface_and_Thermocline_Ocean[selected_climate_case[Run]]*(&quot;Land_&amp;_Ocean_Surface_Temperature&quot;-Thermocline_Ocean_Temperature))</eqn>
 				<units>K/Years</units>
 			</flow>
-			<flow name="Change in Deep\nOcean Temperature" access="output">
+			<flow name="Change in Deep\nOcean Temperature" ai_state="B" access="output">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>-1/Heat_Capacity_of_Deep_Ocean[selected_climate_case[Run]]*(Heat_Transfer_Coefficient_between_Thermocline_Ocean_and_Deep_Ocean[selected_climate_case[Run]]*(Thermocline_Ocean_Temperature-Deep_Ocean_Temperature))</eqn>
 				<units>K/Years</units>
 			</flow>
-			<flow name="Change in Thermocline\nOcean Temperature" access="output">
+			<flow name="Change in Thermocline\nOcean Temperature" ai_state="B" access="output">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>-1/Heat_Capacity_of_Thermocline_Ocean[selected_climate_case[Run]]*(Heat_Transfer_Coefficient_between_Surface_and_Thermocline_Ocean[selected_climate_case[Run]]*(&quot;Land_&amp;_Ocean_Surface_Temperature&quot;-Thermocline_Ocean_Temperature)-Heat_Transfer_Coefficient_between_Thermocline_Ocean_and_Deep_Ocean[selected_climate_case[Run]]*Deep_Ocean_Heat_Uptake_Efficacy_Factor[selected_climate_case[Run]]*(Thermocline_Ocean_Temperature-Deep_Ocean_Temperature))</eqn>
 				<units>K/Years</units>
 			</flow>
-			<stock name="Deep Ocean Temperature">
+			<stock name="Deep Ocean Temperature" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -1839,7 +1838,7 @@ IPCC AR6 WG1 Ch7 Table 7.SM.7 https://www.ipcc.ch/report/ar6/wg1/downloads/repor
 				<outflow>Change_in_Deep_Ocean_Temperature</outflow>
 				<units>K</units>
 			</stock>
-			<stock name="Thermocline Ocean Temperature">
+			<stock name="Thermocline Ocean Temperature" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -1847,7 +1846,7 @@ IPCC AR6 WG1 Ch7 Table 7.SM.7 https://www.ipcc.ch/report/ar6/wg1/downloads/repor
 				<outflow>Change_in_Thermocline_Ocean_Temperature</outflow>
 				<units>K</units>
 			</stock>
-			<aux name="Initial Deep Ocean Temperature">
+			<aux name="Initial Deep Ocean Temperature" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -2155,7 +2154,7 @@ IPCC AR6 WG1 Ch7 Table 7.SM.7 https://www.ipcc.ch/report/ar6/wg1/downloads/repor
 				</element>
 				<units>K</units>
 			</aux>
-			<aux name="Initial Land &amp; Ocean\nSurface Temperature">
+			<aux name="Initial Land &amp; Ocean\nSurface Temperature" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -2463,7 +2462,7 @@ IPCC AR6 WG1 Ch7 Table 7.SM.7 https://www.ipcc.ch/report/ar6/wg1/downloads/repor
 				</element>
 				<units>K</units>
 			</aux>
-			<aux name="Surface Temperature 1850 to\n1900 offset relative to 1750">
+			<aux name="Surface Temperature 1850 to\n1900 offset relative to 1750" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -2771,7 +2770,7 @@ IPCC AR6 WG1 Ch7 Table 7.SM.7 https://www.ipcc.ch/report/ar6/wg1/downloads/repor
 				</element>
 				<units>K</units>
 			</aux>
-			<aux name="Initial Thermocline\nOcean Temperature">
+			<aux name="Initial Thermocline\nOcean Temperature" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -3079,13 +3078,13 @@ IPCC AR6 WG1 Ch7 Table 7.SM.7 https://www.ipcc.ch/report/ar6/wg1/downloads/repor
 				</element>
 				<units>K</units>
 			</aux>
-			<aux name="UNIT Kelvin to Celsius">
+			<aux name="UNIT Kelvin to Celsius" ai_state="B">
 				<doc>${Unit}
 </doc>
 				<eqn>1</eqn>
 				<units>deg C/K</units>
 			</aux>
-			<aux name="Surface Temperature Anomaly" access="output">
+			<aux name="Surface Temperature Anomaly" ai_state="B" access="output">
 				<doc>${Calibrated Output,Explanatory Variable}
 </doc>
 				<dimensions>
@@ -3097,7 +3096,7 @@ ELSE
 (Surface_Temperature-Surface_Temperature_1850_to_1900_offset_relative_to_1750[selected_climate_case[Run]])*UNIT_Kelvin_to_Celsius</eqn>
 				<units>deg C</units>
 			</aux>
-			<aux name="Heat Capacity of Thermocline Ocean" access="output">
+			<aux name="Heat Capacity of Thermocline Ocean" ai_state="B" access="output">
 				<doc>${External Parameter,No Sensi}
 C2 in Cummins et al 2020 https://doi.org/10.1175/JCLI-D-19-0589.1</doc>
 				<dimensions>
@@ -3405,7 +3404,7 @@ C2 in Cummins et al 2020 https://doi.org/10.1175/JCLI-D-19-0589.1</doc>
 				</element>
 				<units>W*year/metre^2/K</units>
 			</aux>
-			<aux name="Heat Capacity of Deep Ocean" access="output">
+			<aux name="Heat Capacity of Deep Ocean" ai_state="B" access="output">
 				<doc>${External Parameter,No Sensi}
 C3 in Cummins et al 2020 https://doi.org/10.1175/JCLI-D-19-0589.1</doc>
 				<dimensions>
@@ -3713,7 +3712,7 @@ C3 in Cummins et al 2020 https://doi.org/10.1175/JCLI-D-19-0589.1</doc>
 				</element>
 				<units>W*year/metre^2/K</units>
 			</aux>
-			<aux name="Heat Capacity of\nLand &amp; Ocean Surface" access="output">
+			<aux name="Heat Capacity of\nLand &amp; Ocean Surface" ai_state="B" access="output">
 				<doc>${External Parameter,No Sensi}
 C1 in Cummins et al 2020 https://doi.org/10.1175/JCLI-D-19-0589.1</doc>
 				<dimensions>
@@ -4021,7 +4020,7 @@ C1 in Cummins et al 2020 https://doi.org/10.1175/JCLI-D-19-0589.1</doc>
 				</element>
 				<units>W*year/metre^2/K</units>
 			</aux>
-			<aux name="Heat Transfer Coefficient\nbetween Land &amp; Ocean\nSurface and Space">
+			<aux name="Heat Transfer Coefficient\nbetween Land &amp; Ocean\nSurface and Space" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 kappa1 in Cummins et al 2020 https://doi.org/10.1175/JCLI-D-19-0589.1</doc>
 				<dimensions>
@@ -4329,7 +4328,7 @@ kappa1 in Cummins et al 2020 https://doi.org/10.1175/JCLI-D-19-0589.1</doc>
 				</element>
 				<units>W/metre^2/K</units>
 			</aux>
-			<aux name="Deep Ocean Heat Uptake Efficacy\nFactor">
+			<aux name="Deep Ocean Heat Uptake Efficacy\nFactor" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 epsilon in Cummins et al 2020 https://doi.org/10.1175/JCLI-D-19-0589.1</doc>
 				<dimensions>
@@ -4637,7 +4636,7 @@ epsilon in Cummins et al 2020 https://doi.org/10.1175/JCLI-D-19-0589.1</doc>
 				</element>
 				<units>Dimensionless</units>
 			</aux>
-			<aux name="Heat Transfer Coefficient\nbetween Surface and Thermocline Ocean">
+			<aux name="Heat Transfer Coefficient\nbetween Surface and Thermocline Ocean" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 kappa2 in Cummins et al 2020 https://doi.org/10.1175/JCLI-D-19-0589.1</doc>
 				<dimensions>
@@ -4945,7 +4944,7 @@ kappa2 in Cummins et al 2020 https://doi.org/10.1175/JCLI-D-19-0589.1</doc>
 				</element>
 				<units>W/metre^2/K</units>
 			</aux>
-			<aux name="Heat Transfer Coefficient\nbetween Thermocline Ocean\nand Deep Ocean">
+			<aux name="Heat Transfer Coefficient\nbetween Thermocline Ocean\nand Deep Ocean" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 kappa3 in Cummins et al 2020 https://doi.org/10.1175/JCLI-D-19-0589.1</doc>
 				<dimensions>
@@ -5253,7 +5252,7 @@ kappa3 in Cummins et al 2020 https://doi.org/10.1175/JCLI-D-19-0589.1</doc>
 				</element>
 				<units>W/metre^2/K</units>
 			</aux>
-			<stock name="Land &amp; Ocean Surface\nTemperature">
+			<stock name="Land &amp; Ocean Surface\nTemperature" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -5261,7 +5260,7 @@ kappa3 in Cummins et al 2020 https://doi.org/10.1175/JCLI-D-19-0589.1</doc>
 				<outflow>&quot;Change_in_Land_&amp;_Ocean_Surface_Temperature&quot;</outflow>
 				<units>K</units>
 			</stock>
-			<aux name="Surface Temperature" access="output">
+			<aux name="Surface Temperature" ai_state="B" access="output">
 				<doc>${Explanatory Variable}
 </doc>
 				<dimensions>
@@ -5270,20 +5269,20 @@ kappa3 in Cummins et al 2020 https://doi.org/10.1175/JCLI-D-19-0589.1</doc>
 				<eqn>&quot;Land_&amp;_Ocean_Surface_Temperature&quot;</eqn>
 				<units>K</units>
 			</aux>
-			<aux name="Total Effective Radiative Forcing" access="input">
+			<aux name="Total Effective Radiative Forcing" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<units>W/(metre^2)</units>
 			</aux>
-			<aux name="selected climate case" access="output" throughput="true" isee:autocreated="true">
+			<aux name="selected climate case" ai_state="B" access="output" throughput="true" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>5</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="T effect on\npopulation exposure to\nrecord breaking indices">
+			<aux name="T effect on\npopulation exposure to\nrecord breaking indices" ai_state="B">
 				<doc>${Climate Impact Parameter,External Parameter}
 </doc>
 				<dimensions>
@@ -5324,7 +5323,7 @@ kappa3 in Cummins et al 2020 https://doi.org/10.1175/JCLI-D-19-0589.1</doc>
 				</element>
 				<units>Indices/(person*year*deg C)</units>
 			</aux>
-			<aux name="T2 effect on\npopulation exposure to\nrecord breaking indices">
+			<aux name="T2 effect on\npopulation exposure to\nrecord breaking indices" ai_state="B">
 				<doc>${Climate Impact Parameter,External Parameter}
 </doc>
 				<dimensions>
@@ -5365,27 +5364,27 @@ kappa3 in Cummins et al 2020 https://doi.org/10.1175/JCLI-D-19-0589.1</doc>
 				</element>
 				<units>Indices/(person*year*deg C^2)</units>
 			</aux>
-			<aux name="Climate indices with record breaking\nexposure per person per year" access="output">
+			<aux name="Climate indices with record breaking\nexposure per person per year" ai_state="B" access="output">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>Surface_Temperature_Anomaly*T_effect_on_population_exposure_to_record_breaking_indices[selected_extremes_exposure_damages_case] + (Surface_Temperature_Anomaly^2)*T2_effect_on_population_exposure_to_record_breaking_indices[selected_extremes_exposure_damages_case]</eqn>
 				<units>Indices/(person*year)</units>
 			</aux>
-			<aux name="Absolute Surface Temperature\n1850 to 1900">
+			<aux name="Absolute Surface Temperature\n1850 to 1900" ai_state="B">
 				<doc>${No Sensi}
 </doc>
 				<eqn>13.618</eqn>
 				<units>deg C</units>
 			</aux>
-			<aux name="Absolute Surface Temperature" access="output" isee:autocreated="true">
+			<aux name="Absolute Surface Temperature" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>Absolute_Surface_Temperature_1850_to_1900+Surface_Temperature_Anomaly</eqn>
 				<units>deg C</units>
 			</aux>
-			<aux name="net downward\nradiative flux">
+			<aux name="net downward\nradiative flux" ai_state="B">
 				<doc>This is equivalent to Eq. (7) in Cummings et al. (2020, https://doi.org/10.1175/JCLI-D-19-0589.1) and Eq. (10) in the FaIR2.0.0 model description paper (Leach et al., 2021, https://doi.org/10.5194/gmd-14-3007-2021)
 
 N = -k1T1 + (1-epsilon)*k3*(T2-T3)</doc>
@@ -5396,45 +5395,45 @@ N = -k1T1 + (1-epsilon)*k3*(T2-T3)</doc>
 +Heat_Capacity_of_Deep_Ocean[selected_climate_case[Run]]*Change_in_Deep_Ocean_Temperature)</eqn>
 				<units>W/metre^2</units>
 			</aux>
-			<aux name="seconds per year">
+			<aux name="seconds per year" ai_state="B">
 				<doc>${Unit}
 </doc>
 				<eqn>31557600</eqn>
 				<units>s/year</units>
 			</aux>
-			<aux name="yearly ocean\nenergy input">
+			<aux name="yearly ocean\nenergy input" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>net_downward_radiative_flux*earth_surface_area*seconds_per_year*Watt_to_Joule*Joule_to_YJ</eqn>
 				<units>YJ/year</units>
 			</aux>
-			<aux name="earth surface area">
+			<aux name="earth surface area" ai_state="B">
 				<doc>${Unit}
 </doc>
 				<eqn>510072000000000</eqn>
 				<units>metre * metre</units>
 			</aux>
-			<aux name="Watt to Joule">
+			<aux name="Watt to Joule" ai_state="B">
 				<doc>${Unit}
 </doc>
 				<eqn>1</eqn>
 				<units>J/W/s</units>
 			</aux>
-			<aux name="Joule to YJ">
+			<aux name="Joule to YJ" ai_state="B">
 				<doc>${Unit}
 </doc>
 				<eqn>1e-24</eqn>
 				<units>YJ / J</units>
 			</aux>
-			<flow name="ocean heat flow">
+			<flow name="ocean heat flow" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>yearly_ocean_energy_input</eqn>
 				<units>YJ/year</units>
 			</flow>
-			<stock name="ocean heat content change">
+			<stock name="ocean heat content change" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -5442,7 +5441,7 @@ N = -k1T1 + (1-epsilon)*k3*(T2-T3)</doc>
 				<inflow>ocean_heat_flow</inflow>
 				<units>YJ</units>
 			</stock>
-			<aux name="Initial ocean heat\ncontent change">
+			<aux name="Initial ocean heat\ncontent change" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -5750,14 +5749,14 @@ N = -k1T1 + (1-epsilon)*k3*(T2-T3)</doc>
 				</element>
 				<units>YJ</units>
 			</aux>
-			<aux name="selected extremes exposure\ndamages case" access="input">
+			<aux name="selected extremes exposure\ndamages case" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="SWITCH STA Override">
+			<aux name="SWITCH STA Override" ai_state="B">
 				<doc>${No Sensi}
 </doc>
 				<eqn>0</eqn>
@@ -5765,7 +5764,7 @@ N = -k1T1 + (1-epsilon)*k3*(T2-T3)</doc>
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="STA Override">
+			<aux name="STA Override" ai_state="B">
 				<doc>${No Sensi}
 </doc>
 				<dimensions>
@@ -5774,7 +5773,7 @@ N = -k1T1 + (1-epsilon)*k3*(T2-T3)</doc>
 				<eqn>0</eqn>
 				<units>deg C</units>
 			</aux>
-			<aux name="Surface Temperature Anomaly relative to 1750" access="output" isee:autocreated="true">
+			<aux name="Surface Temperature Anomaly relative to 1750" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -5830,7 +5829,7 @@ N = -k1T1 + (1-epsilon)*k3*(T2-T3)</doc>
 				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
 				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="770" page_height="559" isee:page_cols="2" isee:page_rows="2" isee:scroll_x="379" isee:scroll_y="2" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="1123" page_height="793" isee:page_cols="2" isee:page_rows="2" isee:scroll_x="215" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
 					<stock color="blue" background="white" font_color="blue" font_size="11pt" label_side="top">
 						<shape type="rectangle" width="45" height="35"/>
@@ -6192,35 +6191,35 @@ N = -k1T1 + (1-epsilon)*k3*(T2-T3)</doc>
 	</model>
 	<model name="Terrestrial_Carbon_Balance">
 		<variables>
-			<aux name="UNIT GtC per PCal" access="input">
+			<aux name="UNIT GtC per PCal" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>0.001756582675</eqn>
 				<units>GtC/PCal</units>
 			</aux>
-			<aux name="grassland net primary production" access="input">
+			<aux name="grassland net primary production" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="mature forest net\nprimary production" access="input">
+			<aux name="mature forest net\nprimary production" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="young forest net\nprimary production" access="input">
+			<aux name="young forest net\nprimary production" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="Terrestrial net primary production" access="output">
+			<aux name="Terrestrial net primary production" ai_state="B" access="output">
 				<doc>${Calibrated Output}
 </doc>
 				<dimensions>
@@ -6229,35 +6228,35 @@ N = -k1T1 + (1-epsilon)*k3*(T2-T3)</doc>
 				<eqn>cropland_net_primary_production+grassland_net_primary_production+young_forest_net_primary_production+mature_forest_net_primary_production +degraded_land_litter+Annual_carbon_uptake_in_peatlands</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="litter emissions GtC" access="input">
+			<aux name="litter emissions GtC" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="soil carbon emissions GtC" access="input">
+			<aux name="soil carbon emissions GtC" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="crop production 1" access="input">
+			<aux name="crop production 1" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>PCal/year</units>
 			</aux>
-			<aux name="crop production GtC" access="output">
+			<aux name="crop production GtC" ai_state="B" access="output">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>crop_production_1*UNIT_GtC_per_PCal</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<flow name="Terrestrial carbon balance" access="output" isee:autocreated="true">
+			<flow name="Terrestrial carbon balance" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Calibrated Output}
 </doc>
 				<dimensions>
@@ -6266,42 +6265,42 @@ N = -k1T1 + (1-epsilon)*k3*(T2-T3)</doc>
 				<eqn>Terrestrial_net_primary_production - Terrestrial_carbon_loss</eqn>
 				<units>GtC/Year</units>
 			</flow>
-			<aux name="animal grazing" access="input">
+			<aux name="animal grazing" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="cropland net primary production" access="input">
+			<aux name="cropland net primary production" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="soil carbon balance cropland" access="input">
+			<aux name="soil carbon balance cropland" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC</units>
 			</aux>
-			<aux name="soil carbon balance forest" access="input">
+			<aux name="soil carbon balance forest" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC</units>
 			</aux>
-			<aux name="soil carbon balance grassland" access="input">
+			<aux name="soil carbon balance grassland" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC</units>
 			</aux>
-			<aux name="Terrestrial carbon\nbalance over time">
+			<aux name="Terrestrial carbon\nbalance over time" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -6316,42 +6315,42 @@ N = -k1T1 + (1-epsilon)*k3*(T2-T3)</doc>
 					</threshold>
 				</event_poster>
 			</aux>
-			<aux name="forest aboveground biomass balance" access="input">
+			<aux name="forest aboveground biomass balance" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC</units>
 			</aux>
-			<aux name="degraded land litter" access="input">
+			<aux name="degraded land litter" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="soil carbon degraded land" access="input">
+			<aux name="soil carbon degraded land" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC</units>
 			</aux>
-			<aux name="timber" access="input">
+			<aux name="timber" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="Change in Stocks">
+			<aux name="Change in Stocks" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>soil_carbon_balance_cropland + soil_carbon_balance_grassland + soil_carbon_balance_forest + forest_aboveground_biomass_balance + soil_carbon_degraded_land + Peatland_carbon_balance</eqn>
 				<units>GtC</units>
 			</aux>
-			<stock name="Cumulative terrestrial\ncarbon balance">
+			<stock name="Cumulative terrestrial\ncarbon balance" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -6359,22 +6358,21 @@ N = -k1T1 + (1-epsilon)*k3*(T2-T3)</doc>
 				<inflow>Terrestrial_carbon_balance</inflow>
 				<units>GtC</units>
 			</stock>
-			<aux name="crop residue other use" access="input">
+			<aux name="crop residue other use" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="Terrestrial carbon loss">
+			<aux name="Terrestrial carbon loss" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>crop_production_GtC + litter_emissions_GtC + soil_carbon_emissions_GtC + timber + animal_grazing + crop_residue_other_use + Forest_burned_biomass_emissions</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<module name="Cropland Carbon Balance" isee:label="">
-				<format scale_by="auto"/>
+			<module name="Cropland Carbon Balance" isee:label="" ai_state="B">
 				<connect to="Cropland_Carbon_Balance.crop_production" from="Crop.crop_production"/>
 				<connect2 to="Cropland_Carbon_Balance.crop_production" from="Crop.crop_production"/>
 				<connect to="Cropland_Carbon_Balance.crop_residue_other_use_1" from="Crop.crop_residue_other_use"/>
@@ -6406,8 +6404,7 @@ N = -k1T1 + (1-epsilon)*k3*(T2-T3)</doc>
 				<connect to="Cropland_Carbon_Balance.UNIT_GtC_per_PCal_1" from="Crop.UNIT_GtC_per_PCal_crop"/>
 				<connect2 to="Cropland_Carbon_Balance.UNIT_GtC_per_PCal_1" from="Crop.UNIT_GtC_per_PCal_crop"/>
 			</module>
-			<module name="Grassland carbon balance" isee:label="">
-				<format scale_by="auto"/>
+			<module name="Grassland carbon balance" isee:label="" ai_state="B">
 				<connect to="Grassland_carbon_balance.animal_grazing_1" from="Grass.animal_grazing"/>
 				<connect2 to="Grassland_carbon_balance.animal_grazing_1" from="Grass.animal_grazing"/>
 				<connect to="Grassland_carbon_balance.fast_soil_carbon_grassland_to_cropland" from="grassland_soil_carbon.fast_soil_carbon_grassland_to_cropland"/>
@@ -6435,8 +6432,7 @@ N = -k1T1 + (1-epsilon)*k3*(T2-T3)</doc>
 				<connect to="Grassland_carbon_balance.soil_carbon_emissions_grassland_GtC" from="grassland_soil_carbon.soil_carbon_emissions_grassland_GtC"/>
 				<connect2 to="Grassland_carbon_balance.soil_carbon_emissions_grassland_GtC" from="grassland_soil_carbon.soil_carbon_emissions_grassland_GtC"/>
 			</module>
-			<module name="Forest carbon balance" isee:label="">
-				<format scale_by="auto"/>
+			<module name="Forest carbon balance" isee:label="" ai_state="B">
 				<connect to="Forest_carbon_balance.fast_soil_carbon_forest_to_cropland" from="forest_soil_carbon.fast_soil_carbon_forest_to_cropland"/>
 				<connect2 to="Forest_carbon_balance.fast_soil_carbon_forest_to_cropland" from="forest_soil_carbon.fast_soil_carbon_forest_to_cropland"/>
 				<connect to="Forest_carbon_balance.fast_soil_carbon_forest_to_grassland" from="forest_soil_carbon.fast_soil_carbon_forest_to_grassland"/>
@@ -6468,42 +6464,42 @@ N = -k1T1 + (1-epsilon)*k3*(T2-T3)</doc>
 				<connect to="Forest_carbon_balance.young_forest_net_primary_production_1" from="Forest.young_forest_net_primary_production"/>
 				<connect2 to="Forest_carbon_balance.young_forest_net_primary_production_1" from="Forest.young_forest_net_primary_production"/>
 			</module>
-			<stock name="Grassland" access="input">
+			<stock name="Grassland" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>Mha</units>
 			</stock>
-			<stock name="Cropland" access="input">
+			<stock name="Cropland" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>Mha</units>
 			</stock>
-			<aux name="Forest Land" access="input">
+			<aux name="Forest Land" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>Mha</units>
 			</aux>
-			<aux name="gross forest land use loss" access="input">
+			<aux name="gross forest land use loss" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>Mha</units>
 			</aux>
-			<aux name="gross grassland land use loss" access="input">
+			<aux name="gross grassland land use loss" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>Mha</units>
 			</aux>
-			<aux name="deforestation carbon loss" access="output" isee:autocreated="true">
+			<aux name="deforestation carbon loss" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Calibrated Output}
 </doc>
 				<dimensions>
@@ -6512,14 +6508,14 @@ N = -k1T1 + (1-epsilon)*k3*(T2-T3)</doc>
 				<eqn>clearing + cutting</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="clearing" access="input">
+			<aux name="clearing" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="forest regrowth carbon uptake" access="output" isee:autocreated="true">
+			<aux name="forest regrowth carbon uptake" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Calibrated Output}
 </doc>
 				<dimensions>
@@ -6528,91 +6524,91 @@ N = -k1T1 + (1-epsilon)*k3*(T2-T3)</doc>
 				<eqn>young_forest_growth + Net_carbon_balance_of_young_forest_soils + Annual_realized_carbon_gains_from_regrowing_in_mature_forests</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="young forest growth" access="input">
+			<aux name="young forest growth" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="fast soil carbon emissions young forest" access="input">
+			<aux name="fast soil carbon emissions young forest" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="slow soil carbon\nemissions young forest" access="input">
+			<aux name="slow soil carbon\nemissions young forest" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="Net carbon balance of\nyoung forest soils">
+			<aux name="Net carbon balance of\nyoung forest soils" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>litter_to_soil_carbon_young_forest- fast_soil_carbon_emissions_young_forest - slow_soil_carbon_emissions_young_forest</eqn>
 				<units>gtC/Year</units>
 			</aux>
-			<aux name="litter to soil carbon\nyoung forest" access="input">
+			<aux name="litter to soil carbon\nyoung forest" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="cutting" access="input">
+			<aux name="cutting" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="soil carbon grassland" access="input">
+			<aux name="soil carbon grassland" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC</units>
 			</aux>
-			<aux name="Grassland soil carbon per area">
+			<aux name="Grassland soil carbon per area" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>soil_carbon_grassland/Grassland</eqn>
 				<units>GtC/Mha</units>
 			</aux>
-			<aux name="soil carbon cropland" access="input">
+			<aux name="soil carbon cropland" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC</units>
 			</aux>
-			<aux name="Cropland soil\ncarbon per area">
+			<aux name="Cropland soil\ncarbon per area" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>soil_carbon_cropland/Cropland</eqn>
 				<units>GtC/Mha</units>
 			</aux>
-			<aux name="soil carbon young forest" access="input">
+			<aux name="soil carbon young forest" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC</units>
 			</aux>
-			<aux name="soil carbon mature forest" access="input">
+			<aux name="soil carbon mature forest" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC</units>
 			</aux>
-			<stock name="Young Forest" access="input">
+			<stock name="Young Forest" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -6620,70 +6616,70 @@ N = -k1T1 + (1-epsilon)*k3*(T2-T3)</doc>
 				<non_negative/>
 				<units>Mha</units>
 			</stock>
-			<stock name="Mature Forest" access="input">
+			<stock name="Mature Forest" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>Mha</units>
 			</stock>
-			<aux name="Young forest soil\ncarbon per area">
+			<aux name="Young forest soil\ncarbon per area" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>soil_carbon_young_forest//Young_Forest</eqn>
 				<units>GtC/Mha</units>
 			</aux>
-			<aux name="Mature forest soil\ncarbon per area">
+			<aux name="Mature forest soil\ncarbon per area" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>soil_carbon_mature_forest/Mature_Forest</eqn>
 				<units>GtC/Mha</units>
 			</aux>
-			<aux name="clearing forest\nfor grassland" access="input">
+			<aux name="clearing forest\nfor grassland" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>Mha/year</units>
 			</aux>
-			<aux name="clearing forests\nfor crops" access="input">
+			<aux name="clearing forests\nfor crops" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>Mha/Year</units>
 			</aux>
-			<aux name="fallowing cropland" access="input">
+			<aux name="fallowing cropland" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>Mha/year</units>
 			</aux>
-			<aux name="clearing grassland" access="input">
+			<aux name="clearing grassland" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>Mha/year</units>
 			</aux>
-			<aux name="Estimated soil carbon loss\nfrom converting grassland">
+			<aux name="Estimated soil carbon loss\nfrom converting grassland" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>clearing_grassland*(Grassland_soil_carbon_per_area-Cropland_soil_carbon_per_area)</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="Estimated soil carbon loss\nfrom converting cropland">
+			<aux name="Estimated soil carbon loss\nfrom converting cropland" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>fallowing_cropland*(Cropland_soil_carbon_per_area-Grassland_soil_carbon_per_area)</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="Estimated soil carbon loss\nfrom converting mature forest">
+			<aux name="Estimated soil carbon loss\nfrom converting mature forest" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -6692,14 +6688,14 @@ N = -k1T1 + (1-epsilon)*k3*(T2-T3)</doc>
 clearing_forests_for_crops*(Mature_forest_soil_carbon_per_area-Cropland_soil_carbon_per_area)</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<flow name="Annual committed CO2 emissions from\nland use transitions">
+			<flow name="Annual committed CO2 emissions from\nland use transitions" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>Estimated_soil_carbon_loss_from_converting_mature_forest+Estimated_soil_carbon_loss_from_converting_cropland+Estimated_soil_carbon_loss_from_converting_grassland</eqn>
 				<units>GtC/Year</units>
 			</flow>
-			<stock name="Commited future soil carbon\nloss due to land-use\ntransitions">
+			<stock name="Commited future soil carbon\nloss due to land-use\ntransitions" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -6708,48 +6704,48 @@ clearing_forests_for_crops*(Mature_forest_soil_carbon_per_area-Cropland_soil_car
 				<outflow>Annual_realized_CO2_emissions_from_land_use_transitions</outflow>
 				<units>GtC</units>
 			</stock>
-			<aux name="Soil carbon adaptation time scale">
+			<aux name="Soil carbon adaptation time scale" ai_state="B">
 				<doc>${No Sensi}
 Should only ever be varied with Initial Committed Soil Carbon Emissions from Land Use Transitions  This parameter gets the initial value of food and land use CO2 emissions correct</doc>
 				<eqn>10</eqn>
 				<units>year</units>
 			</aux>
-			<flow name="Annual realized CO2 emissions from land use transitions" access="output" isee:autocreated="true">
+			<flow name="Annual realized CO2 emissions from land use transitions" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>&quot;Commited_future_soil_carbon_loss_due_to_land-use_transitions&quot;/Soil_carbon_adaptation_time_scale</eqn>
 				<units>GtC/Year</units>
 			</flow>
-			<aux name="Total soil carbon">
+			<aux name="Total soil carbon" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>soil_carbon_mature_forest+soil_carbon_grassland+soil_carbon_cropland+soil_carbon_young_forest+soil_carbon_degraded_land</eqn>
 				<units>GtC</units>
 			</aux>
-			<aux name="forest aboveground biomass" access="input">
+			<aux name="forest aboveground biomass" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC</units>
 			</aux>
-			<aux name="Total land carbon">
+			<aux name="Total land carbon" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>Total_soil_carbon+forest_aboveground_biomass</eqn>
 				<units>GtC</units>
 			</aux>
-			<aux name="land carbon sink" access="input">
+			<aux name="land carbon sink" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<stock name="Peatland carbon balance" access="output" isee:autocreated="true">
+			<stock name="Peatland carbon balance" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -6757,14 +6753,14 @@ Should only ever be varied with Initial Committed Soil Carbon Emissions from Lan
 				<inflow>Annual_carbon_uptake_in_peatlands</inflow>
 				<units>GtC</units>
 			</stock>
-			<flow name="Annual carbon uptake in peatlands" access="output" isee:autocreated="true">
+			<flow name="Annual carbon uptake in peatlands" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>Global_peatland_carbon_uptake_rate</eqn>
 				<units>GtC/Year</units>
 			</flow>
-			<aux name="Global peatland carbon uptake rate">
+			<aux name="Global peatland carbon uptake rate" ai_state="B">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -6776,7 +6772,7 @@ Should only ever be varied with Initial Committed Soil Carbon Emissions from Lan
 				<range min="0.1" max="0.3"/>
 				<units>GtC/year</units>
 			</aux>
-			<aux name="Initial Commited future soil carbon\nloss due to land-use\ntransitions">
+			<aux name="Initial Commited future soil carbon\nloss due to land-use\ntransitions" ai_state="B">
 				<doc>${No Sensi,External Parameter}
 Should only ever be varied with soil carbon adaptation time scales  This parameter gets the initial value of food and land use CO2 emissions correct</doc>
 				<dimensions>
@@ -7084,14 +7080,14 @@ Should only ever be varied with soil carbon adaptation time scales  This paramet
 				</element>
 				<units>GtC</units>
 			</aux>
-			<aux name="forest completing\nrecovery" access="input">
+			<aux name="forest completing\nrecovery" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>Mha/year</units>
 			</aux>
-			<stock name="Committed future carbon gains from\nyoung forests entering\nthe mature forest type">
+			<stock name="Committed future carbon gains from\nyoung forests entering\nthe mature forest type" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -7100,7 +7096,7 @@ Should only ever be varied with soil carbon adaptation time scales  This paramet
 				<outflow>Annual_realized_carbon_gains_from_regrowing_in_mature_forests</outflow>
 				<units>GtC</units>
 			</stock>
-			<aux name="Initial committed future carbon\ngains from young forests\nentering the mature forest type">
+			<aux name="Initial committed future carbon\ngains from young forests\nentering the mature forest type" ai_state="B">
 				<doc>${No Sensi,External Parameter}
 Should only ever be varied with soil carbon adaptation time scales  This parameter gets the initial value of food and land use CO2 emissions correct</doc>
 				<dimensions>
@@ -7408,14 +7404,14 @@ Should only ever be varied with soil carbon adaptation time scales  This paramet
 				</element>
 				<units>GtC</units>
 			</aux>
-			<flow name="Annual realized carbon\ngains from regrowing in mature forests">
+			<flow name="Annual realized carbon\ngains from regrowing in mature forests" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>Committed_future_carbon_gains_from_young_forests_entering_the_mature_forest_type/Forest_carbon_adaptation_time[selected_climate_case]</eqn>
 				<units>GtC/year</units>
 			</flow>
-			<aux name="Forest carbon adaptation time">
+			<aux name="Forest carbon adaptation time" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -7723,7 +7719,7 @@ Should only ever be varied with soil carbon adaptation time scales  This paramet
 				</element>
 				<units>years</units>
 			</aux>
-			<flow name="Annual committed carbon\ngain from regrowing in mature forests">
+			<flow name="Annual committed carbon\ngain from regrowing in mature forests" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -7737,35 +7733,35 @@ Should only ever be varied with soil carbon adaptation time scales  This paramet
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>Mha/year</units>
 			</aux>
-			<aux name="Young forest aboveground\nbiomass per area" access="input">
+			<aux name="Young forest aboveground\nbiomass per area" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Mha</units>
 			</aux>
-			<aux name="CO2 Emissions from\nFood and Land Use" access="input">
+			<aux name="CO2 Emissions from\nFood and Land Use" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>MtCO2/Year</units>
 			</aux>
-			<aux name="Normal mature forest\naboveground biomass per area" access="input">
+			<aux name="Normal mature forest\naboveground biomass per area" ai_state="B" access="input">
 				<dimensions>
 					<dim name="ClimateCase"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Mha</units>
 			</aux>
-			<aux name="selected climate case" access="input">
+			<aux name="selected climate case" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Forest burned biomass emissions" access="input">
+			<aux name="Forest burned biomass emissions" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -7821,7 +7817,7 @@ Should only ever be varied with soil carbon adaptation time scales  This paramet
 				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
 				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="1123" page_height="793" isee:page_cols="5" isee:page_rows="3" isee:scroll_x="1782.86" isee:scroll_y="928.571" zoom="140" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="768" page_height="588" isee:page_cols="5" isee:page_rows="3" isee:scroll_y="100.833" zoom="120" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
 					<stock color="blue" background="white" font_color="blue" font_size="11pt" label_side="top">
 						<shape type="rectangle" width="45" height="35"/>
@@ -8326,56 +8322,56 @@ FUTURE: peatland carbon sink should maybe depend on global mean temperature and 
 	</model>
 	<model name="Cropland_Carbon_Balance">
 		<variables>
-			<aux name="cropland net primary production 1" access="input">
+			<aux name="cropland net primary production 1" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="UNIT GtC per PCal 1" access="input">
+			<aux name="UNIT GtC per PCal 1" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>0.001756582675</eqn>
 				<units>GtC/PCal</units>
 			</aux>
-			<aux name="crop production" access="input">
+			<aux name="crop production" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>PCal/year</units>
 			</aux>
-			<aux name="crop residue other use 1" access="input">
+			<aux name="crop residue other use 1" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="cropland input">
+			<aux name="cropland input" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>cropland_net_primary_production_1+cropland_landuse_fast_soil_carbon_input+cropland_landuse_slow_soil_carbon_input</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="cropland output">
+			<aux name="cropland output" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>crop_production*UNIT_GtC_per_PCal_1+crop_residue_other_use_1+litter_emissions_cropland_GtC+soil_carbon_emissions_cropland_GtC+fast_soil_carbon_cropland_to_degraded_land+slow_soil_carbon_cropland_to_degraded_land+fast_soil_carbon_cropland_to_forest+slow_soil_carbon_cropland_to_forest+fast_soil_carbon_cropland_to_grassland+slow_soil_carbon_cropland_to_grassland</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<flow name="Cropland carbon balance">
+			<flow name="Cropland carbon balance" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>cropland_input - cropland_output</eqn>
 				<units>GtC/Year</units>
 			</flow>
-			<stock name="Cumulative cropland\ncarbon balance">
+			<stock name="Cumulative cropland\ncarbon balance" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -8383,28 +8379,28 @@ FUTURE: peatland carbon sink should maybe depend on global mean temperature and 
 				<inflow>Cropland_carbon_balance</inflow>
 				<units>GtC</units>
 			</stock>
-			<aux name="soil carbon emissions\ncropland GtC" access="input">
+			<aux name="soil carbon emissions\ncropland GtC" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="litter emissions cropland GtC" access="input">
+			<aux name="litter emissions cropland GtC" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="soil carbon balance cropland 1" access="input">
+			<aux name="soil carbon balance cropland 1" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC</units>
 			</aux>
-			<aux name="Cropland carbon\nbalance over time">
+			<aux name="Cropland carbon\nbalance over time" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -8412,56 +8408,56 @@ FUTURE: peatland carbon sink should maybe depend on global mean temperature and 
 				<format precision="full"/>
 				<units>GtC</units>
 			</aux>
-			<aux name="cropland landuse\nfast soil carbon input" access="input">
+			<aux name="cropland landuse\nfast soil carbon input" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="cropland landuse\nslow soil carbon input" access="input">
+			<aux name="cropland landuse\nslow soil carbon input" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="fast soil carbon cropland to degraded land" access="input">
+			<aux name="fast soil carbon cropland to degraded land" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="slow soil carbon cropland\nto degraded land" access="input">
+			<aux name="slow soil carbon cropland\nto degraded land" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="fast soil carbon\ncropland to forest" access="input">
+			<aux name="fast soil carbon\ncropland to forest" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="fast soil carbon\ncropland to grassland" access="input">
+			<aux name="fast soil carbon\ncropland to grassland" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="slow soil carbon\ncropland to forest" access="input">
+			<aux name="slow soil carbon\ncropland to forest" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="slow soil carbon\ncropland to grassland" access="input">
+			<aux name="slow soil carbon\ncropland to grassland" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -8541,7 +8537,6 @@ FUTURE: peatland carbon sink should maybe depend on global mean temperature and 
 						<isee:series_styles>
 							<isee:series_style color="blue" thickness="1"/>
 							<isee:series_style color="red" thickness="1"/>
-							<isee:series_style color="fuchsia" thickness="1"/>
 							<isee:series_style color="#008F44" thickness="1"/>
 							<isee:series_style color="#FF7F00" thickness="1"/>
 							<isee:series_style color="#7F00FF" thickness="1"/>
@@ -8658,28 +8653,28 @@ FUTURE: peatland carbon sink should maybe depend on global mean temperature and 
 	</model>
 	<model name="Forest_carbon_balance">
 		<variables>
-			<aux name="forest input">
+			<aux name="forest input" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>mature_forest_net_primary_production_1+young_forest_net_primary_production_1+forest_landuse_fast_soil_carbon_input+forest_landuse_slow_soil_carbon_input</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="forest output">
+			<aux name="forest output" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>timber_1+litter_emissions_mature_forest_GtC+litter_emissions_young_forest_GtC+soil_carbon_emissions_mature_forest_GtC+soil_carbon_emissions_young_forest_GtC+fast_soil_carbon_forest_to_cropland+slow_soil_carbon_forest_to_cropland+fast_soil_carbon_forest_to_grassland+slow_soil_carbon_forest_to_grassland</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<flow name="Forest carbon balance">
+			<flow name="Forest carbon balance" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>forest_input - forest_output</eqn>
 				<units>GtC/Year</units>
 			</flow>
-			<stock name="Cumulative Forest\ncarbon balance">
+			<stock name="Cumulative Forest\ncarbon balance" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -8687,7 +8682,7 @@ FUTURE: peatland carbon sink should maybe depend on global mean temperature and 
 				<inflow>Forest_carbon_balance</inflow>
 				<units>GtC</units>
 			</stock>
-			<aux name="Forest carbon\nbalance over time">
+			<aux name="Forest carbon\nbalance over time" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -8695,112 +8690,112 @@ FUTURE: peatland carbon sink should maybe depend on global mean temperature and 
 				<format precision="full"/>
 				<units>GtC</units>
 			</aux>
-			<aux name="mature forest net\nprimary production 1" access="input">
+			<aux name="mature forest net\nprimary production 1" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="young forest net\nprimary production 1" access="input">
+			<aux name="young forest net\nprimary production 1" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="timber 1" access="input">
+			<aux name="timber 1" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="forest aboveground biomass balance 1" access="input">
+			<aux name="forest aboveground biomass balance 1" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC</units>
 			</aux>
-			<aux name="Forest change in stocks">
+			<aux name="Forest change in stocks" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>soil_carbon_balance_forest_1+forest_aboveground_biomass_balance_1</eqn>
 				<units>GtC</units>
 			</aux>
-			<aux name="forest landuse\nslow soil carbon input" access="input">
+			<aux name="forest landuse\nslow soil carbon input" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="forest landuse\nfast soil carbon input" access="input">
+			<aux name="forest landuse\nfast soil carbon input" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="slow soil carbon\nforest to cropland" access="input">
+			<aux name="slow soil carbon\nforest to cropland" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="fast soil carbon\nforest to cropland" access="input">
+			<aux name="fast soil carbon\nforest to cropland" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="slow soil carbon\nforest to grassland" access="input">
+			<aux name="slow soil carbon\nforest to grassland" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="fast soil carbon forest to grassland" access="input">
+			<aux name="fast soil carbon forest to grassland" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="litter emissions mature forest GtC" access="input">
+			<aux name="litter emissions mature forest GtC" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="soil carbon emissions\nyoung forest GtC" access="input">
+			<aux name="soil carbon emissions\nyoung forest GtC" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="litter emissions young forest GtC" access="input">
+			<aux name="litter emissions young forest GtC" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="soil carbon emissions\nmature forest GtC" access="input">
+			<aux name="soil carbon emissions\nmature forest GtC" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="soil carbon balance forest 1" access="input">
+			<aux name="soil carbon balance forest 1" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -8880,7 +8875,6 @@ FUTURE: peatland carbon sink should maybe depend on global mean temperature and 
 						<isee:series_styles>
 							<isee:series_style color="blue" thickness="1"/>
 							<isee:series_style color="red" thickness="1"/>
-							<isee:series_style color="fuchsia" thickness="1"/>
 							<isee:series_style color="#008F44" thickness="1"/>
 							<isee:series_style color="#FF7F00" thickness="1"/>
 							<isee:series_style color="#7F00FF" thickness="1"/>
@@ -9002,28 +8996,28 @@ FUTURE: peatland carbon sink should maybe depend on global mean temperature and 
 	</model>
 	<model name="Grassland_carbon_balance">
 		<variables>
-			<aux name="grassland input">
+			<aux name="grassland input" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>grassland_net_primary_production_1+grassland_landuse_fast_soil_carbon_input+grassland_landuse_slow_soil_carbon_input</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="grassland output">
+			<aux name="grassland output" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>animal_grazing_1+litter_emissions_grassland_GtC+soil_carbon_emissions_grassland_GtC+fast_soil_carbon_grassland_to_degraded_land+slow_soil_carbon_grassland_to_degraded_land+fast_soil_carbon_grassland_to_cropland+slow_soil_carbon_grassland_to_cropland+fast_soil_carbon_grassland_to_forest+slow_soil_carbon_grassland_to_forest</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<flow name="Grassland carbon balance">
+			<flow name="Grassland carbon balance" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>grassland_input - grassland_output</eqn>
 				<units>GtC/Year</units>
 			</flow>
-			<stock name="Cumulative grassland\ncarbon balance">
+			<stock name="Cumulative grassland\ncarbon balance" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -9031,7 +9025,7 @@ FUTURE: peatland carbon sink should maybe depend on global mean temperature and 
 				<inflow>Grassland_carbon_balance</inflow>
 				<units>GtC</units>
 			</stock>
-			<aux name="Grassland carbon\nbalance over time">
+			<aux name="Grassland carbon\nbalance over time" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -9039,91 +9033,91 @@ FUTURE: peatland carbon sink should maybe depend on global mean temperature and 
 				<format precision="full"/>
 				<units>GtC</units>
 			</aux>
-			<aux name="animal grazing 1" access="input">
+			<aux name="animal grazing 1" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="litter emissions grassland GtC" access="input">
+			<aux name="litter emissions grassland GtC" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="soil carbon emissions\ngrassland GtC" access="input">
+			<aux name="soil carbon emissions\ngrassland GtC" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="fast soil carbon grassland to degraded land" access="input">
+			<aux name="fast soil carbon grassland to degraded land" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="slow soil carbon grassland to degraded land" access="input">
+			<aux name="slow soil carbon grassland to degraded land" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="fast soil carbon\ngrassland to cropland" access="input">
+			<aux name="fast soil carbon\ngrassland to cropland" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="slow soil carbon\ngrassland to cropland" access="input">
+			<aux name="slow soil carbon\ngrassland to cropland" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="fast soil carbon grassland to forest" access="input">
+			<aux name="fast soil carbon grassland to forest" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="slow soil carbon grassland to forest" access="input">
+			<aux name="slow soil carbon grassland to forest" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="grassland net\nprimary production 1" access="input">
+			<aux name="grassland net\nprimary production 1" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="grassland landuse\nfast soil carbon input" access="input">
+			<aux name="grassland landuse\nfast soil carbon input" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="grassland landuse\nslow soil carbon input" access="input">
+			<aux name="grassland landuse\nslow soil carbon input" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="soil carbon balance grassland 1" access="input">
+			<aux name="soil carbon balance grassland 1" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -9203,7 +9197,6 @@ FUTURE: peatland carbon sink should maybe depend on global mean temperature and 
 						<isee:series_styles>
 							<isee:series_style color="blue" thickness="1"/>
 							<isee:series_style color="red" thickness="1"/>
-							<isee:series_style color="fuchsia" thickness="1"/>
 							<isee:series_style color="#008F44" thickness="1"/>
 							<isee:series_style color="#FF7F00" thickness="1"/>
 							<isee:series_style color="#7F00FF" thickness="1"/>

@@ -19,7 +19,7 @@
 		<dim name="ClimateCase" size="100"/>
 		<dim name="Run" size="1"/>
 	</dimensions>
-	<isee:prefs saved_runs="10" keep="false" show_module_prefix="true" live_update_on_drag="false" show_restore_buttons="false" layer="model" isee:design="Deluxe Prev-Next Blue Green Pastel" isee:design_custom="false" interface_secure_mode="true" interface_scale_ui="true" interface_max_page_width="10000" interface_max_page_height="10000" interface_min_page_width="0" interface_min_page_height="0" rifp="true">
+	<isee:prefs saved_runs="10" keep="false" show_module_prefix="true" live_update_on_drag="true" show_restore_buttons="false" layer="model" isee:design="Deluxe Prev-Next Blue Green Pastel" isee:design_custom="false" interface_secure_mode="true" interface_scale_ui="true" interface_max_page_width="10000" interface_max_page_height="10000" interface_min_page_width="0" interface_min_page_height="0" rifp="true">
 		<isee:tag_styles>
 			<isee:tag_style tag="Assumption"/>
 			<isee:tag_style tag="Calibrated Output"/>
@@ -52,7 +52,7 @@
 		<isee:time_format name="Builtin" type="adaptive"/>
 	</isee:time_formats>
 	<isee:number_format_extenders/>
-	<default_format scale_by="1"/>
+	<default_format/>
 	<model_units>
 		<unit name="Gh">
 			<eqn>Giga*h</eqn>
@@ -230,24 +230,36 @@
 			<alias>dmnl</alias>
 			<alias>unitless</alias>
 		</unit>
+		<unit name="G">
+			<eqn>Giga</eqn>
+		</unit>
+		<unit name="GtCO2">
+			<eqn>Giga*tCO2</eqn>
+		</unit>
+		<unit name="GtCH4">
+			<eqn>Giga*tCH4</eqn>
+		</unit>
+		<unit name="GtN2O">
+			<eqn>Giga*tN2O</eqn>
+		</unit>
 	</model_units>
 	<model name="Forcing">
 		<variables>
-			<aux name="Effective Radiative Forcing from\nthe CH4 effect on\nStratospheric H2O" access="input">
+			<aux name="Effective Radiative Forcing from\nthe CH4 effect on\nStratospheric H2O" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(Stratospheric_H2O_Effective_Radiative_Forcing_per_CH4_Effective_Radiative_Forcing * CH4_Effective_Radiative_Forcing)*Calibration_scaling_of_Stratospheric_H2O_forcing[selected_climate_case[Run]]</eqn>
 				<units>W/(metre^2)</units>
 			</aux>
-			<aux name="Ozone Effective\nRadiative Forcing" access="input">
+			<aux name="Ozone Effective\nRadiative Forcing" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>Ozone_Effective_Radiative_Forcing_without_Temperature_effect + Reduction_in_Ozone_Effective_Radiative_Forcing_per_unit_temperature_change*Surface_Temperature</eqn>
 				<units>W/(metre^2)</units>
 			</aux>
-			<aux name="Calibration scaling\nof Black Carbon on Snow forcing" access="input">
+			<aux name="Calibration scaling\nof Black Carbon on Snow forcing" ai_state="B" access="input">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -256,40 +268,39 @@
 				<eqn>(Effective_Radiative_Forcing_of_Black_Carbon_on_Snow_per_unit_SO2_Emissions*(DELAY(Total_SO2_Emissions_1,  0.5) - SO2_Baseline_Emissions) + Effective_Radiative_Forcing_of_Black_Carbon_on_Snow_per_unit_CO2_AFOLU_Emissions*(DELAY(CO2_emissions_2,  0.5)-CO2_AFOLU_Baseline_Emissions)*UNIT_MtCO2_to_GtCO2)*scale_BC_Snow[selected_climate_case[Run]]</eqn>
 				<units>W/(metre^2)</units>
 			</aux>
-			<aux name="CO2 Effective Radiative Forcing" access="input">
+			<aux name="CO2 Effective Radiative Forcing" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<units>W/(metre^2)</units>
 			</aux>
-			<aux name="CH4 Effective Radiative Forcing" access="output" throughput="true">
+			<aux name="CH4 Effective Radiative Forcing" ai_state="B" access="output" throughput="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<units>W/(metre^2)</units>
 			</aux>
-			<aux name="N2O Effective Radiative Forcing" access="input">
+			<aux name="N2O Effective Radiative Forcing" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<units>W/(metre^2)</units>
 			</aux>
-			<aux name="Effective Radiative\nForcing from Natural Sources" access="input">
-				<dimensions>
-					<dim name="Run"/>
-				</dimensions>
-				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
-				<units>W/(metre^2)</units>
-			</aux>
-			<aux name="Effective Radiative Forcing from\nAerosols" access="input">
+			<aux name="Effective Radiative\nForcing from Natural Sources" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>W/(metre^2)</units>
 			</aux>
-			<module name="Ozone Forcing" isee:label="">
-				<format scale_by="auto"/>
+			<aux name="Effective Radiative Forcing from\nAerosols" ai_state="B" access="input">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
+				<units>W/(metre^2)</units>
+			</aux>
+			<module name="Ozone Forcing" isee:label="" ai_state="B">
 				<connect to="CH4_Forcing.Montreal_gases_equivalent_effective_stratospheric_chlorine" from="Ozone_Forcing.Montreal_gases_equivalent_effective_stratospheric_chlorine"/>
 				<connect2 to="CH4_Forcing.Montreal_gases_equivalent_effective_stratospheric_chlorine" from="Ozone_Forcing.Montreal_gases_equivalent_effective_stratospheric_chlorine"/>
 				<connect to="CH4_Forcing.Montreal_gases_equivalent_effective_stratospheric_chlorine_1750" from="Ozone_Forcing.Montreal_gases_equivalent_effective_stratospheric_chlorine_1750"/>
@@ -321,8 +332,7 @@
 				<connect to="Ozone_Forcing.VOC_emissions" from="Emissions.VOC_Emissions"/>
 				<connect2 to="Ozone_Forcing.VOC_emissions" from="Emissions.VOC_Emissions"/>
 			</module>
-			<module name="Aerosol Forcing" isee:label="">
-				<format scale_by="auto"/>
+			<module name="Aerosol Forcing" isee:label="" ai_state="B">
 				<connect to="Forcing.Effective_Radiative_Forcing_from_Aerosols" from="Aerosol_Forcing.Effective_Radiative_Forcing_from_Aerosols"/>
 				<connect2 to="Effective_Radiative_Forcing_from_Aerosols" from="Aerosol_Forcing.Effective_Radiative_Forcing_from_Aerosols"/>
 				<connect to="Aerosol_Forcing.selected_climate_case" from="Climate_Units.selected_climate_case"/>
@@ -332,8 +342,7 @@
 				<connect to="Aerosol_Forcing.Total_SO2_Emissions" from="Emissions.Total_SO2_Emissions"/>
 				<connect2 to="Aerosol_Forcing.Total_SO2_Emissions" from="Emissions.Total_SO2_Emissions"/>
 			</module>
-			<module name="Stratospheric Water Vapour Forcing" isee:label="">
-				<format scale_by="auto"/>
+			<module name="Stratospheric Water Vapour Forcing" isee:label="" ai_state="B">
 				<connect to="Forcing.Effective_Radiative_Forcing_from_the_CH4_effect_on_Stratospheric_H2O" from="Stratospheric_Water_Vapour_Forcing.Effective_Radiative_Forcing_from_the_CH4_effect_on_Stratospheric_H2O"/>
 				<connect2 to="Effective_Radiative_Forcing_from_the_CH4_effect_on_Stratospheric_H2O" from="Stratospheric_Water_Vapour_Forcing.Effective_Radiative_Forcing_from_the_CH4_effect_on_Stratospheric_H2O"/>
 				<connect to="Stratospheric_Water_Vapour_Forcing.CH4_Effective_Radiative_Forcing" from="Forcing.CH4_Effective_Radiative_Forcing"/>
@@ -341,8 +350,7 @@
 				<connect to="Stratospheric_Water_Vapour_Forcing.selected_climate_case" from="Climate_Units.selected_climate_case"/>
 				<connect2 to="Stratospheric_Water_Vapour_Forcing.selected_climate_case" from="Climate_Units.selected_climate_case"/>
 			</module>
-			<module name="Natural Forcing" isee:label="">
-				<format scale_by="auto"/>
+			<module name="Natural Forcing" isee:label="" ai_state="B">
 				<connect to="Forcing.Effective_Radiative_Forcing_from_Natural_Sources" from="Natural_Forcing.Effective_Radiative_Forcing_from_Natural_Sources"/>
 				<connect2 to="Effective_Radiative_Forcing_from_Natural_Sources" from="Natural_Forcing.Effective_Radiative_Forcing_from_Natural_Sources"/>
 				<connect to="Natural_Forcing.selected_climate_case_2" from="Climate_Units.selected_climate_case"/>
@@ -350,8 +358,7 @@
 				<connect to="Natural_Forcing.selected_climate_case_3" from="Climate_Units.selected_climate_case"/>
 				<connect2 to="Natural_Forcing.selected_climate_case_3" from="Climate_Units.selected_climate_case"/>
 			</module>
-			<module name="BC on Snow Forcing" isee:label="">
-				<format scale_by="auto"/>
+			<module name="BC on Snow Forcing" isee:label="" ai_state="B">
 				<connect to="Forcing.Calibration_scaling_of_Black_Carbon_on_Snow_forcing" from="BC_on_Snow_Forcing.Effective_Radiative_Forcing_of_Black_Carbon_on_Snow"/>
 				<connect2 to="Calibration_scaling_of_Black_Carbon_on_Snow_forcing" from="BC_on_Snow_Forcing.Effective_Radiative_Forcing_of_Black_Carbon_on_Snow"/>
 				<connect to="BC_on_Snow_Forcing.CO2_Emissions_from_Food_and_Land_Use" from="Emissions.CO2_Emissions_from_Food_and_Land_Use"/>
@@ -365,8 +372,7 @@
 				<connect to="BC_on_Snow_Forcing.UNIT_MtCO2_to_GtCO2_1" from="Climate_Units.UNIT_MtCO2_to_GtCO2"/>
 				<connect2 to="BC_on_Snow_Forcing.UNIT_MtCO2_to_GtCO2_1" from="Climate_Units.UNIT_MtCO2_to_GtCO2"/>
 			</module>
-			<module name="Minor GHGs Forcing" isee:label="">
-				<format scale_by="auto"/>
+			<module name="Minor GHGs Forcing" isee:label="" ai_state="B">
 				<connect to="Forcing.Minor_GHGs_Effective_Radiative_Forcing" from="Minor_GHGs_Forcing.Minor_GHGs_Effective_Radiative_Forcing"/>
 				<connect2 to="Minor_GHGs_Effective_Radiative_Forcing" from="Minor_GHGs_Forcing.Minor_GHGs_Effective_Radiative_Forcing"/>
 				<connect to="Minor_GHGs_Forcing.HFC134a_emissions" from="Emissions.HFC134a_eq_Emissions"/>
@@ -386,8 +392,7 @@
 				<connect to="Minor_GHGs_Forcing.UNIT_ppt_to_ppb" from="Climate_Units.UNIT_ppt_to_ppb"/>
 				<connect2 to="Minor_GHGs_Forcing.UNIT_ppt_to_ppb" from="Climate_Units.UNIT_ppt_to_ppb"/>
 			</module>
-			<module name="Land Use Forcing" isee:label="">
-				<format scale_by="auto"/>
+			<module name="Land Use Forcing" isee:label="" ai_state="B">
 				<connect to="Forcing.Total_Land_use_forcing" from="Land_Use_Forcing.Total_Land_use_forcing"/>
 				<connect2 to="Total_Land_use_forcing" from="Land_Use_Forcing.Total_Land_use_forcing"/>
 				<connect to="Land_Use_Forcing.agricultural_water_withdrawal" from="Freshwater.agricultural_water_withdrawal"/>
@@ -397,8 +402,7 @@
 				<connect to="Land_Use_Forcing.selected_climate_case_1" from="Climate_Units.selected_climate_case"/>
 				<connect2 to="Land_Use_Forcing.selected_climate_case_1" from="Climate_Units.selected_climate_case"/>
 			</module>
-			<module name="N2O Forcing" isee:label="">
-				<format scale_by="auto"/>
+			<module name="N2O Forcing" isee:label="" ai_state="B">
 				<connect to="CH4_Forcing.Atmospheric_N2O_Concentration_1750" from="N2O_Forcing.Atmospheric_N2O_Concentration_1750"/>
 				<connect2 to="CH4_Forcing.Atmospheric_N2O_Concentration_1750" from="N2O_Forcing.Atmospheric_N2O_Concentration_1750"/>
 				<connect to="Ozone_Forcing.Atmospheric_N2O_Concentration_1750" from="N2O_Forcing.Atmospheric_N2O_Concentration_1750"/>
@@ -428,8 +432,7 @@
 				<connect to="N2O_Forcing.UNIT_ppm_to_ppb_1" from="Climate_Units.UNIT_ppm_to_ppb"/>
 				<connect2 to="N2O_Forcing.UNIT_ppm_to_ppb_1" from="Climate_Units.UNIT_ppm_to_ppb"/>
 			</module>
-			<module name="CO2 Forcing" isee:label="">
-				<format scale_by="auto"/>
+			<module name="CO2 Forcing" isee:label="" ai_state="B">
 				<connect to="Forest.Atmospheric_CO2_Concentration_1750" from="CO2_Forcing.Atmospheric_CO2_Concentration_1750"/>
 				<connect2 to="Forest.Atmospheric_CO2_Concentration_1750" from="CO2_Forcing.Atmospheric_CO2_Concentration_1750"/>
 				<connect to="Biosphere_Indicators.Atmospheric_CO2_concentration_1" from="CO2_Forcing.Atmospheric_CO2_Concentration"/>
@@ -469,8 +472,7 @@
 				<connect to="CO2_Forcing.UNIT_weight_ratio_of_CO2_over_C" from="Climate_Units.UNIT_weight_ratio_of_CO2_over_C"/>
 				<connect2 to="CO2_Forcing.UNIT_weight_ratio_of_CO2_over_C" from="Climate_Units.UNIT_weight_ratio_of_CO2_over_C"/>
 			</module>
-			<module name="CH4 Forcing" isee:label="">
-				<format scale_by="auto"/>
+			<module name="CH4 Forcing" isee:label="" ai_state="B">
 				<connect to="Ozone_Forcing.Atmospheric_CH4_Concentration_1750" from="CH4_Forcing.Atmospheric_CH4_Concentration_1750"/>
 				<connect2 to="Ozone_Forcing.Atmospheric_CH4_Concentration_1750" from="CH4_Forcing.Atmospheric_CH4_Concentration_1750"/>
 				<connect to="Ozone_Forcing.Atmospheric_CH4_Concentration" from="CH4_Forcing.Atmospheric_CH4_Concentration"/>
@@ -512,28 +514,28 @@
 				<connect to="CH4_Forcing.VOC_emissions" from="Emissions.VOC_Emissions"/>
 				<connect2 to="CH4_Forcing.VOC_emissions" from="Emissions.VOC_Emissions"/>
 			</module>
-			<aux name="Anthropogenic Effective Radiative\nForcing" access="output">
+			<aux name="Anthropogenic Effective Radiative\nForcing" ai_state="B" access="output">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>CO2_Effective_Radiative_Forcing + CH4_Effective_Radiative_Forcing + N2O_Effective_Radiative_Forcing + Total_Land_use_forcing + Effective_Radiative_Forcing_from_Aerosols + Effective_Radiative_Forcing_from_the_CH4_effect_on_Stratospheric_H2O + Ozone_Effective_Radiative_Forcing + Calibration_scaling_of_Black_Carbon_on_Snow_forcing + Minor_GHGs_Effective_Radiative_Forcing</eqn>
 				<units>W/(metre^2)</units>
 			</aux>
-			<aux name="Total Effective Radiative\nForcing" access="output">
+			<aux name="Total Effective Radiative\nForcing" ai_state="B" access="output">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn> Effective_Radiative_Forcing_from_Natural_Sources +  Anthropogenic_Effective_Radiative_Forcing</eqn>
 				<units>W/(metre^2)</units>
 			</aux>
-			<aux name="Total Land use forcing" access="input">
+			<aux name="Total Land use forcing" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>W/(metre^2)</units>
 			</aux>
-			<aux name="Minor GHGs Effective\nRadiative Forcing" access="input">
+			<aux name="Minor GHGs Effective\nRadiative Forcing" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -759,21 +761,21 @@
 	</model>
 	<model name="Aerosol_Forcing">
 		<variables>
-			<aux name="Effective Radiative Forcing\nfrom Aerosol Cloud Interactions" access="output">
+			<aux name="Effective Radiative Forcing\nfrom Aerosol Cloud Interactions" ai_state="B" access="output">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>Scaling_Aerosol_Cloud_Interactions_Effective_Radiative_Forcing_scaling_factor[selected_climate_case[Run]]*LN(1 + Logarithmic_Aerosol_Cloud_Interactions_Effective_Radiative_Forcing_scaling_factor[selected_climate_case[Run]]*DELAY(Total_SO2_Emissions, 1)) - Scaling_Aerosol_Cloud_Interactions_Effective_Radiative_Forcing_scaling_factor[selected_climate_case[Run]]*LN(1 + Logarithmic_Aerosol_Cloud_Interactions_Effective_Radiative_Forcing_scaling_factor[selected_climate_case[Run]]*SO2_Baseline_Emissions)</eqn>
 				<units>W/(metre^2)</units>
 			</aux>
-			<aux name="Effective Radiative Forcing from\nAerosol Radiation Interactions" access="output">
+			<aux name="Effective Radiative Forcing from\nAerosol Radiation Interactions" ai_state="B" access="output">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(DELAY(Total_SO2_Emissions, 1) - SO2_Baseline_Emissions)*Effective_Radiative_Forcing_from_Aerosol_Radiation_Interactions_per_unit_SO2_Emissions[selected_climate_case[Run]]</eqn>
 				<units>W/(metre^2)</units>
 			</aux>
-			<aux name="Effective Radiative Forcing from\nAerosol Radiation Interactions\nper unit SO2 Emissions">
+			<aux name="Effective Radiative Forcing from\nAerosol Radiation Interactions\nper unit SO2 Emissions" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 Smith et al 2021 https://doi.org/10.1029/2020JD033622</doc>
 				<dimensions>
@@ -1081,7 +1083,7 @@ Smith et al 2021 https://doi.org/10.1029/2020JD033622</doc>
 				</element>
 				<units>(W/(metre^2))/(MtSO2/yr)</units>
 			</aux>
-			<aux name="Logarithmic Aerosol Cloud Interactions Effective Radiative Forcing scaling factor">
+			<aux name="Logarithmic Aerosol Cloud Interactions Effective Radiative Forcing scaling factor" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 Smith et al 2021 https://doi.org/10.1029/2020JD033622</doc>
 				<dimensions>
@@ -1389,7 +1391,7 @@ Smith et al 2021 https://doi.org/10.1029/2020JD033622</doc>
 				</element>
 				<units>1/(MtSO2/yr)</units>
 			</aux>
-			<aux name="Scaling Aerosol Cloud Interactions\nEffective Radiative\nForcing scaling factor">
+			<aux name="Scaling Aerosol Cloud Interactions\nEffective Radiative\nForcing scaling factor" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 Smith et al 2021 https://doi.org/10.1029/2020JD033622</doc>
 				<dimensions>
@@ -1697,25 +1699,25 @@ Smith et al 2021 https://doi.org/10.1029/2020JD033622</doc>
 				</element>
 				<units>W/(metre^2)</units>
 			</aux>
-			<aux name="selected climate case" access="input">
+			<aux name="selected climate case" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>5</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Total SO2 Emissions" access="input">
+			<aux name="Total SO2 Emissions" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>MtSO2/Year</units>
 			</aux>
-			<aux name="SO2 Baseline Emissions" access="input">
+			<aux name="SO2 Baseline Emissions" ai_state="B" access="input">
 				<eqn>2.440048435</eqn>
 				<units>MtSO2/yr</units>
 			</aux>
-			<aux name="Effective Radiative Forcing from\nAerosols" access="output" isee:autocreated="true">
+			<aux name="Effective Radiative Forcing from\nAerosols" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -1868,13 +1870,13 @@ Smith et al 2021 https://doi.org/10.1029/2020JD033622</doc>
 	</model>
 	<model name="BC_on_Snow_Forcing">
 		<variables>
-			<aux name="Effective\nRadiative Forcing of Black Carbon\non Snow per unit SO2 Emissions">
+			<aux name="Effective\nRadiative Forcing of Black Carbon\non Snow per unit SO2 Emissions" ai_state="B">
 				<doc>${No Sensi}
 </doc>
 				<eqn>0.000379459</eqn>
 				<units>(W/(metre^2))/(MtSO2/yr)</units>
 			</aux>
-			<aux name="Effective\nRadiative Forcing of Black Carbon\non Snow" access="output">
+			<aux name="Effective\nRadiative Forcing of Black Carbon\non Snow" ai_state="B" access="output">
 				<doc>${External Parameter}
 </doc>
 				<dimensions>
@@ -1883,13 +1885,13 @@ Smith et al 2021 https://doi.org/10.1029/2020JD033622</doc>
 				<eqn>(Effective_Radiative_Forcing_of_Black_Carbon_on_Snow_per_unit_SO2_Emissions*(DELAY(Total_SO2_Emissions_1,  0.5) - SO2_Baseline_Emissions_1) + Effective_Radiative_Forcing_of_Black_Carbon_on_Snow_per_unit_CO2_AFOLU_Emissions*(DELAY(CO2_Emissions_from_Food_and_Land_Use,  0.5)-CO2_AFOLU_Baseline_Emissions)*UNIT_MtCO2_to_GtCO2_1)*Calibration_scaling_of_Black_Carbon_on_Snow_forcing[selected_climate_case_1[Run]]</eqn>
 				<units>W/(metre^2)</units>
 			</aux>
-			<aux name="Effective\nRadiative Forcing of Black Carbon on Snow per unit CO2\nAFOLU Emissions">
+			<aux name="Effective\nRadiative Forcing of Black Carbon on Snow per unit CO2\nAFOLU Emissions" ai_state="B">
 				<doc>${No Sensi}
 </doc>
 				<eqn>0.00000160879</eqn>
 				<units>(W/(metre^2))/(GtCO2/yr)</units>
 			</aux>
-			<aux name="Calibration scaling\nof Black Carbon on Snow forcing">
+			<aux name="Calibration scaling\nof Black Carbon on Snow forcing" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -2197,35 +2199,35 @@ Smith et al 2021 https://doi.org/10.1029/2020JD033622</doc>
 				</element>
 				<units>Dimensionless</units>
 			</aux>
-			<aux name="CO2 AFOLU Baseline Emissions">
+			<aux name="CO2 AFOLU Baseline Emissions" ai_state="B">
 				<doc>${No Sensi}
 </doc>
 				<eqn>297.4646065</eqn>
 				<units>MtCO2/yr</units>
 			</aux>
-			<aux name="Total SO2 Emissions 1" access="input">
+			<aux name="Total SO2 Emissions 1" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>MtSO2/Year</units>
 			</aux>
-			<aux name="SO2 Baseline Emissions 1" access="input">
+			<aux name="SO2 Baseline Emissions 1" ai_state="B" access="input">
 				<eqn>2.440048435</eqn>
 				<units>MtSO2/yr</units>
 			</aux>
-			<aux name="UNIT MtCO2 to GtCO2 1" access="input">
+			<aux name="UNIT MtCO2 to GtCO2 1" ai_state="B" access="input">
 				<eqn>0.001</eqn>
 				<units>GtCO2/MtCO2</units>
 			</aux>
-			<aux name="selected climate case 1" access="input">
+			<aux name="selected climate case 1" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>5</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="CO2 Emissions from Food and Land Use" access="input">
+			<aux name="CO2 Emissions from Food and Land Use" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -2371,31 +2373,31 @@ Smith et al 2021 https://doi.org/10.1029/2020JD033622</doc>
 	</model>
 	<model name="CH4_Forcing">
 		<variables>
-			<aux name="Molecular Weight of CH4">
+			<aux name="Molecular Weight of CH4" ai_state="B">
 				<doc>${No Sensi}
 </doc>
 				<eqn>16.043</eqn>
 				<units>g/mol</units>
 			</aux>
-			<aux name="Atmospheric CH4\nConcentration 1750" access="output" isee:autocreated="true">
+			<aux name="Atmospheric CH4\nConcentration 1750" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${No Sensi}
 </doc>
 				<eqn>798.79926</eqn>
 				<units>ppb</units>
 			</aux>
-			<aux name="CH4 forcing adjustment due to\nfast tropospheric feedbacks">
+			<aux name="CH4 forcing adjustment due to\nfast tropospheric feedbacks" ai_state="B">
 				<doc>${No Sensi}
 </doc>
 				<eqn>-0.14</eqn>
 				<units>Dimensionless</units>
 			</aux>
-			<aux name="CH4 forcing\nsquare root parameter">
+			<aux name="CH4 forcing\nsquare root parameter" ai_state="B">
 				<doc>${No Sensi}
 f3 CH4</doc>
 				<eqn>0.038</eqn>
 				<units>(W/metre^2)/sqrt_ppb</units>
 			</aux>
-			<aux name="Atmospheric CH4 Concentration" access="output">
+			<aux name="Atmospheric CH4 Concentration" ai_state="B" access="output">
 				<doc>${Calibrated Output,Explanatory Variable}
 </doc>
 				<dimensions>
@@ -2404,7 +2406,7 @@ f3 CH4</doc>
 				<eqn>(CH4_in_atmosphere*UNIT_MtCH4_to_GtCH4/((Mass_of_the_Atmosphere/(UNIT_GtCH4_to_kg*UNIT_fraction_to_ppm))*Molecular_Weight_of_CH4/Molecular_Weight_of_Air_1))*UNIT_ppm_to_ppb  + Atmospheric_CH4_Concentration_1750</eqn>
 				<units>ppb</units>
 			</aux>
-			<aux name="CH4 Effective Radiative Forcing" access="output">
+			<aux name="CH4 Effective Radiative Forcing" ai_state="B" access="output">
 				<doc>${Calibrated Output}
 </doc>
 				<dimensions>
@@ -2413,25 +2415,25 @@ f3 CH4</doc>
 				<eqn>((SQRT(CH4_forcing_square_root_parameter_squared*Atmospheric_CH4_Concentration) - (SQRT(CH4_forcing_square_root_parameter_squared*Atmospheric_CH4_Concentration_1750))) * (1+CH4_forcing_adjustment_due_to_fast_tropospheric_feedbacks))*Calibration_scaling_of_CH4_forcing[selected_climate_case_1[Run]]</eqn>
 				<units>W/(metre^2)</units>
 			</aux>
-			<aux name="UNIT GtCH4 to kg">
+			<aux name="UNIT GtCH4 to kg" ai_state="B">
 				<doc>${Unit}
 </doc>
 				<eqn>1000000000000</eqn>
 				<units>Kg/GtCH4</units>
 			</aux>
-			<aux name="UNIT MtCH4 to GtCH4">
+			<aux name="UNIT MtCH4 to GtCH4" ai_state="B">
 				<doc>${Unit}
 </doc>
 				<eqn>0.001</eqn>
 				<units>GtCH4/MtCH4</units>
 			</aux>
-			<aux name="CH4 forcing\nsquare root parameter squared">
+			<aux name="CH4 forcing\nsquare root parameter squared" ai_state="B">
 				<doc>${No Sensi}
 f3 CH4 squared</doc>
 				<eqn>0.001444</eqn>
 				<units>((W/metre^2)^2)/ppb</units>
 			</aux>
-			<aux name="Calibration scaling\nof CH4 forcing">
+			<aux name="Calibration scaling\nof CH4 forcing" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -2739,7 +2741,7 @@ f3 CH4 squared</doc>
 				</element>
 				<units>Dimensionless</units>
 			</aux>
-			<aux name="Initial CH4 in atmosphere">
+			<aux name="Initial CH4 in atmosphere" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -3047,30 +3049,30 @@ f3 CH4 squared</doc>
 				</element>
 				<units>MtCH4</units>
 			</aux>
-			<aux name="Total CH4 Emissions 1" access="input">
+			<aux name="Total CH4 Emissions 1" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>MtCH4/Year</units>
 			</aux>
-			<aux name="CH4 Baseline Emissions" access="input">
+			<aux name="CH4 Baseline Emissions" ai_state="B" access="input">
 				<eqn>19.0197831178</eqn>
 				<units>MtCH4/yr</units>
 			</aux>
-			<aux name="Molecular Weight of Air 1" access="input">
+			<aux name="Molecular Weight of Air 1" ai_state="B" access="input">
 				<eqn>28.97</eqn>
 				<units>g/mol</units>
 			</aux>
-			<aux name="Mass of the Atmosphere" access="input">
+			<aux name="Mass of the Atmosphere" ai_state="B" access="input">
 				<eqn>5135200000000000000</eqn>
 				<units>kilogram</units>
 			</aux>
-			<aux name="UNIT fraction to ppm" access="input">
+			<aux name="UNIT fraction to ppm" ai_state="B" access="input">
 				<eqn>1000000</eqn>
 				<units>ppm</units>
 			</aux>
-			<aux name="UNIT ppm to ppb" access="input">
+			<aux name="UNIT ppm to ppb" ai_state="B" access="input">
 				<eqn>1000</eqn>
 				<units>ppb/ppm</units>
 			</aux>
@@ -3081,7 +3083,7 @@ f3 CH4 squared</doc>
 				<eqn>5</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="CH4 lifetime factor from emissions">
+			<aux name="CH4 lifetime factor from emissions" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -3089,7 +3091,7 @@ f3 CH4 squared</doc>
 LN(1 + (Total_NOx_emissions - Baseline_NOx_Emissions_1)*Sensitivity_of_CH4_lifetime_to_NOx_emissions)</eqn>
 				<units>Dimensionless</units>
 			</aux>
-			<aux name="CH4 lifetime factor\nfrom concentrations">
+			<aux name="CH4 lifetime factor\nfrom concentrations" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -3098,118 +3100,118 @@ LN(1 + (Atmospheric_N2O_Concentration - Atmospheric_N2O_Concentration_1750)*Sens
 LN(1 + (Montreal_gases_equivalent_effective_stratospheric_chlorine - Montreal_gases_equivalent_effective_stratospheric_chlorine_1750)*Sensitivity_of_CH4_lifetime_to_Equivalent_effective_stratospheric_chlorine_concentrations)</eqn>
 				<units>Dimensionless</units>
 			</aux>
-			<aux name="CH4 lifetime factor\nfrom temperature">
+			<aux name="CH4 lifetime factor\nfrom temperature" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>LN(1 + Surface_Temperature_1*Sensitivity_of_CH4_lifetime_to_temperature)</eqn>
 				<units>Dimensionless</units>
 			</aux>
-			<aux name="Baseline CH4 lifetime">
+			<aux name="Baseline CH4 lifetime" ai_state="B">
 				<doc>${No Sensi}
 </doc>
 				<eqn>9.99789418</eqn>
 				<units>years</units>
 			</aux>
-			<aux name="Sensitivity of CH4 lifetime to CH4 concentrations">
+			<aux name="Sensitivity of CH4 lifetime to CH4 concentrations" ai_state="B">
 				<doc>${No Sensi}
 </doc>
 				<eqn>0.000254099</eqn>
 				<units>1/ppb</units>
 			</aux>
-			<aux name="Sensitivity of CH4 lifetime\nto N2O concentrations">
+			<aux name="Sensitivity of CH4 lifetime\nto N2O concentrations" ai_state="B">
 				<doc>${No Sensi}
 </doc>
 				<eqn>-0.000722665</eqn>
 				<units>1/ppb</units>
 			</aux>
-			<aux name="Sensitivity of CH4 lifetime\nto Equivalent effective stratospheric\nchlorine concentrations">
+			<aux name="Sensitivity of CH4 lifetime\nto Equivalent effective stratospheric\nchlorine concentrations" ai_state="B">
 				<doc>${No Sensi}
 </doc>
 				<eqn>-0.00000532738</eqn>
 				<units>1/CFC11eq</units>
 			</aux>
-			<aux name="Sensitivity of CH4 lifetime\nto VOC emissions">
+			<aux name="Sensitivity of CH4 lifetime\nto VOC emissions" ai_state="B">
 				<doc>${No Sensi}
 </doc>
 				<eqn>0.001619264</eqn>
 				<units>1/(Mt VOC/yr)</units>
 			</aux>
-			<aux name="Sensitivity of CH4 lifetime\nto NOx emissions">
+			<aux name="Sensitivity of CH4 lifetime\nto NOx emissions" ai_state="B">
 				<doc>${No Sensi}
 </doc>
 				<eqn>-0.002511067</eqn>
 				<units>1/(Mt NOx/yr)</units>
 			</aux>
-			<aux name="Sensitivity of CH4 lifetime\nto temperature">
+			<aux name="Sensitivity of CH4 lifetime\nto temperature" ai_state="B">
 				<doc>${No Sensi}
 </doc>
 				<eqn>-0.0408</eqn>
 				<units>1/K</units>
 			</aux>
-			<aux name="Surface Temperature 1" access="input">
+			<aux name="Surface Temperature 1" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>K</units>
 			</aux>
-			<aux name="VOC emissions" access="input">
+			<aux name="VOC emissions" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>Mt VOC/yr</units>
 			</aux>
-			<aux name="Baseline VOC emissions" access="input">
+			<aux name="Baseline VOC emissions" ai_state="B" access="input">
 				<eqn>60.02182622</eqn>
 				<units>Mt VOC/yr</units>
 			</aux>
-			<aux name="Atmospheric N2O Concentration" access="input">
+			<aux name="Atmospheric N2O Concentration" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>ppb</units>
 			</aux>
-			<aux name="Atmospheric N2O\nConcentration 1750" access="input">
+			<aux name="Atmospheric N2O\nConcentration 1750" ai_state="B" access="input">
 				<eqn>270.1</eqn>
 				<units>ppb</units>
 			</aux>
-			<aux name="Scale factor for CH4 lifetime">
+			<aux name="Scale factor for CH4 lifetime" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>EXP(CH4_lifetime_factor_from_concentrations + CH4_lifetime_factor_from_emissions + CH4_lifetime_factor_from_temperature)</eqn>
 				<units>Dimensionless</units>
 			</aux>
-			<aux name="Montreal gases\nequivalent effective\nstratospheric chlorine" access="input">
+			<aux name="Montreal gases\nequivalent effective\nstratospheric chlorine" ai_state="B" access="input">
 				<eqn>TIME</eqn>
 				<units>CFC11eq</units>
 			</aux>
-			<aux name="Montreal gases\nequivalent effective\nstratospheric chlorine 1750" access="input">
+			<aux name="Montreal gases\nequivalent effective\nstratospheric chlorine 1750" ai_state="B" access="input">
 				<eqn>344.3627591</eqn>
 				<units>CFC11eq</units>
 			</aux>
-			<aux name="selected climate case" access="input">
+			<aux name="selected climate case" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>5</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Total NOx emissions" access="input">
+			<aux name="Total NOx emissions" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>Mt NOx/yr</units>
 			</aux>
-			<aux name="Baseline NOx Emissions 1" access="input">
+			<aux name="Baseline NOx Emissions 1" ai_state="B" access="input">
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>Mt NOx/yr</units>
 			</aux>
-			<stock name="CH4 in atmosphere">
+			<stock name="CH4 in atmosphere" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -3218,14 +3220,14 @@ LN(1 + (Montreal_gases_equivalent_effective_stratospheric_chlorine - Montreal_ga
 				<outflow>CH4_out_of_atmosphere</outflow>
 				<units>MtCH4</units>
 			</stock>
-			<flow name="CH4 into atmosphere">
+			<flow name="CH4 into atmosphere" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>Total_CH4_Emissions_1 - CH4_Baseline_Emissions</eqn>
 				<units>MtCH4/Year</units>
 			</flow>
-			<flow name="CH4 out of atmosphere">
+			<flow name="CH4 out of atmosphere" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -3547,13 +3549,13 @@ LN(1 + (Montreal_gases_equivalent_effective_stratospheric_chlorine - Montreal_ga
 	</model>
 	<model name="CO2_Forcing">
 		<variables>
-			<aux name="Molecular Weight of CO2">
+			<aux name="Molecular Weight of CO2" ai_state="B">
 				<doc>${No Sensi}
 </doc>
 				<eqn>44.009</eqn>
 				<units>g/mol</units>
 			</aux>
-			<aux name="Atmospheric CO2 Concentration" access="output">
+			<aux name="Atmospheric CO2 Concentration" ai_state="B" access="output">
 				<doc>${Calibrated Output,Explanatory Variable}
 </doc>
 				<dimensions>
@@ -3562,31 +3564,31 @@ LN(1 + (Montreal_gases_equivalent_effective_stratospheric_chlorine - Montreal_ga
 				<eqn>Atmospheric_CO2_mass_anomaly_since_1750*UNIT_MtCO2_to_GtCO2/((Mass_of_the_Atmosphere/(UNIT_fraction_to_ppm*UNIT_GtCO2_to_kg))*(Molecular_Weight_of_CO2/Molecular_Weight_of_Air)) + Atmospheric_CO2_Concentration_1750</eqn>
 				<units>ppm</units>
 			</aux>
-			<aux name="Atmospheric CO2\nConcentration 1750" access="output" isee:autocreated="true">
+			<aux name="Atmospheric CO2\nConcentration 1750" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>284.29727</eqn>
 				<units>ppm</units>
 			</aux>
-			<aux name="CO2 forcing adjustment due to\nfast tropospheric feedbacks">
+			<aux name="CO2 forcing adjustment due to\nfast tropospheric feedbacks" ai_state="B">
 				<doc>${No Sensi}
 </doc>
 				<eqn>0.05</eqn>
 				<units>Dimensionless</units>
 			</aux>
-			<aux name="CO2 forcing\nlogarithmic parameter">
+			<aux name="CO2 forcing\nlogarithmic parameter" ai_state="B">
 				<doc>${No Sensi}
 f1 CO2</doc>
 				<eqn>4.57</eqn>
 				<units>W/(metre^2)</units>
 			</aux>
-			<aux name="CO2 forcing\nsquare root parameter">
+			<aux name="CO2 forcing\nsquare root parameter" ai_state="B">
 				<doc>${No Sensi}
 f3 CO2</doc>
 				<eqn>0.086</eqn>
 				<units>(W/metre^2)/sqrt_ppm</units>
 			</aux>
-			<aux name="CO2 Effective Radiative Forcing" access="output">
+			<aux name="CO2 Effective Radiative Forcing" ai_state="B" access="output">
 				<doc>${Calibrated Output}
 </doc>
 				<dimensions>
@@ -3595,19 +3597,19 @@ f3 CO2</doc>
 				<eqn>(CO2_forcing_logarithmic_parameter*LN(Atmospheric_CO2_Concentration/Atmospheric_CO2_Concentration_1750) + (SQRT(CO2_forcing_square_root_parameter_squared*Atmospheric_CO2_Concentration) - (SQRT(CO2_forcing_square_root_parameter_squared*Atmospheric_CO2_Concentration_1750)))) * (1+CO2_forcing_adjustment_due_to_fast_tropospheric_feedbacks)*Calibration_scaling_of_CO2_forcing[selected_climate_case_1[Run]]</eqn>
 				<units>W/(metre^2)</units>
 			</aux>
-			<aux name="UNIT GtCO2 to kg">
+			<aux name="UNIT GtCO2 to kg" ai_state="B">
 				<doc>${Unit}
 </doc>
 				<eqn>1000000000000</eqn>
 				<units>Kg/GtCO2</units>
 			</aux>
-			<aux name="CO2 forcing\nsquare root parameter squared">
+			<aux name="CO2 forcing\nsquare root parameter squared" ai_state="B">
 				<doc>${No Sensi}
 </doc>
 				<eqn>0.007396</eqn>
 				<units>((W/metre^2)^2)/ppm</units>
 			</aux>
-			<aux name="Calibration scaling\nof CO2 forcing">
+			<aux name="Calibration scaling\nof CO2 forcing" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -3915,15 +3917,15 @@ f3 CO2</doc>
 				</element>
 				<units>Dimensionless</units>
 			</aux>
-			<aux name="Molecular Weight of Air" access="input">
+			<aux name="Molecular Weight of Air" ai_state="B" access="input">
 				<eqn>28.97</eqn>
 				<units>g/mol</units>
 			</aux>
-			<aux name="Mass of the Atmosphere" access="input">
+			<aux name="Mass of the Atmosphere" ai_state="B" access="input">
 				<eqn>5135200000000000000</eqn>
 				<units>kilogram</units>
 			</aux>
-			<aux name="UNIT fraction to ppm" access="input">
+			<aux name="UNIT fraction to ppm" ai_state="B" access="input">
 				<eqn>1000000</eqn>
 				<units>ppm</units>
 			</aux>
@@ -3934,7 +3936,7 @@ f3 CO2</doc>
 				<eqn>5</eqn>
 				<units>dmnl</units>
 			</aux>
-			<stock name="Atmospheric CO2 mass anomaly since 1750" access="output" isee:autocreated="true">
+			<stock name="Atmospheric CO2 mass anomaly since 1750" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -3942,32 +3944,32 @@ f3 CO2</doc>
 				<inflow>Annual_change_of_atmospheric_CO2</inflow>
 				<units>MtCO2</units>
 			</stock>
-			<flow name="Annual change of atmospheric CO2">
+			<flow name="Annual change of atmospheric CO2" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>&quot;Total_CO2_Emissions_without_land-use&quot; -direct_air_capture_CO2_Captured- UNIT_weight_ratio_of_CO2_over_C*(Air_sea_co2_flux_1  + Net_land_carbon_flux) / UNIT_MtCO2_to_GtCO2</eqn>
 				<units>MtCO2/Year</units>
 			</flow>
-			<aux name="Air sea co2 flux 1" access="input">
+			<aux name="Air sea co2 flux 1" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/year</units>
 			</aux>
-			<aux name="Total CO2 Emissions without land-use" access="input">
+			<aux name="Total CO2 Emissions without land-use" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>MtCO2/Year</units>
 			</aux>
-			<aux name="UNIT weight ratio of CO2 over C" access="input">
+			<aux name="UNIT weight ratio of CO2 over C" ai_state="B" access="input">
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtCO2/GtC</units>
 			</aux>
-			<aux name="Initial Atmospheric CO2\nmass anomaly since 1750">
+			<aux name="Initial Atmospheric CO2\nmass anomaly since 1750" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -4275,32 +4277,32 @@ f3 CO2</doc>
 				</element>
 				<units>MtCO2</units>
 			</aux>
-			<aux name="selected climate case" access="input">
+			<aux name="selected climate case" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>5</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="UNIT MtCO2 to GtCO2" access="input">
+			<aux name="UNIT MtCO2 to GtCO2" ai_state="B" access="input">
 				<eqn>0.001</eqn>
 				<units>GtCO2/MtCO2</units>
 			</aux>
-			<aux name="Net land carbon flux" access="input">
+			<aux name="Net land carbon flux" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="Atmospheric CO2 growth GtC">
+			<aux name="Atmospheric CO2 growth GtC" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>Annual_change_of_atmospheric_CO2*UNIT_MtCO2_to_GtCO2/UNIT_weight_ratio_of_CO2_over_C</eqn>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="direct air capture CO2 Captured" access="input">
+			<aux name="direct air capture CO2 Captured" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -4536,7 +4538,7 @@ f3 CO2</doc>
 	</model>
 	<model name="Land_Use_Forcing">
 		<variables>
-			<aux name="Calibration scaling\nof Albedo forcing">
+			<aux name="Calibration scaling\nof Albedo forcing" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -4844,86 +4846,86 @@ f3 CO2</doc>
 				</element>
 				<units>Dimensionless</units>
 			</aux>
-			<aux name="selected climate case 1" access="input">
+			<aux name="selected climate case 1" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>5</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Irrigation Forcing per\nIrrigation H2O Emissions">
+			<aux name="Irrigation Forcing per\nIrrigation H2O Emissions" ai_state="B">
 				<doc>${No Sensi}
 </doc>
 				<eqn>-4.12e-14</eqn>
 				<units>(W/(metre^2))/(((m)^3)/year)</units>
 			</aux>
-			<aux name="Fraction of Irrigation\nwater which is emitted">
+			<aux name="Fraction of Irrigation\nwater which is emitted" ai_state="B">
 				<doc>${No Sensi}
 </doc>
 				<eqn>0.432875474</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Irrigation Forcing">
+			<aux name="Irrigation Forcing" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>Irrigation_Forcing_1980_relative_to_1750 + (Irrigation_Emissions - INIT(Irrigation_Emissions) )*Irrigation_Forcing_per_Irrigation_H2O_Emissions</eqn>
 				<units>W/(metre^2)</units>
 			</aux>
-			<aux name="Irrigation Emissions">
+			<aux name="Irrigation Emissions" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>agricultural_water_withdrawal*Fraction_of_Irrigation_water_which_is_emitted</eqn>
 				<units>m^3/year</units>
 			</aux>
-			<aux name="Total Land use forcing" access="output" isee:autocreated="true">
+			<aux name="Total Land use forcing" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>Irrigation_Forcing*Calibration_scaling_of_Irrigation_forcing[selected_climate_case_1[Run]] + Land_Use_Forcing_from_Albedo_Change*Calibration_scaling_of_Albedo_forcing[selected_climate_case_1[Run]]</eqn>
 				<units>W/(metre^2)</units>
 			</aux>
-			<aux name="agricultural water\nwithdrawal" access="input">
+			<aux name="agricultural water\nwithdrawal" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>m^3/year</units>
 			</aux>
-			<aux name="Land Use Forcing per\nchange in Land Use albedo">
+			<aux name="Land Use Forcing per\nchange in Land Use albedo" ai_state="B">
 				<doc>${No Sensi}
 </doc>
 				<eqn>-13.9646322</eqn>
 				<units>(W/(metre^2))</units>
 			</aux>
-			<aux name="Land Use Forcing from\nAlbedo Change">
+			<aux name="Land Use Forcing from\nAlbedo Change" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>Land_Use_Forcing_1980_relative_to_1750 + (Albedo - INIT(Albedo))*Land_Use_Forcing_per_change_in_Land_Use_albedo</eqn>
 				<units>(W/(metre^2))</units>
 			</aux>
-			<aux name="Albedo" access="input">
+			<aux name="Albedo" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Land Use Forcing 1980\nrelative to 1750">
+			<aux name="Land Use Forcing 1980\nrelative to 1750" ai_state="B">
 				<doc>${No Sensi}
 </doc>
 				<eqn>-0.13704706</eqn>
 				<units>W/(metre^2)</units>
 			</aux>
-			<aux name="Irrigation Forcing 1980\nrelative to 1750">
+			<aux name="Irrigation Forcing 1980\nrelative to 1750" ai_state="B">
 				<doc>${No Sensi}
 </doc>
 				<eqn>-0.040305263</eqn>
 				<units>W/(metre^2)</units>
 			</aux>
-			<aux name="Calibration scaling\nof Irrigation forcing">
+			<aux name="Calibration scaling\nof Irrigation forcing" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -5390,44 +5392,44 @@ f3 CO2</doc>
 	</model>
 	<model name="Minor_GHGs_Forcing">
 		<variables>
-			<aux name="Montreal Gases Effective\nRadiative Forcing">
+			<aux name="Montreal Gases Effective\nRadiative Forcing" ai_state="B">
 				<doc>${No Sensi}
 </doc>
 				<eqn>NAN</eqn>
 				<units>W/(metre^2)</units>
 			</aux>
-			<aux name="HFC134a emissions" access="input">
+			<aux name="HFC134a emissions" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>kt/year</units>
 			</aux>
-			<aux name="Forcing per unit\nHFC134a eq concentrations">
+			<aux name="Forcing per unit\nHFC134a eq concentrations" ai_state="B">
 				<doc>${No Sensi}
 </doc>
 				<eqn>0.16714</eqn>
 				<units>(W/(metre^2))/(ppb)</units>
 			</aux>
-			<aux name="Baseline HFC134a eq Lifetime">
+			<aux name="Baseline HFC134a eq Lifetime" ai_state="B">
 				<doc>${No Sensi}
 </doc>
 				<eqn>14</eqn>
 				<units>years</units>
 			</aux>
-			<aux name="Initial HFC134a\neq in atmosphere">
+			<aux name="Initial HFC134a\neq in atmosphere" ai_state="B">
 				<doc>${No Sensi}
 </doc>
 				<eqn>415.994738802</eqn>
 				<units>kt</units>
 			</aux>
-			<aux name="Molecular Weight of HFC134a eq">
+			<aux name="Molecular Weight of HFC134a eq" ai_state="B">
 				<doc>${No Sensi}
 </doc>
 				<eqn>102.03</eqn>
 				<units>g/mol</units>
 			</aux>
-			<aux name="Atmospheric HFC134a\neq Concentration" access="output">
+			<aux name="Atmospheric HFC134a\neq Concentration" ai_state="B" access="output">
 				<doc>${Explanatory Variable}
 </doc>
 				<dimensions>
@@ -5436,52 +5438,52 @@ f3 CO2</doc>
 				<eqn>(HFC134a_eq_in_atmosphere/(( Mass_of_the_Atmosphere/(UNIT_kt_to_kg*UNIT_fraction_to_ppm))*Molecular_Weight_of_HFC134a_eq/Molecular_Weight_of_Air))*UNIT_ppm_to_ppt + Atmospheric_HFC134a_eq_Concentration_1750</eqn>
 				<units>ppt</units>
 			</aux>
-			<aux name="Mass of the Atmosphere" access="input">
+			<aux name="Mass of the Atmosphere" ai_state="B" access="input">
 				<eqn>5135200000000000000</eqn>
 				<units>kilogram</units>
 			</aux>
-			<aux name="UNIT fraction to ppm" access="input">
+			<aux name="UNIT fraction to ppm" ai_state="B" access="input">
 				<eqn>1000000</eqn>
 				<units>ppm</units>
 			</aux>
-			<aux name="Molecular Weight of Air" access="input">
+			<aux name="Molecular Weight of Air" ai_state="B" access="input">
 				<eqn>28.97</eqn>
 				<units>g/mol</units>
 			</aux>
-			<aux name="UNIT ppm to ppt" access="input">
+			<aux name="UNIT ppm to ppt" ai_state="B" access="input">
 				<eqn>1000000</eqn>
 				<units>ppt/ppm</units>
 			</aux>
-			<aux name="UNIT kt to kg" access="input">
+			<aux name="UNIT kt to kg" ai_state="B" access="input">
 				<eqn>1000000</eqn>
 				<units>kg/kt</units>
 			</aux>
-			<aux name="HFC134a eq Effective\nRadiative Forcing">
+			<aux name="HFC134a eq Effective\nRadiative Forcing" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>Forcing_per_unit_HFC134a_eq_concentrations*(Atmospheric_HFC134a_eq_Concentration - Atmospheric_HFC134a_eq_Concentration_1750)*UNIT_ppt_to_ppb</eqn>
 				<units>W/(metre^2)</units>
 			</aux>
-			<aux name="Minor GHGs Effective\nRadiative Forcing" access="output" isee:autocreated="true">
+			<aux name="Minor GHGs Effective\nRadiative Forcing" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(Montreal_Gases_Effective_Radiative_Forcing + HFC134a_eq_Effective_Radiative_Forcing[Run])*Calibration_scaling_of_Minor_GHG_forcing[selected_climate_case[Run]]</eqn>
 				<units>W/(metre^2)</units>
 			</aux>
-			<aux name="UNIT ppt to ppb" access="input">
+			<aux name="UNIT ppt to ppb" ai_state="B" access="input">
 				<eqn>0.001</eqn>
 				<units>ppb/ppt</units>
 			</aux>
-			<aux name="selected climate case" access="input">
+			<aux name="selected climate case" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>5</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Calibration scaling\nof Minor GHG forcing">
+			<aux name="Calibration scaling\nof Minor GHG forcing" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -5789,7 +5791,7 @@ f3 CO2</doc>
 				</element>
 				<units>Dimensionless</units>
 			</aux>
-			<stock name="HFC134a eq in atmosphere">
+			<stock name="HFC134a eq in atmosphere" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -5798,21 +5800,21 @@ f3 CO2</doc>
 				<outflow>HFC134a_eq_out_of_atmosphere</outflow>
 				<units>kt</units>
 			</stock>
-			<flow name="HFC134a eq into atmosphere">
+			<flow name="HFC134a eq into atmosphere" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>HFC134a_emissions</eqn>
 				<units>kt/Year</units>
 			</flow>
-			<flow name="HFC134a eq out of atmosphere">
+			<flow name="HFC134a eq out of atmosphere" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>HFC134a_eq_in_atmosphere/(Baseline_HFC134a_eq_Lifetime)</eqn>
 				<units>kt/Year</units>
 			</flow>
-			<aux name="Atmospheric HFC134a eq\nConcentration 1750">
+			<aux name="Atmospheric HFC134a eq\nConcentration 1750" ai_state="B">
 				<doc>${No Sensi}
 </doc>
 				<eqn>20.08507646</eqn>
@@ -6018,80 +6020,80 @@ f3 CO2</doc>
 	</model>
 	<model name="N2O_Forcing">
 		<variables>
-			<aux name="Baseline N2O Lifetime">
+			<aux name="Baseline N2O Lifetime" ai_state="B">
 				<doc>${No Sensi}
 </doc>
 				<eqn>109</eqn>
 				<units>years</units>
 			</aux>
-			<aux name="Molecular Weight of N2O">
+			<aux name="Molecular Weight of N2O" ai_state="B">
 				<doc>${No Sensi}
 </doc>
 				<eqn>44.013</eqn>
 				<units>g/mol</units>
 			</aux>
-			<aux name="N2O forcing adjustment due to\nfast tropospheric feedbacks">
+			<aux name="N2O forcing adjustment due to\nfast tropospheric feedbacks" ai_state="B">
 				<doc>${No Sensi}
 </doc>
 				<eqn>0.07</eqn>
 				<units>Dimensionless</units>
 			</aux>
-			<aux name="N2O forcing\nsquare root parameter">
+			<aux name="N2O forcing\nsquare root parameter" ai_state="B">
 				<doc>${No Sensi}
 f3 N2O</doc>
 				<eqn>0.106</eqn>
 				<units>(W/metre^2)/sqrt_ppb</units>
 			</aux>
-			<aux name="Atmospheric N2O\nConcentration 1750" access="output" isee:autocreated="true">
+			<aux name="Atmospheric N2O\nConcentration 1750" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${No Sensi}
 </doc>
 				<eqn>271.57</eqn>
 				<units>ppb</units>
 			</aux>
-			<aux name="Scale factor for N2O lifetime">
+			<aux name="Scale factor for N2O lifetime" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>N2O_lifetime_parameter_2*EXP(N2O_lifetime_parameter_1/N2O_lifetime_parameter_3)</eqn>
 				<units>Dimensionless</units>
 			</aux>
-			<aux name="N2O lifetime parameter 2">
+			<aux name="N2O lifetime parameter 2" ai_state="B">
 				<doc>${No Sensi}
 g0 N2O</doc>
 				<eqn>0.076755588</eqn>
 				<units>Dimensionless</units>
 			</aux>
-			<aux name="N2O lifetime parameter 3">
+			<aux name="N2O lifetime parameter 3" ai_state="B">
 				<doc>${No Sensi}
 g1 N2O</doc>
 				<eqn>25.49528818</eqn>
 				<units>Dimensionless</units>
 			</aux>
-			<aux name="Baseline N2O lifetime parameter">
+			<aux name="Baseline N2O lifetime parameter" ai_state="B">
 				<doc>${No Sensi}
 iirf0 N2O</doc>
 				<eqn>65.44969575</eqn>
 				<units>Dimensionless</units>
 			</aux>
-			<aux name="Effect of atmospheric N2O on N2O\nlifetime parameter">
+			<aux name="Effect of atmospheric N2O on N2O\nlifetime parameter" ai_state="B">
 				<doc>${No Sensi}
 iirf airborne N2O</doc>
 				<eqn>-0.0065</eqn>
 				<units>1/MtN2O</units>
 			</aux>
-			<aux name="Effect of temperature on N2O\nlifetime parameter">
+			<aux name="Effect of temperature on N2O\nlifetime parameter" ai_state="B">
 				<doc>${No Sensi}
 iirf temperature N2O</doc>
 				<eqn>0</eqn>
 				<units>1/K</units>
 			</aux>
-			<aux name="Effect of N2O uptake on N2O\nlifetime parameter">
+			<aux name="Effect of N2O uptake on N2O\nlifetime parameter" ai_state="B">
 				<doc>${No Sensi}
 iirf uptake N2O</doc>
 				<eqn>0</eqn>
 				<units>1/MtN2O</units>
 			</aux>
-			<aux name="N2O lifetime parameter 1">
+			<aux name="N2O lifetime parameter 1" ai_state="B">
 				<doc>iirf N2O</doc>
 				<dimensions>
 					<dim name="Run"/>
@@ -6099,7 +6101,7 @@ iirf uptake N2O</doc>
 				<eqn>Baseline_N2O_lifetime_parameter + Effect_of_N2O_uptake_on_N2O_lifetime_parameter*(Cumulative_N2O_emissions*UNIT_ktN2O_to_MtN2O - N2O_in_atmosphere*UNIT_ktN2O_to_MtN2O) + Effect_of_temperature_on_N2O_lifetime_parameter*Surface_Temperature + Effect_of_atmospheric_N2O_on_N2O_lifetime_parameter*N2O_in_atmosphere*UNIT_ktN2O_to_MtN2O</eqn>
 				<units>Dimensionless</units>
 			</aux>
-			<aux name="Atmospheric N2O Concentration" access="output">
+			<aux name="Atmospheric N2O Concentration" ai_state="B" access="output">
 				<doc>${Calibrated Output,Explanatory Variable}
 </doc>
 				<dimensions>
@@ -6108,7 +6110,7 @@ iirf uptake N2O</doc>
 				<eqn>(N2O_in_atmosphere*UNIT_ktN2O_to_GtN2O/((Mass_of_the_Atmosphere_1/(UNIT_GtN2O_to_kg*UNIT_fraction_to_ppm))*Molecular_Weight_of_N2O/Molecular_Weight_of_Air_1))*UNIT_ppm_to_ppb_1  + Atmospheric_N2O_Concentration_1750</eqn>
 				<units>ppb</units>
 			</aux>
-			<aux name="N2O Effective\nRadiative Forcing" access="output">
+			<aux name="N2O Effective\nRadiative Forcing" ai_state="B" access="output">
 				<doc>${Calibrated Output}
 </doc>
 				<dimensions>
@@ -6117,25 +6119,25 @@ iirf uptake N2O</doc>
 				<eqn>((SQRT(N2O_forcing_square_root_parameter_squared*Atmospheric_N2O_Concentration) - (SQRT(N2O_forcing_square_root_parameter_squared*Atmospheric_N2O_Concentration_1750))) * (1+N2O_forcing_adjustment_due_to_fast_tropospheric_feedbacks))*Calibration_scaling_of_N2O_forcing[selected_climate_case[Run]]</eqn>
 				<units>W/(metre^2)</units>
 			</aux>
-			<aux name="UNIT ktN2O to GtN2O">
+			<aux name="UNIT ktN2O to GtN2O" ai_state="B">
 				<doc>${Unit}
 </doc>
 				<eqn>0.000001</eqn>
 				<units>GtN2O/KtN2O</units>
 			</aux>
-			<aux name="UNIT GtN2O to kg">
+			<aux name="UNIT GtN2O to kg" ai_state="B">
 				<doc>${Unit}
 </doc>
 				<eqn>1000000000000</eqn>
 				<units>Kg/GtN2O</units>
 			</aux>
-			<aux name="N2O forcing\nsquare root parameter squared">
+			<aux name="N2O forcing\nsquare root parameter squared" ai_state="B">
 				<doc>${No Sensi}
 f3 N2O squared</doc>
 				<eqn>0.011236</eqn>
 				<units>((W/metre^2)^2)/ppb</units>
 			</aux>
-			<aux name="Calibration scaling\nof N2O forcing">
+			<aux name="Calibration scaling\nof N2O forcing" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -6443,70 +6445,70 @@ f3 N2O squared</doc>
 				</element>
 				<units>Dimensionless</units>
 			</aux>
-			<aux name="Initial N2O in atmosphere">
+			<aux name="Initial N2O in atmosphere" ai_state="B">
 				<doc>${No Sensi}
 </doc>
 				<eqn>173714.916881</eqn>
 				<units>ktN2O</units>
 			</aux>
-			<aux name="Initial Cumulative\nN2O emissions">
+			<aux name="Initial Cumulative\nN2O emissions" ai_state="B">
 				<doc>${No Sensi}
 </doc>
 				<eqn>800831.326192</eqn>
 				<units>KtN2O</units>
 			</aux>
-			<aux name="Surface Temperature" access="input">
+			<aux name="Surface Temperature" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<units>K</units>
 			</aux>
-			<aux name="Total N2O Emissions" access="input">
+			<aux name="Total N2O Emissions" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>ktN2O/yr</units>
 			</aux>
-			<aux name="Mass of the Atmosphere 1" access="input">
+			<aux name="Mass of the Atmosphere 1" ai_state="B" access="input">
 				<eqn>5135200000000000000</eqn>
 				<units>kilogram</units>
 			</aux>
-			<aux name="Molecular Weight of Air 1" access="input">
+			<aux name="Molecular Weight of Air 1" ai_state="B" access="input">
 				<eqn>28.97</eqn>
 				<units>g/mol</units>
 			</aux>
-			<aux name="UNIT fraction to ppm" access="input">
+			<aux name="UNIT fraction to ppm" ai_state="B" access="input">
 				<eqn>1000000</eqn>
 				<units>ppm</units>
 			</aux>
-			<aux name="UNIT ppm to ppb 1" access="input">
+			<aux name="UNIT ppm to ppb 1" ai_state="B" access="input">
 				<eqn>1000</eqn>
 				<units>ppb/ppm</units>
 			</aux>
-			<aux name="N2O Baseline emissions" access="input">
+			<aux name="N2O Baseline emissions" ai_state="B" access="input">
 				<eqn>0.08602230754</eqn>
 				<units>ktN2O/yr</units>
 			</aux>
-			<aux name="UNIT ktN2O to MtN2O" access="input">
+			<aux name="UNIT ktN2O to MtN2O" ai_state="B" access="input">
 				<eqn>0.001</eqn>
 				<units>MtN2O/ktN2O</units>
 			</aux>
-			<aux name="selected climate case" access="input">
+			<aux name="selected climate case" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>5</eqn>
 				<units>dmnl</units>
 			</aux>
-			<flow name="N2O emissions">
+			<flow name="N2O emissions" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>Total_N2O_Emissions</eqn>
 				<units>ktN2O/yr</units>
 			</flow>
-			<stock name="Cumulative N2O emissions">
+			<stock name="Cumulative N2O emissions" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -6514,7 +6516,7 @@ f3 N2O squared</doc>
 				<inflow>N2O_emissions</inflow>
 				<units>KtN2O</units>
 			</stock>
-			<stock name="N2O in atmosphere">
+			<stock name="N2O in atmosphere" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -6523,14 +6525,14 @@ f3 N2O squared</doc>
 				<outflow>N2O_out_of_atmosphere</outflow>
 				<units>ktN2O</units>
 			</stock>
-			<flow name="N2O into atmosphere">
+			<flow name="N2O into atmosphere" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>Total_N2O_Emissions - N2O_Baseline_emissions</eqn>
 				<units>ktN2O/yr</units>
 			</flow>
-			<flow name="N2O out of atmosphere">
+			<flow name="N2O out of atmosphere" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -6809,7 +6811,7 @@ f3 N2O squared</doc>
 	</model>
 	<model name="Natural_Forcing">
 		<variables>
-			<aux name="Calibration scaling\nof Volcano forcing">
+			<aux name="Calibration scaling\nof Volcano forcing" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -7117,7 +7119,7 @@ f3 N2O squared</doc>
 				</element>
 				<units>Dimensionless</units>
 			</aux>
-			<aux name="Linear trend in Effective Radiative\nForcing from Solar Output Variations">
+			<aux name="Linear trend in Effective Radiative\nForcing from Solar Output Variations" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -7425,7 +7427,7 @@ f3 N2O squared</doc>
 				</element>
 				<units>(W/(metre^2))/yr</units>
 			</aux>
-			<aux name="Amplitude of Effective Radiative\nForcing from Solar Output Variations">
+			<aux name="Amplitude of Effective Radiative\nForcing from Solar Output Variations" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -7733,41 +7735,41 @@ f3 N2O squared</doc>
 				</element>
 				<units>Dimensionless</units>
 			</aux>
-			<aux name="Efficacy of Effective Radiative\nForcing from Volcanoes">
+			<aux name="Efficacy of Effective Radiative\nForcing from Volcanoes" ai_state="B">
 				<doc>${No Sensi}
 </doc>
 				<eqn>0.6</eqn>
 				<units>Dimensionless</units>
 			</aux>
-			<aux name="Effective Radiative\nForcing from Solar\nOutput Variations" access="output">
+			<aux name="Effective Radiative\nForcing from Solar\nOutput Variations" ai_state="B" access="output">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>Baseline_Effective_Radiative_Forcing_from_Solar_Output_Variations*Amplitude_of_Effective_Radiative_Forcing_from_Solar_Output_Variations[selected_climate_case_3[Run]] + Linear_trend_in_Effective_Radiative_Forcing_from_Solar_Output_Variations[selected_climate_case_3[Run]]*Contribution_of_Effective_Radiative_Forcing_from_Solar_Output_Variations</eqn>
 				<units>W/(metre^2)</units>
 			</aux>
-			<aux name="Effective Radiative\nForcing from Volcanoes">
+			<aux name="Effective Radiative\nForcing from Volcanoes" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>Baseline_Effective_Radiative_Forcing_from_Volcanoes*Calibration_scaling_of_Volcano_forcing[selected_climate_case_2[Run]]</eqn>
 				<units>W/(metre^2)</units>
 			</aux>
-			<aux name="Efficacy Adjusted Effective Radiative\nForcing from Volcanoes" access="output">
+			<aux name="Efficacy Adjusted Effective Radiative\nForcing from Volcanoes" ai_state="B" access="output">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>Effective_Radiative_Forcing_from_Volcanoes*Efficacy_of_Effective_Radiative_Forcing_from_Volcanoes</eqn>
 				<units>W/metre^2</units>
 			</aux>
-			<aux name="Effective Radiative\nForcing from Natural Sources" access="output" isee:autocreated="true">
+			<aux name="Effective Radiative\nForcing from Natural Sources" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>Effective_Radiative_Forcing_from_Solar_Output_Variations[Run] + Efficacy_Adjusted_Effective_Radiative_Forcing_from_Volcanoes[Run]</eqn>
 				<units>W/(metre^2)</units>
 			</aux>
-			<aux name="selected climate case 2" access="input">
+			<aux name="selected climate case 2" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -7781,13 +7783,13 @@ f3 N2O squared</doc>
 				<eqn>5</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Baseline Effective Radiative\nForcing from Solar\nOutput Variations" access="output" isee:autocreated="true">
+			<aux name="Baseline Effective Radiative\nForcing from Solar\nOutput Variations" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${No Sensi}
 </doc>
 				<eqn>NAN</eqn>
 				<units>W/(metre^2)</units>
 			</aux>
-			<aux name="Contribution of Effective Radiative\nForcing from Solar\nOutput Variations" access="output" isee:autocreated="true">
+			<aux name="Contribution of Effective Radiative\nForcing from Solar\nOutput Variations" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -7799,7 +7801,7 @@ f3 N2O squared</doc>
 				</gf>
 				<units>Years</units>
 			</aux>
-			<aux name="Baseline Effective Radiative\nForcing from Volcanoes" access="output" isee:autocreated="true">
+			<aux name="Baseline Effective Radiative\nForcing from Volcanoes" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${No Sensi}
 </doc>
 				<eqn>NAN</eqn>
@@ -7959,54 +7961,54 @@ f3 N2O squared</doc>
 	</model>
 	<model name="Ozone_Forcing">
 		<variables>
-			<aux name="Reduction in Ozone Effective Radiative\nForcing per unit\ntemperature change">
+			<aux name="Reduction in Ozone Effective Radiative\nForcing per unit\ntemperature change" ai_state="B">
 				<doc>${No Sensi}
 </doc>
 				<eqn>-0.037</eqn>
 				<units>W/metre^2/K</units>
 			</aux>
-			<aux name="Ozone Effective\nRadiative Forcing" access="output">
+			<aux name="Ozone Effective\nRadiative Forcing" ai_state="B" access="output">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>Ozone_Effective_Radiative_Forcing_without_Temperature_effect + Reduction_in_Ozone_Effective_Radiative_Forcing_per_unit_temperature_change*Surface_Temperature</eqn>
 				<units>W/(metre^2)</units>
 			</aux>
-			<aux name="Surface Temperature" access="input">
+			<aux name="Surface Temperature" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<units>K</units>
 			</aux>
-			<aux name="Montreal gases\nequivalent effective\nstratospheric chlorine" access="output" isee:autocreated="true">
+			<aux name="Montreal gases\nequivalent effective\nstratospheric chlorine" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${No Sensi}
 </doc>
 				<eqn>NAN</eqn>
 				<units>CFC11eq</units>
 			</aux>
-			<aux name="Atmospheric CH4 Concentration" access="input">
+			<aux name="Atmospheric CH4 Concentration" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>ppb</units>
 			</aux>
-			<aux name="Atmospheric N2O Concentration" access="input">
+			<aux name="Atmospheric N2O Concentration" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>ppb</units>
 			</aux>
-			<aux name="Atmospheric CH4\nConcentration 1750" access="input">
+			<aux name="Atmospheric CH4\nConcentration 1750" ai_state="B" access="input">
 				<eqn>729.2</eqn>
 				<units>ppb</units>
 			</aux>
-			<aux name="Atmospheric N2O\nConcentration 1750" access="input">
+			<aux name="Atmospheric N2O\nConcentration 1750" ai_state="B" access="input">
 				<eqn>270.1</eqn>
 				<units>ppb</units>
 			</aux>
-			<aux name="Ozone forcing per unit CH4 concentration change">
+			<aux name="Ozone forcing per unit CH4 concentration change" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -8314,7 +8316,7 @@ f3 N2O squared</doc>
 				</element>
 				<units>(W/(metre^2))/ppb</units>
 			</aux>
-			<aux name="Ozone forcing per unit\nN2O concentration change">
+			<aux name="Ozone forcing per unit\nN2O concentration change" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -8622,28 +8624,28 @@ f3 N2O squared</doc>
 				</element>
 				<units>(W/(metre^2))/ppb</units>
 			</aux>
-			<aux name="Ozone forcing from concentrations">
+			<aux name="Ozone forcing from concentrations" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(Atmospheric_CH4_Concentration - Atmospheric_CH4_Concentration_1750)*Ozone_forcing_per_unit_CH4_concentration_change[selected_climate_case_1[Run]] + (Atmospheric_N2O_Concentration - Atmospheric_N2O_Concentration_1750)*Ozone_forcing_per_unit_N2O_concentration_change[selected_climate_case_1[Run]] + Ozone_forcing_from_Montreal_gases_equivalent_effective_stratospheric_chlorine[Run]</eqn>
 				<units>W/metre^2</units>
 			</aux>
-			<aux name="VOC emissions" access="input">
+			<aux name="VOC emissions" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>Mt VOC/yr</units>
 			</aux>
-			<aux name="CO emissions" access="input">
+			<aux name="CO emissions" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>Mt CO/yr</units>
 			</aux>
-			<aux name="Ozone forcing per unit\nVOC emissions change">
+			<aux name="Ozone forcing per unit\nVOC emissions change" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -8951,7 +8953,7 @@ f3 N2O squared</doc>
 				</element>
 				<units>(W/(metre^2))/(Mt VOC/yr)</units>
 			</aux>
-			<aux name="Ozone forcing per unit\nNOx emissions change">
+			<aux name="Ozone forcing per unit\nNOx emissions change" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -9259,7 +9261,7 @@ f3 N2O squared</doc>
 				</element>
 				<units>(W/(metre^2))/(Mt NOx/yr)</units>
 			</aux>
-			<aux name="Ozone forcing per unit\nCO emissions change">
+			<aux name="Ozone forcing per unit\nCO emissions change" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -9567,43 +9569,43 @@ f3 N2O squared</doc>
 				</element>
 				<units>(W/(metre^2))/(Mt CO/yr)</units>
 			</aux>
-			<aux name="Baseline VOC emissions" access="input">
+			<aux name="Baseline VOC emissions" ai_state="B" access="input">
 				<eqn>60.02182622</eqn>
 				<units>Mt VOC/yr</units>
 			</aux>
-			<aux name="Baseline CO emissions" access="input">
+			<aux name="Baseline CO emissions" ai_state="B" access="input">
 				<eqn>348.52735878</eqn>
 				<units>Mt CO/yr</units>
 			</aux>
-			<aux name="Ozone forcing from emissions">
+			<aux name="Ozone forcing from emissions" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>Ozone_forcing_per_unit_VOC_emissions_change[selected_climate_case_1[Run]]*(DELAY(VOC_emissions[Run] - Baseline_VOC_emissions,  0.5)) + Ozone_forcing_per_unit_NOx_emissions_change[selected_climate_case_1[Run]]*(DELAY(Total_NOx_emissions - Baseline_NOx_Emissions_1,  0.5)) + Ozone_forcing_per_unit_CO_emissions_change[selected_climate_case_1[Run]]*(DELAY(CO_emissions[Run] - Baseline_CO_emissions,  0.5))</eqn>
 				<units>W/metre^2</units>
 			</aux>
-			<aux name="Ozone Effective Radiative Forcing\nwithout Temperature effect">
+			<aux name="Ozone Effective Radiative Forcing\nwithout Temperature effect" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(Ozone_forcing_from_concentrations[Run] + Ozone_forcing_from_emissions[Run])</eqn>
 				<units>W/(metre^2)</units>
 			</aux>
-			<aux name="selected climate case 1" access="input">
+			<aux name="selected climate case 1" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>5</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Ozone forcing from Montreal gases\nequivalent effective\nstratospheric chlorine">
+			<aux name="Ozone forcing from Montreal gases\nequivalent effective\nstratospheric chlorine" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(Montreal_gases_equivalent_effective_stratospheric_chlorine - Montreal_gases_equivalent_effective_stratospheric_chlorine_1750)*Ozone_forcing_per_unit_Montreal_gases_equivalent_effective_stratospheric_chlorine_concentration_change[selected_climate_case_1[Run]]</eqn>
 				<units>W/metre^2</units>
 			</aux>
-			<aux name="Ozone forcing per unit Montreal gases\nequivalent effective stratospheric\nchlorine concentration change">
+			<aux name="Ozone forcing per unit Montreal gases\nequivalent effective stratospheric\nchlorine concentration change" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -9911,20 +9913,20 @@ f3 N2O squared</doc>
 				</element>
 				<units>(W/(metre^2))/CFC11eq</units>
 			</aux>
-			<aux name="Montreal gases\nequivalent effective\nstratospheric chlorine 1750" access="output" isee:autocreated="true">
+			<aux name="Montreal gases\nequivalent effective\nstratospheric chlorine 1750" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${No Sensi}
 </doc>
 				<eqn>344.3627591</eqn>
 				<units>CFC11eq</units>
 			</aux>
-			<aux name="Total NOx emissions" access="input">
+			<aux name="Total NOx emissions" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>Mt NOx/yr</units>
 			</aux>
-			<aux name="Baseline NOx Emissions 1" access="input">
+			<aux name="Baseline NOx Emissions 1" ai_state="B" access="input">
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>Mt NOx/yr</units>
 			</aux>
@@ -10155,20 +10157,20 @@ f3 N2O squared</doc>
 	</model>
 	<model name="Stratospheric_Water_Vapour_Forcing">
 		<variables>
-			<aux name="Stratospheric H2O Effective Radiative Forcing per\nCH4 Effective Radiative Forcing">
+			<aux name="Stratospheric H2O Effective Radiative Forcing per\nCH4 Effective Radiative Forcing" ai_state="B">
 				<doc>${No Sensi}
 </doc>
 				<eqn>0.091914639</eqn>
 				<units>Dimensionless</units>
 			</aux>
-			<aux name="Effective Radiative Forcing from\nthe CH4 effect on\nStratospheric H2O" access="output">
+			<aux name="Effective Radiative Forcing from\nthe CH4 effect on\nStratospheric H2O" ai_state="B" access="output">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(Stratospheric_H2O_Effective_Radiative_Forcing_per_CH4_Effective_Radiative_Forcing * CH4_Effective_Radiative_Forcing)*Calibration_scaling_of_Stratospheric_H2O_forcing[selected_climate_case[Run]]</eqn>
 				<units>W/(metre^2)</units>
 			</aux>
-			<aux name="Calibration scaling\nof Stratospheric H2O forcing">
+			<aux name="Calibration scaling\nof Stratospheric H2O forcing" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<dimensions>
@@ -10476,14 +10478,14 @@ f3 N2O squared</doc>
 				</element>
 				<units>Dimensionless</units>
 			</aux>
-			<aux name="selected climate case" access="output" throughput="true" isee:autocreated="true">
+			<aux name="selected climate case" ai_state="B" access="output" throughput="true" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>5</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="CH4 Effective Radiative Forcing" access="input">
+			<aux name="CH4 Effective Radiative Forcing" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
