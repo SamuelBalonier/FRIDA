@@ -19,7 +19,7 @@
 		<dim name="ClimateCase" size="100"/>
 		<dim name="Run" size="1"/>
 	</dimensions>
-	<isee:prefs saved_runs="10" keep="false" show_module_prefix="true" live_update_on_drag="true" show_restore_buttons="false" layer="model" isee:design="Deluxe Prev-Next Blue Green Pastel" isee:design_custom="false" interface_secure_mode="true" interface_scale_ui="true" interface_max_page_width="10000" interface_max_page_height="10000" interface_min_page_width="0" interface_min_page_height="0" rifp="true">
+	<isee:prefs saved_runs="10" keep="false" show_module_prefix="true" live_update_on_drag="false" show_restore_buttons="false" layer="model" isee:design="Deluxe Prev-Next Blue Green Pastel" isee:design_custom="false" interface_secure_mode="true" interface_scale_ui="true" interface_max_page_width="10000" interface_max_page_height="10000" interface_min_page_width="0" interface_min_page_height="0" rifp="true">
 		<isee:tag_styles>
 			<isee:tag_style tag="Assumption"/>
 			<isee:tag_style tag="Calibrated Output"/>
@@ -3076,7 +3076,7 @@ f3 CH4 squared</doc>
 				<eqn>1000</eqn>
 				<units>ppb/ppm</units>
 			</aux>
-			<aux name="selected climate case 1" access="input">
+			<aux name="selected climate case 1" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -3929,7 +3929,7 @@ f3 CO2</doc>
 				<eqn>1000000</eqn>
 				<units>ppm</units>
 			</aux>
-			<aux name="selected climate case 1" access="input">
+			<aux name="selected climate case 1" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -7776,7 +7776,7 @@ f3 N2O squared</doc>
 				<eqn>5</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="selected climate case 3" access="input">
+			<aux name="selected climate case 3" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>

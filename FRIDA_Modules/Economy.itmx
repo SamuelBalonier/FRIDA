@@ -39,7 +39,7 @@
 		</dim>
 		<dim name="Run" size="1"/>
 	</dimensions>
-	<isee:prefs saved_runs="10" keep="false" show_module_prefix="true" live_update_on_drag="true" show_restore_buttons="false" layer="model" isee:design="Deluxe Prev-Next Blue Green Pastel" isee:design_custom="false" interface_secure_mode="true" interface_scale_ui="true" interface_max_page_width="10000" interface_max_page_height="10000" interface_min_page_width="0" interface_min_page_height="0" rifp="true">
+	<isee:prefs saved_runs="10" keep="false" show_module_prefix="true" live_update_on_drag="false" show_restore_buttons="false" layer="model" isee:design="Deluxe Prev-Next Blue Green Pastel" isee:design_custom="false" interface_secure_mode="true" interface_scale_ui="true" interface_max_page_width="10000" interface_max_page_height="10000" interface_min_page_width="0" interface_min_page_height="0" rifp="true">
 		<isee:tag_styles>
 			<isee:tag_style tag="Assumption"/>
 			<isee:tag_style tag="Calibrated Output"/>
@@ -360,6 +360,8 @@
 				<connect2 to="GDP.bailouts" from="Government.bailouts"/>
 				<connect to="Inflation.bailouts" from="Government.bailouts"/>
 				<connect2 to="Inflation.bailouts" from="Government.bailouts"/>
+				<connect to="Circular_Flow.debt_to_GDP_ratio" from="Government.debt_to_GDP_ratio"/>
+				<connect2 to="Circular_Flow.debt_to_GDP_ratio" from="Government.debt_to_GDP_ratio"/>
 				<connect to="Circular_Flow.desired_profit_taxation_revenue_for_public_investments_policy" from="Government.desired_profit_taxation_revenue_for_public_investments_policy"/>
 				<connect2 to="Circular_Flow.desired_profit_taxation_revenue_for_public_investments_policy" from="Government.desired_profit_taxation_revenue_for_public_investments_policy"/>
 				<connect to="Circular_Flow.desired_rent_taxation_revenue_for_public_investments_policy" from="Government.desired_rent_taxation_revenue_for_public_investments_policy"/>
@@ -744,14 +746,22 @@
 				<connect2 to="SDG_Indicators.worker_share_of_net_income_1" from="Circular_Flow.worker_share_of_net_income"/>
 				<connect to="Circular_Flow.annual_aggregate_wages" from="Employment.annual_aggregate_wages"/>
 				<connect2 to="Circular_Flow.annual_aggregate_wages" from="Employment.annual_aggregate_wages"/>
+				<connect to="Circular_Flow.annual_aggregate_wages_1" from="Employment.annual_aggregate_wages"/>
+				<connect2 to="Circular_Flow.annual_aggregate_wages_1" from="Employment.annual_aggregate_wages"/>
 				<connect to="Circular_Flow.average_private_debt_interest" from="Finance.average_private_debt_safe_interest"/>
 				<connect2 to="Circular_Flow.average_private_debt_interest" from="Finance.average_private_debt_safe_interest"/>
 				<connect to="Circular_Flow.bank_profit_payment_1" from="Finance.annual_bank_profit_payment"/>
 				<connect2 to="Circular_Flow.bank_profit_payment_1" from="Finance.annual_bank_profit_payment"/>
+				<connect to="Circular_Flow.CB_investments_policy_stance" from="Central_Bank_Policies.CB_investments_policy_stance"/>
+				<connect2 to="Circular_Flow.CB_investments_policy_stance" from="Central_Bank_Policies.CB_investments_policy_stance"/>
 				<connect to="Circular_Flow.Central_Bank_interest_payment" from="Central_Bank_Policies.Central_Bank_interest_payment"/>
 				<connect2 to="Circular_Flow.Central_Bank_interest_payment" from="Central_Bank_Policies.Central_Bank_interest_payment"/>
 				<connect to="Circular_Flow.central_bank_investment_1" from="Central_Bank_Policies.central_bank_public_investment_payout"/>
 				<connect2 to="Circular_Flow.central_bank_investment_1" from="Central_Bank_Policies.central_bank_public_investment_payout"/>
+				<connect to="Circular_Flow.climate_adjusted_failure_rate" from="Finance.climate_adjusted_failure_rate"/>
+				<connect2 to="Circular_Flow.climate_adjusted_failure_rate" from="Finance.climate_adjusted_failure_rate"/>
+				<connect to="Circular_Flow.debt_to_GDP_ratio" from="Government.debt_to_GDP_ratio"/>
+				<connect2 to="Circular_Flow.debt_to_GDP_ratio" from="Government.debt_to_GDP_ratio"/>
 				<connect to="Circular_Flow.desired_profit_taxation_revenue_for_public_investments_policy" from="Government.desired_profit_taxation_revenue_for_public_investments_policy"/>
 				<connect2 to="Circular_Flow.desired_profit_taxation_revenue_for_public_investments_policy" from="Government.desired_profit_taxation_revenue_for_public_investments_policy"/>
 				<connect to="Circular_Flow.desired_rent_taxation_revenue_for_public_investments_policy" from="Government.desired_rent_taxation_revenue_for_public_investments_policy"/>
@@ -764,6 +774,8 @@
 				<connect2 to="Circular_Flow.exploratory_bank_assets" from="Finance.exploratory_bank_assets"/>
 				<connect to="Circular_Flow.exploratory_interest" from="Finance.exploratory_interest"/>
 				<connect2 to="Circular_Flow.exploratory_interest" from="Finance.exploratory_interest"/>
+				<connect to="Circular_Flow.female_population_literacy_percentage" from="Demographics.female_population_literacy_percentage"/>
+				<connect2 to="Circular_Flow.female_population_literacy_percentage" from="Demographics.female_population_literacy_percentage"/>
 				<connect to="Circular_Flow.fraction_of_default_covered_by_government_insurance" from="Government_Regulations.fraction_of_default_covered_by_government_insurance"/>
 				<connect2 to="Circular_Flow.fraction_of_default_covered_by_government_insurance" from="Government_Regulations.fraction_of_default_covered_by_government_insurance"/>
 				<connect to="Circular_Flow.government_consumption" from="Government.government_consumption"/>
@@ -786,6 +798,8 @@
 				<connect2 to='Circular_Flow."inflation_adjustment_b$_per_bc$_1"' from='Inflation."inflation_adjustment_b$_per_bc$"'/>
 				<connect to="Circular_Flow.Inflation_Rate" from="Inflation.Inflation_Rate"/>
 				<connect2 to="Circular_Flow.Inflation_Rate" from="Inflation.Inflation_Rate"/>
+				<connect to="Circular_Flow.Inflation_Rate_as_Percent" from="Inflation.Inflation_Rate_as_Percent"/>
+				<connect2 to="Circular_Flow.Inflation_Rate_as_Percent" from="Inflation.Inflation_Rate_as_Percent"/>
 				<connect to="Circular_Flow.insurance_premiums" from="Private_Insurance.insurance_premiums"/>
 				<connect2 to="Circular_Flow.insurance_premiums" from="Private_Insurance.insurance_premiums"/>
 				<connect to="Circular_Flow.Nominal_GDP" from="GDP.Nominal_GDP"/>
@@ -794,6 +808,8 @@
 				<connect2 to="Circular_Flow.Population" from="Demographics.Population"/>
 				<connect to="Circular_Flow.Population_1" from="Demographics.Population"/>
 				<connect2 to="Circular_Flow.Population_1" from="Demographics.Population"/>
+				<connect to="Circular_Flow.Population_2" from="Animal_Products_Demand.Population_1"/>
+				<connect2 to="Circular_Flow.Population_2" from="Animal_Products_Demand.Population_1"/>
 				<connect to="Circular_Flow.private_investment_1" from="Finance.private_investment"/>
 				<connect2 to="Circular_Flow.private_investment_1" from="Finance.private_investment"/>
 				<connect to="Circular_Flow.profit_tax_policy_start_year" from="Government_Regulations.profit_tax_policy_start_year"/>
@@ -864,6 +880,8 @@
 				<connect2 to="Employment.CB_safe_loans_affected_innovation" from="Finance.CB_safe_loans_affected_innovation"/>
 				<connect to="Employment.CB_total_loan_defaults" from="Finance.CB_total_risky_asset_defaults"/>
 				<connect2 to="Employment.CB_total_loan_defaults" from="Finance.CB_total_risky_asset_defaults"/>
+				<connect to="Circular_Flow.climate_adjusted_failure_rate" from="Finance.climate_adjusted_failure_rate"/>
+				<connect2 to="Circular_Flow.climate_adjusted_failure_rate" from="Finance.climate_adjusted_failure_rate"/>
 				<connect to="Circular_Flow.exploratory_bank_assets" from="Finance.exploratory_bank_assets"/>
 				<connect2 to="Circular_Flow.exploratory_bank_assets" from="Finance.exploratory_bank_assets"/>
 				<connect to="Employment.exploratory_bank_investment" from="Finance.exploratory_bank_investment"/>
@@ -1016,6 +1034,8 @@
 			<module name="Employment" isee:label="" ai_state="B">
 				<connect to="Circular_Flow.annual_aggregate_wages" from="Employment.annual_aggregate_wages"/>
 				<connect2 to="Circular_Flow.annual_aggregate_wages" from="Employment.annual_aggregate_wages"/>
+				<connect to="Circular_Flow.annual_aggregate_wages_1" from="Employment.annual_aggregate_wages"/>
+				<connect2 to="Circular_Flow.annual_aggregate_wages_1" from="Employment.annual_aggregate_wages"/>
 				<connect to="Government.Employed" from="Employment.Employed"/>
 				<connect2 to="Government.Employed" from="Employment.Employed"/>
 				<connect to="Inflation.Employed" from="Employment.Employed"/>
@@ -1154,6 +1174,8 @@
 				<connect2 to="Finance.Inflation_Rate_1" from="Inflation.Inflation_Rate"/>
 				<connect to="Government.inflation" from="Inflation.Inflation_Rate"/>
 				<connect2 to="Government.inflation" from="Inflation.Inflation_Rate"/>
+				<connect to="Circular_Flow.Inflation_Rate_as_Percent" from="Inflation.Inflation_Rate_as_Percent"/>
+				<connect2 to="Circular_Flow.Inflation_Rate_as_Percent" from="Inflation.Inflation_Rate_as_Percent"/>
 				<connect to="Circular_Flow.UNIT_Percent" from="Inflation.UNIT_Percent"/>
 				<connect2 to="Circular_Flow.UNIT_Percent" from="Inflation.UNIT_Percent"/>
 				<connect to="Employment.UNIT_percent_1" from="Inflation.UNIT_Percent"/>
@@ -1323,6 +1345,8 @@
 				<connect2 to="Private_Insurance.total_climate_caused_risky_defaults" from="Finance.total_climate_caused_risky_defaults"/>
 			</module>
 			<module name="Central Bank\nPolicies" isee:label="" ai_state="B">
+				<connect to="Circular_Flow.CB_investments_policy_stance" from="Central_Bank_Policies.CB_investments_policy_stance"/>
+				<connect2 to="Circular_Flow.CB_investments_policy_stance" from="Central_Bank_Policies.CB_investments_policy_stance"/>
 				<connect to="Finance.climate_induced_bankruptcies" from="Central_Bank_Policies.Central_Bank_insurance_payout"/>
 				<connect2 to="Finance.climate_induced_bankruptcies" from="Central_Bank_Policies.Central_Bank_insurance_payout"/>
 				<connect to="GDP.Central_Bank_insurance_payout" from="Central_Bank_Policies.Central_Bank_insurance_payout"/>
@@ -1840,7 +1864,7 @@ ELSE 0</eqn>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>1/year</units>
 			</aux>
-			<aux name="CB investments policy stance" ai_state="B">
+			<aux name="CB investments policy stance" ai_state="B" access="output" isee:autocreated="true">
 				<doc>If the economy was weak last year (negative real GDP growth), the CB increases its investment stance.
 If the economy was strong last year (positive real GDP growth), the CB reduces its investment stance.</doc>
 				<dimensions>
@@ -2040,7 +2064,7 @@ ELSE 0)</eqn>
 				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
 				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="818" page_height="571" isee:page_cols="3" isee:page_rows="3" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="770" page_height="559" isee:page_cols="4" isee:page_rows="3" isee:scroll_x="595" isee:scroll_y="190" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
 					<stock color="blue" background="white" font_color="blue" font_size="11pt" label_side="top">
 						<shape type="rectangle" width="45" height="35"/>
@@ -2285,7 +2309,7 @@ ELSE 0)</eqn>
 	</model>
 	<model name="Circular_Flow">
 		<variables>
-			<stock name="Firms\nChecking\nAccounts" ai_state="B" access="output" isee:autocreated="true">
+			<stock name="Firms\nChecking\nAccounts" ai_state="F" access="output" isee:autocreated="true">
 				<doc>Represents the firms&apos; liquid assets in its checking account, which can be readily used for payments such as wages, consumption, or other immediate expenses. It increases with 
 
 </doc>
@@ -2427,7 +2451,7 @@ Regardless of savings goals, households must allocate at least 35% of income to 
 				<outflow>wage_tax</outflow>
 				<units>b$</units>
 			</stock>
-			<flow name="wages" ai_state="B" access="output">
+			<flow name="wages" ai_state="F" access="output">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -2610,7 +2634,7 @@ Thus, worker interest income reflects a delayed and damped response to monetary 
 				<eqn>owner_consumption+worker_consumption</eqn>
 				<units>b$/year</units>
 			</aux>
-			<aux name="time to pay out profits" ai_state="B">
+			<aux name="time to pay out profits" ai_state="F">
 				<doc>${Internal Calibration Parameter}
 </doc>
 				<dimensions>
@@ -2684,7 +2708,7 @@ In macroeconomics, transfers are a redistribution from government to households 
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>b$/year</units>
 			</aux>
-			<aux name="government\ntransfers 1" ai_state="B" access="input">
+			<aux name="government\ntransfers 1" ai_state="F" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -2785,7 +2809,7 @@ net_owner_income*fraction_of_owner_income_to_consumption-annual_owner_savings_to
 				<eqn>owner_consumption//net_owner_income*100</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="actual worker\nconsumption" ai_state="B">
+			<aux name="actual worker\nconsumption" ai_state="F">
 				<doc>Workers do not instantly consume the amount they indicate they want to. They adjust gradually over time (over roughly 1.46 years after calibration).
 
 It is multiplied by (1 + inflation effect on consumption) because inflation influence how much they actually consume. Inflation here acts like a behavioral modifier rather than a pure addition or subtraction.</doc>
@@ -2863,7 +2887,7 @@ net_worker_income*fraction_of_income_to_consumption-annual_worker_savings_to_rea
 				<range min="0.5" max="2"/>
 				<units>year</units>
 			</aux>
-			<stock name="Inflation Rate" ai_state="B" access="output" throughput="true" isee:autocreated="true">
+			<stock name="Inflation Rate" ai_state="F" access="output" throughput="true" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -2973,7 +2997,7 @@ Assuming no one is migrating in 1980 b/c of SLR</doc>
 				<eqn>2025</eqn>
 				<units>Year</units>
 			</aux>
-			<aux name="actual wage tax policy" ai_state="B">
+			<aux name="actual wage tax policy" ai_state="F">
 				<doc>If the government turns on the wage-tax policy, then slowly adjust the wage tax rate from its old level to the new policy level over a chosen number of years. If the policy is not turned on, keep the old tax rate.</doc>
 				<dimensions>
 					<dim name="Run"/>
@@ -3241,7 +3265,7 @@ ELSE wage_tax_rate[Run]</eqn>
 				<eqn>100</eqn>
 				<units>%</units>
 			</aux>
-			<aux name="average private debt interest" ai_state="B" access="output" throughput="true" isee:autocreated="true">
+			<aux name="average private debt interest" ai_state="F" access="output" throughput="true" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -3864,12 +3888,12 @@ Portion of insurance premiums that are costs paid to workers eventually</doc>
 				<eqn>0.198</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="lognorm wage rate by percentile" ai_state="F">
+			<aux name="total per capita income" ai_state="F">
 				<dimensions>
 					<dim name="Run"/>
 					<dim name="PCTILE"/>
 				</dimensions>
-				<eqn>&quot;per_capita_total_income_in_2021c$&quot;[Run] * EXP(income_shape[Run] * INVNORM(percentile_fraction[PCTILE], 0, 1) - 0.5 * income_shape[Run]^2)</eqn>
+				<eqn>&quot;per_capita_total_income_in_2021c$&quot;[Run] * EXP(income_shape[Run] * INVNORM(percentile_fraction[2], 0, 1) - 0.5 * income_shape[Run]^2)</eqn>
 				<units>c$/person/year</units>
 			</aux>
 			<aux name="Gini" ai_state="F" access="output" isee:autocreated="true">
@@ -3902,6 +3926,518 @@ Portion of insurance premiums that are costs paid to workers eventually</doc>
 				<eqn>0.90</eqn>
 				<units>dimensionless</units>
 			</aux>
+			<aux name="female population\nliteracy percentage" ai_state="F" access="input">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="debt to\nGDP ratio" ai_state="F" access="input">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
+				<units>year</units>
+			</aux>
+			<aux name="Inflation Rate as Percent" ai_state="F" access="input">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
+				<units>%/Years</units>
+			</aux>
+			<aux name="climate adjusted\nfailure rate" ai_state="F" access="input">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="CB investments policy stance" ai_state="F" access="input">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
+				<units>1/year</units>
+			</aux>
+			<aux name="relative female\nliteracy" ai_state="F">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>female_population_literacy_percentage/INIT(female_population_literacy_percentage)</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="relative debt\nto GDP ratio" ai_state="F">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>debt_to_GDP_ratio/INIT(debt_to_GDP_ratio)</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="relative inflation" ai_state="F">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>Inflation_Rate_as_Percent/INIT(Inflation_Rate_as_Percent)</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="relative climate related\nfailure rate of loans" ai_state="F">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>climate_adjusted_failure_rate/INIT(climate_adjusted_failure_rate)</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="relative business\ncycles" ai_state="F">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>CB_investments_policy_stance/INIT(CB_investments_policy_stance)</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="S3" ai_state="F">
+				<eqn>0</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="S4" ai_state="F">
+				<eqn>0</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="S5" ai_state="F">
+				<eqn>0</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="S6" ai_state="F">
+				<eqn>0</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="S7" ai_state="F">
+				<eqn>0</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="sophisticated\nincome shape" ai_state="F">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>0*s_1980*relative_productivity_growth^S1_soph*relative_unemployment^S2_soph*relative_female_literacy^S3*relative_debt_to_GDP_ratio^S4*relative_inflation^S5*relative_climate_related_failure_rate_of_loans^S6*relative_business_cycles^S7</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="S1 soph" ai_state="F">
+				<eqn>0</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="S2 soph" ai_state="F">
+				<eqn>0</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="income by percentile" ai_state="F">
+				<dimensions>
+					<dim name="Run"/>
+					<dim name="PCTILE"/>
+				</dimensions>
+				<eqn>&quot;per_capita_total_income_in_2021c$&quot;[Run] * EXP(sophisticated_income_shape[Run] * INVNORM(percentile_fraction[PCTILE], 0, 1) - 0.5 * sophisticated_income_shape[Run]^2)</eqn>
+				<units>c$/person/year</units>
+			</aux>
+			<stock name="Household\nSavings" ai_state="F" access="output" isee:autocreated="true">
+				<doc>A stock representing the accumulated financial assets held by workers.</doc>
+				<dimensions>
+					<dim name="Run"/>
+					<dim name="PCTILE"/>
+				</dimensions>
+				<eqn>(initial_worker_savings[Run]+initial_owner_savings[Run])*total_income_shares[PCTILE]</eqn>
+				<inflow>wages_1</inflow>
+				<inflow>worker_savings_interest_1</inflow>
+				<inflow>transfers_1</inflow>
+				<inflow>non_bank_profits_1</inflow>
+				<inflow>bank_profits_1</inflow>
+				<inflow>rent_4</inflow>
+				<outflow>wage_tax_1</outflow>
+				<outflow>rent_tax_1</outflow>
+				<outflow>insurance_taxation_1</outflow>
+				<outflow>profit_tax_1</outflow>
+				<outflow>household_consumption</outflow>
+				<outflow>wealth_tax_1</outflow>
+				<units>b$</units>
+			</stock>
+			<flow name="wages 1" ai_state="F" access="output">
+				<dimensions>
+					<dim name="Run"/>
+					<dim name="PCTILE"/>
+				</dimensions>
+				<eqn>annual_aggregate_wages_1[Run]*labour_income_distribution[PCTILE]</eqn>
+				<non_negative/>
+				<units>b$/year</units>
+			</flow>
+			<flow name="worker savings\ninterest 1" ai_state="F">
+				<doc>Workers earn interest income on their savings. Households deposit their savings in banks. Banks pay them a safe interest rate on these deposits.
+
+The worker savings earn interest equal to the average safe private debt interest rate, because:
+- Banks pay a lower, stable interest on deposits.
+- Deposits are considered safe liabilities.
+- A smoother, slow-moving rate prevents unrealistic volatility in household income.
+
+Thus, worker interest income reflects a delayed and damped response to monetary policy.</doc>
+				<dimensions>
+					<dim name="Run"/>
+					<dim name="PCTILE"/>
+				</dimensions>
+				<eqn>Household_Savings*average_private_debt_interest[Run]</eqn>
+				<units>B$/year</units>
+			</flow>
+			<flow name="wage tax 1" ai_state="F" access="output" isee:autocreated="true">
+				<dimensions>
+					<dim name="Run"/>
+					<dim name="PCTILE"/>
+				</dimensions>
+				<eqn>wages_1
+* actual_wage_tax_rate[Run]</eqn>
+				<non_negative/>
+				<units>b$/year</units>
+			</flow>
+			<flow name="transfers 1" ai_state="F">
+				<doc>Transfers represent public payments to households (workers) that support income: unemployment benefits, retirement support, child support, etc.
+In macroeconomics, transfers are a redistribution from government to households but not payment for production.</doc>
+				<dimensions>
+					<dim name="Run"/>
+					<dim name="PCTILE"/>
+				</dimensions>
+				<eqn>government_transfers_1[Run]*government_transfer_shares[PCTILE]</eqn>
+				<non_negative/>
+				<units>b$/year</units>
+			</flow>
+			<aux name="Population 2" ai_state="F" access="input">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
+				<units>Mp</units>
+			</aux>
+			<aux name="relative capital to labour income" ai_state="F">
+				<dimensions>
+					<dim name="PCTILE"/>
+				</dimensions>
+				<element subscript="P2">
+					<eqn>0</eqn>
+				</element>
+				<element subscript="P4">
+					<eqn>0</eqn>
+				</element>
+				<element subscript="P6">
+					<eqn>0</eqn>
+				</element>
+				<element subscript="P10">
+					<eqn>0</eqn>
+				</element>
+				<element subscript="P15">
+					<eqn>0</eqn>
+				</element>
+				<element subscript="P20">
+					<eqn>0</eqn>
+				</element>
+				<element subscript="P30">
+					<eqn>0</eqn>
+				</element>
+				<element subscript="P40">
+					<eqn>0</eqn>
+				</element>
+				<element subscript="P50">
+					<eqn>0</eqn>
+				</element>
+				<element subscript="P_highest_evaluated">
+					<eqn>1</eqn>
+				</element>
+				<units>dmnl</units>
+			</aux>
+			<aux name="total income shares" ai_state="F">
+				<dimensions>
+					<dim name="PCTILE"/>
+				</dimensions>
+				<element subscript="P2">
+					<eqn>0.02</eqn>
+				</element>
+				<element subscript="P4">
+					<eqn>0.02</eqn>
+				</element>
+				<element subscript="P6">
+					<eqn>0.02</eqn>
+				</element>
+				<element subscript="P10">
+					<eqn>0.04</eqn>
+				</element>
+				<element subscript="P15">
+					<eqn>0.05</eqn>
+				</element>
+				<element subscript="P20">
+					<eqn>0.05</eqn>
+				</element>
+				<element subscript="P30">
+					<eqn>0.10</eqn>
+				</element>
+				<element subscript="P40">
+					<eqn>0.10</eqn>
+				</element>
+				<element subscript="P50">
+					<eqn>0.10</eqn>
+				</element>
+				<element subscript="P_highest_evaluated">
+					<eqn>0.5</eqn>
+				</element>
+				<units>dmnl</units>
+			</aux>
+			<aux name="annual\naggregate wages 1" ai_state="F" access="input">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
+				<units>b$/year</units>
+			</aux>
+			<aux name="Total amount in\nhousehold savings" ai_state="F">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>SUM(Household_Savings[Run,*])</eqn>
+			</aux>
+			<aux name="total wages" ai_state="F">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>SUM(wages_1[Run,*])</eqn>
+			</aux>
+			<aux name="total transfers" ai_state="F">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>SUM(transfers_1[Run,*])</eqn>
+			</aux>
+			<aux name="government transfer shares" ai_state="F">
+				<dimensions>
+					<dim name="PCTILE"/>
+				</dimensions>
+				<element subscript="P2">
+					<eqn>0.5</eqn>
+				</element>
+				<element subscript="P4">
+					<eqn>0.5</eqn>
+				</element>
+				<element subscript="P6">
+					<eqn>0</eqn>
+				</element>
+				<element subscript="P10">
+					<eqn>0</eqn>
+				</element>
+				<element subscript="P15">
+					<eqn>0</eqn>
+				</element>
+				<element subscript="P20">
+					<eqn>0</eqn>
+				</element>
+				<element subscript="P30">
+					<eqn>0</eqn>
+				</element>
+				<element subscript="P40">
+					<eqn>0</eqn>
+				</element>
+				<element subscript="P50">
+					<eqn>0</eqn>
+				</element>
+				<element subscript="P_highest_evaluated">
+					<eqn>0</eqn>
+				</element>
+				<units>dmnl</units>
+			</aux>
+			<flow name="household consumption" ai_state="F" access="output" isee:autocreated="true">
+				<doc>Forced climate-related relocation spending is treated as owner consumption expenditure.
+Even though it is not voluntary consumption (like food, leisure, electronics), it is still a HHs expense that reduces their savings and affects their ability to consume other goods. Additionally, Owner households represent the wealthy asset-owning segment.</doc>
+				<dimensions>
+					<dim name="Run"/>
+					<dim name="PCTILE"/>
+				</dimensions>
+				<eqn>(actual_owner_consumption[Run]+Actual_people_retreat_cost_from_SLR[Run])*total_income_shares[PCTILE] + actual_worker_consumption[Run]*total_income_shares[PCTILE]
+
+{MAX(smoothed_owner_net_income*minimum_fraction_of_income_to_consumption;
+(smoothed_owner_net_income*fraction_of_owner_income_to_consumption)*(1+Inflation.inflation)-annual_owner_savings_to_reach_goal)
+
+{MAX (adjusted_owner_consumption; net_owner_income*minimum_fraction_of_owner_income_to_consumption)</eqn>
+				<non_negative/>
+				<units>b$/year</units>
+			</flow>
+			<flow name="non bank profits 1" ai_state="F" access="output">
+				<dimensions>
+					<dim name="Run"/>
+					<dim name="PCTILE"/>
+				</dimensions>
+				<eqn>capital_income_distribution[PCTILE]*Firms_Checking_Accounts[Run]/time_to_pay_out_profits[Run]</eqn>
+				<units>b$/year</units>
+			</flow>
+			<flow name="bank profits 1" ai_state="F" access="output" isee:autocreated="true">
+				<dimensions>
+					<dim name="Run"/>
+					<dim name="PCTILE"/>
+				</dimensions>
+				<eqn>capital_income_distribution[PCTILE]*bank_profit_payment_1[Run]</eqn>
+				<non_negative/>
+				<units>b$/year</units>
+			</flow>
+			<flow name="profit tax 1" ai_state="F" access="output" isee:autocreated="true">
+				<dimensions>
+					<dim name="Run"/>
+					<dim name="PCTILE"/>
+				</dimensions>
+				<eqn>MAX(0, (non_bank_profits_1+bank_profits_1))*actual_profit_tax_rate[Run]</eqn>
+				<non_negative/>
+				<units>b$/year</units>
+			</flow>
+			<flow name="rent 4" ai_state="F" access="output" isee:autocreated="true">
+				<dimensions>
+					<dim name="Run"/>
+					<dim name="PCTILE"/>
+				</dimensions>
+				<eqn>capital_income_distribution[PCTILE]*rent_3[Run]</eqn>
+				<non_negative/>
+				<units>b$/year</units>
+			</flow>
+			<flow name="rent tax 1" ai_state="F" access="output" isee:autocreated="true">
+				<dimensions>
+					<dim name="Run"/>
+					<dim name="PCTILE"/>
+				</dimensions>
+				<eqn>rent_4*actual_rent_tax_rate[Run]</eqn>
+				<non_negative/>
+				<units>b$/year</units>
+			</flow>
+			<flow name="wealth tax 1" ai_state="F" access="output" isee:autocreated="true">
+				<dimensions>
+					<dim name="Run"/>
+					<dim name="PCTILE"/>
+				</dimensions>
+				<eqn>Household_Savings
+* actual_wealth_tax_rate[Run]</eqn>
+				<non_negative/>
+				<units>b$/year</units>
+			</flow>
+			<flow name="insurance taxation 1" ai_state="F" access="output" isee:autocreated="true">
+				<doc>Insurance taxation takes a small percentage of owner wealth each year (after the policy starts) to fund government-backed climate insurance, reducing financial instability. This means the tax is levied as a percentage of owner wealth after the policy starts, and is zero before then. The model includes it because owners hold most wealth and much of the exposed asset base, so they are treated as the main contributors to the insurance scheme.</doc>
+				<dimensions>
+					<dim name="Run"/>
+					<dim name="PCTILE"/>
+				</dimensions>
+				<eqn>IF fraction_of_default_covered_by_government_insurance &gt; 0
+THEN government_insurance_taxation_rate_1[Run] * Household_Savings
+ELSE 0</eqn>
+				<non_negative/>
+				<units>b$/year</units>
+			</flow>
+			<aux name="total capital income" ai_state="F">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>non_bank_profits + bank_profits + rent + worker_savings_interest + owner_savings_interest</eqn>
+				<units>b$/year</units>
+			</aux>
+			<aux name="total non bank profits" ai_state="F">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>SUM(non_bank_profits_1[Run,*])</eqn>
+			</aux>
+			<aux name="total savings" ai_state="F">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>owner_savings[Run] + Worker_Savings[Run]</eqn>
+			</aux>
+			<aux name="labour\nincome distribution" ai_state="F">
+				<dimensions>
+					<dim name="PCTILE"/>
+				</dimensions>
+				<eqn>2*total_income_shares[PCTILE]*(1-relative_capital_to_labour_income[PCTILE])</eqn>
+			</aux>
+			<aux name="diagnostic labour\nincome distribution sum" ai_state="F">
+				<eqn>SUM(labour_income_distribution[*])</eqn>
+			</aux>
+			<aux name="capital\nincome distribution" ai_state="F">
+				<dimensions>
+					<dim name="PCTILE"/>
+				</dimensions>
+				<eqn>2*total_income_shares[PCTILE]*relative_capital_to_labour_income[PCTILE]</eqn>
+			</aux>
+			<aux name="diagnostic capital\nincome distribution sum" ai_state="F">
+				<eqn>SUM(capital_income_distribution[*])</eqn>
+			</aux>
+			<stock name="Firms\nChecking\nAccounts 1" ai_state="F" access="output" isee:autocreated="true">
+				<doc>Represents the firms&apos; liquid assets in its checking account, which can be readily used for payments such as wages, consumption, or other immediate expenses. It increases with 
+
+</doc>
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>initial_firms_checking_accounts[Run]</eqn>
+				<inflow>household_consumption</inflow>
+				<inflow>government_spending_1</inflow>
+				<inflow>private_investment_2</inflow>
+				<inflow>Central_Bank_public_investment_1</inflow>
+				<inflow>private_insurance_administration_income_1</inflow>
+				<outflow>non_bank_profits_1</outflow>
+				<outflow>rent_4</outflow>
+				<outflow>wages_1</outflow>
+				<outflow>firms_paying_interest_1</outflow>
+				<outflow>firms_taxes_1</outflow>
+				<units>b$</units>
+			</stock>
+			<flow name="firms paying\ninterest 1" ai_state="F" access="output" isee:autocreated="true">
+				<doc>Firms have borrowed money from banks (bank assets = firm liabilities).</doc>
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>(risky_bank_assets*risky_interest_1)
++ (safe_bank_assets*average_private_debt_interest)
++(exploratory_bank_assets*exploratory_interest)
++ Central_Bank_interest_payment</eqn>
+				<units>b$/year</units>
+			</flow>
+			<flow name="government\nspending 1" ai_state="F">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>government_consumption+public_investment_1+sum_of_subsidies_spent</eqn>
+				<non_negative/>
+				<units>b$/year</units>
+			</flow>
+			<flow name="private investment 2" ai_state="F" access="output" isee:autocreated="true">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>private_investment_1</eqn>
+				<non_negative/>
+				<units>b$/year</units>
+			</flow>
+			<flow name="firms taxes 1" ai_state="F">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>sum_of_energy_taxes</eqn>
+				<non_negative/>
+				<units>b$/year</units>
+			</flow>
+			<flow name="Central Bank public\ninvestment 1" ai_state="F" access="output" isee:autocreated="true">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>central_bank_investment_1</eqn>
+				<init_eqn>0</init_eqn>
+				<non_negative/>
+				<units>b$/year</units>
+			</flow>
+			<flow name="private\ninsurance administration\nincome 1" ai_state="F">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>administrative_costs_of_providing_insurance*insurance_premiums + administrative_costs_of_providing_insurance*insurance_taxation</eqn>
+				<non_negative/>
+				<units>b$/year</units>
+			</flow>
+			<aux name="consumption tbd" ai_state="F"/>
 		</variables>
 		<views>
 			<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
@@ -3951,7 +4487,7 @@ Portion of insurance premiums that are costs paid to workers eventually</doc>
 				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
 				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="770" page_height="559" isee:page_cols="6" isee:page_rows="8" isee:scroll_x="1384" isee:scroll_y="706" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="770" page_height="559" isee:page_cols="7" isee:page_rows="9" isee:scroll_x="1681.25" isee:scroll_y="2158.75" zoom="80" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
 					<stock color="blue" background="white" font_color="blue" font_size="11pt" label_side="top">
 						<shape type="rectangle" width="45" height="35"/>
@@ -4038,7 +4574,7 @@ Portion of insurance premiums that are costs paid to workers eventually</doc>
 					<to>annual_owner_savings_to_reach_goal</to>
 				</connector>
 				<aux label_side="left" label_angle="225" x="299.759" y="1958.01" name="annual\nowner savings\nto reach goal"/>
-				<aux label_side="right" x="1550.03" y="2371" name="minimum\nfraction of income\nto consumption"/>
+				<aux label_side="right" x="286.3" y="2808.68" name="minimum\nfraction of income\nto consumption"/>
 				<stock label_side="center" x="2600.67" y="1221.68" width="102.5" height="183.5" name="Worker\nSavings"/>
 				<flow x="2322.43" y="1154.3" name="wages">
 					<pts>
@@ -4106,20 +4642,20 @@ Portion of insurance premiums that are costs paid to workers eventually</doc>
 						<pt x="1353.41" y="1261.85"/>
 					</pts>
 				</flow>
-				<flow x="2755.79" y="1319.26" name="wage tax">
+				<flow x="2755.8" y="1319.26" name="wage tax">
 					<pts>
 						<pt x="2703.17" y="1319.26"/>
 						<pt x="2832.42" y="1319.26"/>
 					</pts>
 				</flow>
 				<aux label_side="right" x="2889.89" y="1737.4" name="wage tax rate"/>
-				<connector uid="16" angle="165.399">
+				<connector uid="16" angle="165.401">
 					<from>
 						<alias uid="17"/>
 					</from>
 					<to>wage_tax</to>
 				</connector>
-				<connector uid="18" angle="115.26">
+				<connector uid="18" angle="115.261">
 					<from>Worker_Savings</from>
 					<to>worker_savings_interest</to>
 				</connector>
@@ -4175,7 +4711,7 @@ Portion of insurance premiums that are costs paid to workers eventually</doc>
 					<to>private_consumption</to>
 				</connector>
 				<aux label_side="right" label_angle="315" x="2587.27" y="1033.54" name="net worker income"/>
-				<flow label_side="top" x="2548.41" y="1386.91" name="transfers">
+				<flow label_side="top" x="2548.4" y="1386.91" name="transfers">
 					<pts>
 						<pt x="2496.14" y="1386.91"/>
 						<pt x="2600.67" y="1386.91"/>
@@ -4249,7 +4785,7 @@ Portion of insurance premiums that are costs paid to workers eventually</doc>
 					<to>government_spending</to>
 				</connector>
 				<aux font_style="italic" font_weight="bold" x="2507.95" y="1429.46" name="government\ntransfers 1"/>
-				<connector uid="57" angle="75.1056">
+				<connector uid="57" angle="75.1091">
 					<from>government_transfers_1</from>
 					<to>transfers</to>
 				</connector>
@@ -4269,8 +4805,8 @@ Portion of insurance premiums that are costs paid to workers eventually</doc>
 					<to>firms_paying_interest</to>
 				</connector>
 				<aux label_side="left" x="2441.05" y="1688.25" name="fraction of income to consumption"/>
-				<aux label_side="right" x="1550.03" y="2311.89" name="fraction of\nowner income\nto consumption"/>
-				<aux label_side="left" label_angle="225" x="1370.24" y="2263.82" name="consumption habits\nadjustment time"/>
+				<aux label_side="right" x="286.3" y="2749.57" name="fraction of\nowner income\nto consumption"/>
+				<aux label_side="left" label_angle="225" x="106.51" y="2701.5" name="consumption habits\nadjustment time"/>
 				<aux font_style="italic" font_weight="bold" x="1665.81" y="1359.03" name="rent 3"/>
 				<connector uid="67" angle="152.346">
 					<from>rent_3</from>
@@ -4281,8 +4817,8 @@ Portion of insurance premiums that are costs paid to workers eventually</doc>
 					<from>annual_aggregate_wages</from>
 					<to>wages</to>
 				</connector>
-				<aux label_side="left" label_angle="135" x="1474.2" y="2329.89" name="indicated owner\nconsumption"/>
-				<aux label_side="right" x="1469.03" y="2229.22" name="actual owner\nconsumption"/>
+				<aux label_side="left" label_angle="135" x="210.47" y="2767.57" name="indicated owner\nconsumption"/>
+				<aux label_side="right" x="205.3" y="2666.9" name="actual owner\nconsumption"/>
 				<connector uid="69" angle="116.494">
 					<from>
 						<alias uid="70"/>
@@ -4297,7 +4833,7 @@ Portion of insurance premiums that are costs paid to workers eventually</doc>
 					<from>fraction_of_owner_income_to_consumption</from>
 					<to>indicated_owner_consumption</to>
 				</connector>
-				<connector uid="73" angle="315.196">
+				<connector uid="73" angle="236.472">
 					<from>annual_owner_savings_to_reach_goal</from>
 					<to>indicated_owner_consumption</to>
 				</connector>
@@ -4305,11 +4841,11 @@ Portion of insurance premiums that are costs paid to workers eventually</doc>
 					<from>indicated_owner_consumption</from>
 					<to>actual_owner_consumption</to>
 				</connector>
-				<connector uid="76" angle="92.5597">
+				<connector uid="76" angle="51.1115">
 					<from>actual_owner_consumption</from>
 					<to>owner_consumption</to>
 				</connector>
-				<aux label_side="left" x="1420.99" y="2500.44" name="actual percentage of owner income to consumption"/>
+				<aux label_side="left" x="157.26" y="2938.12" name="actual percentage of owner income to consumption"/>
 				<connector uid="77" angle="209.353">
 					<from>
 						<alias uid="70"/>
@@ -4354,7 +4890,7 @@ Portion of insurance premiums that are costs paid to workers eventually</doc>
 					</from>
 					<to>actual_worker_consumption</to>
 				</connector>
-				<connector uid="89" angle="157.12">
+				<connector uid="89" angle="157.121">
 					<from>actual_worker_consumption</from>
 					<to>worker_consumption</to>
 				</connector>
@@ -4395,12 +4931,12 @@ Portion of insurance premiums that are costs paid to workers eventually</doc>
 					<from>bank_profit_payment_1</from>
 					<to>bank_profits</to>
 				</connector>
-				<aux label_side="left" label_angle="225" x="1391.09" y="2205.8" name="inflation effect\non consumption"/>
+				<aux label_side="left" label_angle="225" x="127.36" y="2643.48" name="inflation effect\non consumption"/>
 				<connector uid="98" angle="343.274">
 					<from>inflation_effect_on_consumption</from>
 					<to>actual_owner_consumption</to>
 				</connector>
-				<aux label_side="top" x="1424.67" y="2160.37" name="time for inflation to change\nconsumption"/>
+				<aux label_side="top" x="160.94" y="2598.05" name="time for inflation to change\nconsumption"/>
 				<connector uid="99" angle="233.533">
 					<from>time_for_inflation_to_change_consumption</from>
 					<to>inflation_effect_on_consumption</to>
@@ -4411,18 +4947,18 @@ Portion of insurance premiums that are costs paid to workers eventually</doc>
 					</from>
 					<to>actual_worker_consumption</to>
 				</connector>
-				<stock font_style="italic" font_weight="bold" x="1280.59" y="2162.53" width="24" height="18.6667" name="Inflation Rate"/>
+				<stock font_style="italic" font_weight="bold" x="16.8595" y="2600.21" width="24" height="18.6667" name="Inflation Rate"/>
 				<connector uid="102" angle="340.989">
 					<from>Inflation_Rate</from>
 					<to>inflation_effect_on_consumption</to>
 				</connector>
-				<aux x="1943.12" y="2582.64" name="firms cash net flow"/>
-				<aux label_side="bottom" x="2069.12" y="2582.64" name="firms cash outflow"/>
+				<aux x="679.39" y="3020.32" name="firms cash net flow"/>
+				<aux label_side="bottom" x="805.39" y="3020.32" name="firms cash outflow"/>
 				<connector uid="103" angle="180">
 					<from>firms_cash_outflow</from>
 					<to>firms_cash_net_flow</to>
 				</connector>
-				<aux x="1779.43" y="2582.64" name="Firms cash inflow"/>
+				<aux x="515.7" y="3020.32" name="Firms cash inflow"/>
 				<connector uid="104" angle="0">
 					<from>Firms_cash_inflow</from>
 					<to>firms_cash_net_flow</to>
@@ -4496,7 +5032,7 @@ Portion of insurance premiums that are costs paid to workers eventually</doc>
 					<from>sum_of_subsidies_spent</from>
 					<to>government_spending</to>
 				</connector>
-				<aux x="1949.54" y="2525.72" name="income inequality"/>
+				<aux x="685.81" y="2963.4" name="income inequality"/>
 				<connector uid="125" angle="299.358">
 					<from>
 						<alias uid="126"/>
@@ -4544,22 +5080,22 @@ Portion of insurance premiums that are costs paid to workers eventually</doc>
 					<from>actual_profit_tax_policy</from>
 					<to>actual_profit_tax_rate</to>
 				</connector>
-				<aux label_side="top" x="1739.84" y="2140.97" name="Actual people\nretreat cost from SLR"/>
-				<aux x="1662.18" y="2170.31" name="Time to pay for\nSLR retreat costs"/>
+				<aux label_side="top" x="476.11" y="2578.65" name="Actual people\nretreat cost from SLR"/>
+				<aux x="398.45" y="2607.99" name="Time to pay for\nSLR retreat costs"/>
 				<connector uid="143" angle="20.6981">
 					<from>Time_to_pay_for_SLR_retreat_costs</from>
 					<to>Actual_people_retreat_cost_from_SLR</to>
 				</connector>
-				<aux background="white" x="1739.84" y="2211.14" name="Initial actual people\nretreat cost from SLR"/>
+				<aux background="white" x="476.11" y="2648.82" name="Initial actual people\nretreat cost from SLR"/>
 				<connector uid="144" angle="90">
 					<from>Initial_actual_people_retreat_cost_from_SLR</from>
 					<to>Actual_people_retreat_cost_from_SLR</to>
 				</connector>
-				<connector uid="145" angle="131.36">
+				<connector uid="145" angle="71.1982">
 					<from>Actual_people_retreat_cost_from_SLR</from>
 					<to>owner_consumption</to>
 				</connector>
-				<aux font_style="italic" font_weight="bold" label_side="right" label_angle="315" x="1815.21" y="2252.47" name="Total nominal people\nretreat costs"/>
+				<aux font_style="italic" font_weight="bold" label_side="right" label_angle="315" x="551.48" y="2690.15" name="Total nominal people\nretreat costs"/>
 				<connector uid="146" angle="124.059">
 					<from>Total_nominal_people_retreat_costs</from>
 					<to>Actual_people_retreat_cost_from_SLR</to>
@@ -4586,7 +5122,7 @@ Portion of insurance premiums that are costs paid to workers eventually</doc>
 					<to>actual_wealth_tax_policy</to>
 				</connector>
 				<aux x="2491.74" y="1062.38" name="gross worker income"/>
-				<connector uid="163" angle="79.3062">
+				<connector uid="163" angle="79.3055">
 					<from>wages</from>
 					<to>gross_worker_income</to>
 				</connector>
@@ -4906,7 +5442,7 @@ Portion of insurance premiums that are costs paid to workers eventually</doc>
 					<from>&quot;bank_profits_in_2021c$&quot;</from>
 					<to>&quot;bank_profits_after_tax_in_2021c$&quot;</to>
 				</connector>
-				<aux x="1949.54" y="2377.04" name="net income"/>
+				<aux x="685.81" y="2814.72" name="net income"/>
 				<connector uid="244" angle="66.8511">
 					<from>
 						<alias uid="126"/>
@@ -4919,7 +5455,7 @@ Portion of insurance premiums that are costs paid to workers eventually</doc>
 					</from>
 					<to>net_income</to>
 				</connector>
-				<aux x="2007.69" y="2328.86" name="worker share of net income"/>
+				<aux x="743.96" y="2766.54" name="worker share of net income"/>
 				<connector uid="246" angle="39.646">
 					<from>net_income</from>
 					<to>worker_share_of_net_income</to>
@@ -4930,7 +5466,7 @@ Portion of insurance premiums that are costs paid to workers eventually</doc>
 					</from>
 					<to>worker_share_of_net_income</to>
 				</connector>
-				<aux font_style="italic" font_weight="bold" x="1814.89" y="2328.86" name="UNIT Percent"/>
+				<aux font_style="italic" font_weight="bold" x="551.16" y="2766.54" name="UNIT Percent"/>
 				<connector uid="248" angle="0">
 					<from>UNIT_Percent</from>
 					<to>worker_share_of_net_income</to>
@@ -5208,46 +5744,46 @@ Portion of insurance premiums that are costs paid to workers eventually</doc>
 					<from>actual_wage_tax_policy</from>
 					<to>actual_wage_tax_rate</to>
 				</connector>
-				<connector uid="467" angle="91.0086">
+				<connector uid="467" angle="91.0072">
 					<from>actual_wage_tax_rate</from>
 					<to>wage_tax</to>
 				</connector>
-				<stacked_container uid="468" x="1469.25" y="2633.34" width="545.215" height="394.622">
+				<stacked_container uid="468" x="205.52" y="3071.02" width="545.215" height="394.622">
 					<graph font_size="18pt" axis_title_font_size="14pt" axis_label_font_size="12pt" width="545.215" height="394.622" comparative="true" isee:comparative_override_thickness="3" type="time_series" show_grid="true" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="11" num_y_grid_lines="6" num_x_labels="11" num_y_labels="6" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
 						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
 							<entity name="owner_savings[1]"/>
 						</plot>
 					</graph>
 				</stacked_container>
-				<stacked_container uid="469" x="1469.25" y="3039.89" width="545.215" height="394.622">
+				<stacked_container uid="469" x="205.52" y="3477.57" width="545.215" height="394.622">
 					<graph font_size="18pt" axis_title_font_size="14pt" axis_label_font_size="12pt" width="545.215" height="394.622" comparative="true" isee:comparative_override_thickness="3" type="time_series" show_grid="true" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="11" num_y_grid_lines="6" num_x_labels="11" num_y_labels="6" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
 						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
 							<entity name="wealth_tax[1]"/>
 						</plot>
 					</graph>
 				</stacked_container>
-				<stacked_container uid="470" x="1469.25" y="3445.69" width="545.215" height="394.622">
+				<stacked_container uid="470" x="205.52" y="3883.37" width="545.215" height="394.622">
 					<graph font_size="18pt" axis_title_font_size="14pt" axis_label_font_size="12pt" width="545.215" height="394.622" comparative="true" isee:comparative_override_thickness="3" type="time_series" show_grid="true" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="11" num_y_grid_lines="6" num_x_labels="11" num_y_labels="6" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
 						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
 							<entity name="profit_tax[1]"/>
 						</plot>
 					</graph>
 				</stacked_container>
-				<stacked_container uid="471" x="1469.25" y="3852.69" width="545.215" height="394.622">
+				<stacked_container uid="471" x="205.52" y="4290.37" width="545.215" height="394.622">
 					<graph font_size="18pt" axis_title_font_size="14pt" axis_label_font_size="12pt" width="545.215" height="394.622" comparative="true" isee:comparative_override_thickness="3" type="time_series" show_grid="true" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="11" num_y_grid_lines="6" num_x_labels="11" num_y_labels="6" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
 						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
 							<entity name="rent_tax[1]"/>
 						</plot>
 					</graph>
 				</stacked_container>
-				<stacked_container uid="472" x="2027.81" y="2633.34" width="545.215" height="394.622">
+				<stacked_container uid="472" x="764.08" y="3071.02" width="545.215" height="394.622">
 					<graph font_size="18pt" axis_title_font_size="14pt" axis_label_font_size="12pt" width="545.215" height="394.622" comparative="true" isee:comparative_override_thickness="3" type="time_series" show_grid="true" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="11" num_y_grid_lines="6" num_x_labels="11" num_y_labels="6" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
 						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
 							<entity name="Worker_Savings[1]"/>
 						</plot>
 					</graph>
 				</stacked_container>
-				<stacked_container uid="473" x="2027.81" y="3039.89" width="545.215" height="394.622">
+				<stacked_container uid="473" x="764.08" y="3477.57" width="545.215" height="394.622">
 					<graph font_size="18pt" axis_title_font_size="14pt" axis_label_font_size="12pt" width="545.215" height="394.622" comparative="true" isee:comparative_override_thickness="3" type="time_series" show_grid="true" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="11" num_y_grid_lines="6" num_x_labels="11" num_y_labels="6" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
 						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
 							<entity name="wage_tax[1]"/>
@@ -5493,11 +6029,11 @@ Portion of insurance premiums that are costs paid to workers eventually</doc>
 				<text_box uid="537" x="4083.86" y="147.535" width="465.161" height="58">Lognormal
 
 income shape s(t) = s_1980 * rel_innovation^S1 * rel_unempl^S2</text_box>
-				<aux x="4034.74" y="475.144" name="s 1980"/>
+				<aux x="4359.3" y="464.152" name="s 1980"/>
 				<aux x="4283.46" y="451.037" name="income shape"/>
 				<aux x="4034.74" y="427.234" name="S1"/>
 				<aux x="4034.74" y="375.404" name="S2"/>
-				<connector uid="538" angle="5.53617">
+				<connector uid="538" angle="170.189">
 					<from>s_1980</from>
 					<to>income_shape</to>
 				</connector>
@@ -5513,7 +6049,7 @@ income shape s(t) = s_1980 * rel_innovation^S1 * rel_unempl^S2</text_box>
 					<from>relative_unemployment</from>
 					<to>income_shape</to>
 				</connector>
-				<aux x="4148.08" y="590.414" name="lognorm wage rate by percentile"/>
+				<aux x="4148.08" y="590.414" name="total per capita income"/>
 				<aux x="3901.83" y="538.644" name="Gini"/>
 				<connector uid="543" angle="192.929">
 					<from>income_shape</from>
@@ -5521,19 +6057,19 @@ income shape s(t) = s_1980 * rel_innovation^S1 * rel_unempl^S2</text_box>
 				</connector>
 				<connector uid="544" angle="248.369">
 					<from>income_shape</from>
-					<to>lognorm_wage_rate_by_percentile</to>
+					<to>total_per_capita_income</to>
 				</connector>
-				<connector uid="545" angle="22.7368">
+				<connector uid="545" angle="184.288">
 					<from>percentile_fraction</from>
-					<to>lognorm_wage_rate_by_percentile</to>
+					<to>total_per_capita_income</to>
 				</connector>
-				<connector uid="546" angle="190.22">
+				<connector uid="546" angle="154.704">
 					<from>&quot;per_capita_total_income_in_2021c$&quot;</from>
-					<to>lognorm_wage_rate_by_percentile</to>
+					<to>total_per_capita_income</to>
 				</connector>
 				<aux x="4312.45" y="326.682" name="relative unemployment"/>
-				<aux x="3995.94" y="624.324" name="percentile fraction"/>
-				<aux x="4301.46" y="562.754" name="per capita total income\nin 2021c$"/>
+				<aux x="4377.64" y="614.07" name="percentile fraction"/>
+				<aux x="4327.94" y="675.418" name="per capita total income\nin 2021c$"/>
 				<text_box text_align="center" vertical_text_align="center" font_size="24pt" uid="547" x="4058.94" y="94.4202" width="260" height="58">Income Distribution</text_box>
 				<connector uid="548" angle="316.116">
 					<from>
@@ -5546,26 +6082,551 @@ income shape s(t) = s_1980 * rel_innovation^S1 * rel_unempl^S2</text_box>
 					<from>unemployment_rate</from>
 					<to>relative_unemployment</to>
 				</connector>
-				<aux x="4408.31" y="635.129" name="unit bc$/Mp to c$/p"/>
-				<aux font_style="italic" font_weight="bold" x="4408.31" y="580.754" name="Population"/>
-				<connector uid="551" angle="193.091">
+				<aux x="4327.94" y="727.038" name="unit bc$/Mp to c$/p"/>
+				<aux font_style="italic" font_weight="bold" x="4404.9" y="732.248" name="Population"/>
+				<connector uid="551" angle="34.2807">
 					<from>
 						<alias uid="552"/>
 					</from>
 					<to>&quot;per_capita_total_income_in_2021c$&quot;</to>
 				</connector>
-				<connector uid="553" angle="162.683">
+				<connector uid="553" angle="143.557">
 					<from>Population</from>
 					<to>&quot;per_capita_total_income_in_2021c$&quot;</to>
 				</connector>
-				<connector uid="554" angle="162.239">
+				<connector uid="554" angle="106.351">
 					<from>&quot;unit_bc$/Mp_to_c$/p&quot;</from>
 					<to>&quot;per_capita_total_income_in_2021c$&quot;</to>
 				</connector>
-				<aux x="3946.04" y="693.418" name="highest percentile evaluated"/>
-				<connector uid="556" angle="79.1697">
+				<aux x="4359.64" y="563.843" name="highest percentile evaluated"/>
+				<connector uid="556" angle="314.723">
 					<from>highest_percentile_evaluated</from>
 					<to>percentile_fraction</to>
+				</connector>
+				<aux font_style="italic" font_weight="bold" x="4531.29" y="291.457" name="female population\nliteracy percentage"/>
+				<aux font_style="italic" font_weight="bold" x="4683.46" y="291.457" name="debt to\nGDP ratio"/>
+				<aux font_style="italic" font_weight="bold" x="4822.74" y="297.004" name="Inflation Rate as Percent"/>
+				<aux font_style="italic" font_weight="bold" x="4941.89" y="309.457" name="climate adjusted\nfailure rate"/>
+				<aux font_style="italic" font_weight="bold" x="5081.43" y="296.891" name="CB investments policy stance"/>
+				<text_box uid="558" x="5009.87" y="245.953" width="143.117" height="24.5117">as business cycle proxy?:</text_box>
+				<aux x="4531.29" y="375.404" name="relative female\nliteracy"/>
+				<aux x="4679.21" y="381.961" name="relative debt\nto GDP ratio"/>
+				<aux x="4804.74" y="388.852" name="relative inflation"/>
+				<aux x="4929.3" y="399.961" name="relative climate related\nfailure rate of loans"/>
+				<aux x="5077.26" y="411.895" name="relative business\ncycles"/>
+				<connector uid="559" angle="274.122">
+					<from>female_population_literacy_percentage</from>
+					<to>relative_female_literacy</to>
+				</connector>
+				<connector uid="560" angle="279.612">
+					<from>debt_to_GDP_ratio</from>
+					<to>relative_debt_to_GDP_ratio</to>
+				</connector>
+				<connector uid="561" angle="257.669">
+					<from>Inflation_Rate_as_Percent</from>
+					<to>relative_inflation</to>
+				</connector>
+				<connector uid="562" angle="261.681">
+					<from>climate_adjusted_failure_rate</from>
+					<to>relative_climate_related_failure_rate_of_loans</to>
+				</connector>
+				<connector uid="563" angle="280.059">
+					<from>CB_investments_policy_stance</from>
+					<to>relative_business_cycles</to>
+				</connector>
+				<aux x="4584.84" y="381.961" name="S3"/>
+				<aux x="4730.11" y="381.961" name="S4"/>
+				<aux x="4851.27" y="393.404" name="S5"/>
+				<aux x="4994.75" y="399.961" name="S6"/>
+				<aux x="5133.87" y="411.895" name="S7"/>
+				<aux x="4833.27" y="541.652" name="sophisticated\nincome shape"/>
+				<connector uid="564" angle="202.362">
+					<from>S7</from>
+					<to>sophisticated_income_shape</to>
+				</connector>
+				<connector uid="565" angle="203.013">
+					<from>relative_business_cycles</from>
+					<to>sophisticated_income_shape</to>
+				</connector>
+				<connector uid="566" angle="214.135">
+					<from>S6</from>
+					<to>sophisticated_income_shape</to>
+				</connector>
+				<connector uid="567" angle="268.721">
+					<from>relative_climate_related_failure_rate_of_loans</from>
+					<to>sophisticated_income_shape</to>
+				</connector>
+				<connector uid="568" angle="275.268">
+					<from>S5</from>
+					<to>sophisticated_income_shape</to>
+				</connector>
+				<connector uid="569" angle="268.426">
+					<from>relative_inflation</from>
+					<to>sophisticated_income_shape</to>
+				</connector>
+				<connector uid="570" angle="285.978">
+					<from>S4</from>
+					<to>sophisticated_income_shape</to>
+				</connector>
+				<connector uid="571" angle="296.034">
+					<from>relative_debt_to_GDP_ratio</from>
+					<to>sophisticated_income_shape</to>
+				</connector>
+				<connector uid="572" angle="299.597">
+					<from>S3</from>
+					<to>sophisticated_income_shape</to>
+				</connector>
+				<connector uid="573" angle="321.161">
+					<from>relative_female_literacy</from>
+					<to>sophisticated_income_shape</to>
+				</connector>
+				<connector uid="574" angle="295.429">
+					<from>relative_unemployment</from>
+					<to>sophisticated_income_shape</to>
+				</connector>
+				<connector uid="575" angle="304.281">
+					<from>
+						<alias uid="549"/>
+					</from>
+					<to>sophisticated_income_shape</to>
+				</connector>
+				<aux x="4523.62" y="496.313" name="S1 soph"/>
+				<aux x="4574.78" y="469.037" name="S2 soph"/>
+				<connector uid="576" angle="333.155">
+					<from>S1_soph</from>
+					<to>sophisticated_income_shape</to>
+				</connector>
+				<connector uid="577" angle="327.349">
+					<from>S2_soph</from>
+					<to>sophisticated_income_shape</to>
+				</connector>
+				<connector uid="578" angle="328.771">
+					<from>s_1980</from>
+					<to>sophisticated_income_shape</to>
+				</connector>
+				<aux x="4822.74" y="650.615" name="income by percentile"/>
+				<connector uid="579" angle="245.774">
+					<from>sophisticated_income_shape</from>
+					<to>income_by_percentile</to>
+				</connector>
+				<connector uid="580" angle="24.1422">
+					<from>percentile_fraction</from>
+					<to>income_by_percentile</to>
+				</connector>
+				<connector uid="581" angle="328.912">
+					<from>&quot;per_capita_total_income_in_2021c$&quot;</from>
+					<to>income_by_percentile</to>
+				</connector>
+				<stock label_side="center" x="2609.25" y="2237.21" width="102.5" height="183.5" name="Household\nSavings"/>
+				<flow x="2924.08" y="2163.93" name="wages 1">
+					<pts>
+						<pt x="3190.31" y="2450.94"/>
+						<pt x="3190.31" y="2163.93"/>
+						<pt x="2657.86" y="2163.93"/>
+						<pt x="2657.86" y="2237.21"/>
+					</pts>
+				</flow>
+				<flow label_side="bottom" x="2556.13" y="2269.79" name="worker savings\ninterest 1">
+					<pts>
+						<pt x="2491" y="2269.79"/>
+						<pt x="2609.25" y="2269.79"/>
+					</pts>
+				</flow>
+				<flow x="2764.38" y="2334.79" name="wage tax 1">
+					<pts>
+						<pt x="2711.75" y="2334.79"/>
+						<pt x="2841" y="2334.79"/>
+					</pts>
+				</flow>
+				<connector uid="583" angle="115.262">
+					<from>Household_Savings</from>
+					<to>worker_savings_interest_1</to>
+				</connector>
+				<flow label_side="top" x="2556.99" y="2402.44" name="transfers 1">
+					<pts>
+						<pt x="2504.72" y="2402.44"/>
+						<pt x="2609.25" y="2402.44"/>
+					</pts>
+				</flow>
+				<connector uid="585" angle="319.643">
+					<from>
+						<alias uid="586"/>
+					</from>
+					<to>worker_savings_interest_1</to>
+				</connector>
+				<aux font_style="italic" font_weight="bold" x="3883.32" y="661.592" name="Population 2"/>
+				<aux color="#F5424C" font_color="#F5424C" x="1999.54" y="2918.71" name="relative capital to labour income"/>
+				<aux background="#FF1E16" x="2188.53" y="2918.71" name="total income shares"/>
+				<aux font_style="italic" font_weight="bold" x="2244.98" y="2097.9" name="annual\naggregate wages 1"/>
+				<connector uid="591" angle="64.1564">
+					<from>annual_aggregate_wages_1</from>
+					<to>wages_1</to>
+				</connector>
+				<connector uid="595" angle="251.932">
+					<from>wages_1</from>
+					<to>wage_tax_1</to>
+				</connector>
+				<connector uid="596" angle="290.098">
+					<from>actual_wage_tax_rate</from>
+					<to>wage_tax_1</to>
+				</connector>
+				<connector uid="597" angle="319.007">
+					<from>
+						<alias uid="598"/>
+					</from>
+					<to>transfers_1</to>
+				</connector>
+				<text_box uid="600" x="2510.81" y="2518.93" width="112.485" height="31.7793">adjust later who gets how many transfers</text_box>
+				<text_box uid="601" x="2465.2" y="2089.22" width="260" height="58">take these from Bella&apos;s data</text_box>
+				<aux x="2858.85" y="2717.96" name="Total amount in\nhousehold savings"/>
+				<connector uid="605" angle="273.744">
+					<from>Household_Savings</from>
+					<to>Total_amount_in_household_savings</to>
+				</connector>
+				<aux x="2345.41" y="2028.35" name="total wages"/>
+				<connector uid="607" angle="108.711">
+					<from>wages_1</from>
+					<to>total_wages</to>
+				</connector>
+				<aux x="2604.41" y="2601.35" name="total transfers"/>
+				<connector uid="608" angle="276.419">
+					<from>transfers_1</from>
+					<to>total_transfers</to>
+				</connector>
+				<aux background="#FF2E44" x="2386.61" y="2924.29" name="government transfer shares"/>
+				<connector uid="609" angle="45.1011">
+					<from>government_transfer_shares</from>
+					<to>transfers_1</to>
+				</connector>
+				<flow label_side="right" label_angle="45" x="2901.85" y="2461.61" name="household consumption">
+					<pts>
+						<pt x="2679.82" y="2420.71"/>
+						<pt x="2679.82" y="2461.61"/>
+						<pt x="3135.88" y="2461.61"/>
+					</pts>
+				</flow>
+				<flow label_side="bottom" x="3014.15" y="2154.35" name="non bank profits 1">
+					<pts>
+						<pt x="3329.97" y="2450.94"/>
+						<pt x="3329.97" y="2154.35"/>
+						<pt x="2698.33" y="2154.35"/>
+						<pt x="2698.33" y="2237.21"/>
+					</pts>
+				</flow>
+				<flow label_side="bottom" x="2787.36" y="2261.9" name="bank profits 1">
+					<pts>
+						<pt x="2862.97" y="2261.9"/>
+						<pt x="2711.75" y="2261.9"/>
+					</pts>
+				</flow>
+				<flow label_side="left" label_angle="225" x="2555.35" y="2187.72" name="profit tax 1">
+					<pts>
+						<pt x="2651.71" y="2237.21"/>
+						<pt x="2651.71" y="2187.72"/>
+						<pt x="2434.99" y="2187.72"/>
+					</pts>
+				</flow>
+				<flow label_side="top" x="2898.19" y="2521.64" name="rent 4">
+					<pts>
+						<pt x="3135.88" y="2521.64"/>
+						<pt x="2660.5" y="2521.64"/>
+						<pt x="2660.5" y="2420.71"/>
+					</pts>
+				</flow>
+				<flow label_side="left" label_angle="135" x="2437.75" y="2300.21" name="rent tax 1">
+					<pts>
+						<pt x="2609.25" y="2300.21"/>
+						<pt x="2242.25" y="2300.21"/>
+					</pts>
+				</flow>
+				<flow x="2562.71" y="2326.62" name="wealth tax 1">
+					<pts>
+						<pt x="2609.25" y="2326.62"/>
+						<pt x="2492.17" y="2326.62"/>
+					</pts>
+				</flow>
+				<flow color="black" background="#00F900" font_color="black" x="2667.77" y="2570.76" name="insurance taxation 1">
+					<pts>
+						<pt x="2667.77" y="2420.71"/>
+						<pt x="2667.77" y="2741.81"/>
+					</pts>
+				</flow>
+				<connector uid="612" angle="305.084">
+					<from>
+						<alias uid="613"/>
+					</from>
+					<to>non_bank_profits_1</to>
+				</connector>
+				<connector uid="614" angle="129.895">
+					<from>
+						<alias uid="611"/>
+					</from>
+					<to>non_bank_profits_1</to>
+				</connector>
+				<aux x="1136.56" y="1576.08" name="total capital income"/>
+				<connector uid="616" angle="235.692">
+					<from>non_bank_profits</from>
+					<to>total_capital_income</to>
+				</connector>
+				<connector uid="617" angle="241.153">
+					<from>bank_profits</from>
+					<to>total_capital_income</to>
+				</connector>
+				<connector uid="618" angle="180.694">
+					<from>rent</from>
+					<to>total_capital_income</to>
+				</connector>
+				<connector uid="619" angle="161.176">
+					<from>worker_savings_interest</from>
+					<to>total_capital_income</to>
+				</connector>
+				<connector uid="620" angle="247.187">
+					<from>owner_savings_interest</from>
+					<to>total_capital_income</to>
+				</connector>
+				<aux x="3011.42" y="2210.21" name="total non bank profits"/>
+				<connector uid="622" angle="267.202">
+					<from>non_bank_profits_1</from>
+					<to>total_non_bank_profits</to>
+				</connector>
+				<connector uid="623" angle="61.1604">
+					<from>total_income_shares</from>
+					<to>household_consumption</to>
+				</connector>
+				<connector uid="626" angle="344.457">
+					<from>bank_profit_payment_1</from>
+					<to>bank_profits_1</to>
+				</connector>
+				<connector uid="629" angle="341.669">
+					<from>rent_3</from>
+					<to>rent_4</to>
+				</connector>
+				<connector uid="630" angle="29.3535">
+					<from>actual_owner_consumption</from>
+					<to>household_consumption</to>
+				</connector>
+				<connector uid="631" angle="27.7622">
+					<from>Actual_people_retreat_cost_from_SLR</from>
+					<to>household_consumption</to>
+				</connector>
+				<connector uid="632" angle="179.857">
+					<from>Household_Savings</from>
+					<to>wealth_tax_1</to>
+				</connector>
+				<connector uid="633" angle="179.317">
+					<from>rent_4</from>
+					<to>rent_tax_1</to>
+				</connector>
+				<connector uid="634" angle="353.986">
+					<from>actual_rent_tax_rate</from>
+					<to>rent_tax_1</to>
+				</connector>
+				<connector uid="635" angle="3.1909">
+					<from>actual_wealth_tax_rate</from>
+					<to>wealth_tax_1</to>
+				</connector>
+				<connector uid="636" angle="209.16">
+					<from>non_bank_profits_1</from>
+					<to>profit_tax_1</to>
+				</connector>
+				<connector uid="637" angle="187.269">
+					<from>bank_profits_1</from>
+					<to>profit_tax_1</to>
+				</connector>
+				<connector uid="638" angle="355.623">
+					<from>actual_profit_tax_rate</from>
+					<to>profit_tax_1</to>
+				</connector>
+				<connector uid="639" angle="263.647">
+					<from>Household_Savings</from>
+					<to>insurance_taxation_1</to>
+				</connector>
+				<connector uid="640" angle="355.6">
+					<from>fraction_of_default_covered_by_government_insurance</from>
+					<to>insurance_taxation_1</to>
+				</connector>
+				<connector uid="641" angle="347.678">
+					<from>government_insurance_taxation_rate_1</from>
+					<to>insurance_taxation_1</to>
+				</connector>
+				<aux x="1582.21" y="1962.5" name="total savings"/>
+				<connector uid="642" angle="310.268">
+					<from>owner_savings</from>
+					<to>total_savings</to>
+				</connector>
+				<connector uid="643" angle="224.501">
+					<from>Worker_Savings</from>
+					<to>total_savings</to>
+				</connector>
+				<aux x="1999.54" y="2485.92" name="labour\nincome distribution"/>
+				<connector uid="645" angle="138.589">
+					<from>total_income_shares</from>
+					<to>labour_income_distribution</to>
+				</connector>
+				<connector uid="646" angle="238.645">
+					<from>
+						<alias uid="594"/>
+					</from>
+					<to>labour_income_distribution</to>
+				</connector>
+				<aux x="2032.43" y="2601.35" name="diagnostic labour\nincome distribution sum"/>
+				<connector uid="647" angle="347.366">
+					<from>labour_income_distribution</from>
+					<to>diagnostic_labour_income_distribution_sum</to>
+				</connector>
+				<aux x="3237.8" y="2266.7" name="capital\nincome distribution"/>
+				<connector uid="648" angle="56.8564">
+					<from>total_income_shares</from>
+					<to>capital_income_distribution</to>
+				</connector>
+				<connector uid="649" angle="355.518">
+					<from>
+						<alias uid="594"/>
+					</from>
+					<to>capital_income_distribution</to>
+				</connector>
+				<aux x="3344.48" y="2318.21" name="diagnostic capital\nincome distribution sum"/>
+				<connector uid="650" angle="334.226">
+					<from>capital_income_distribution</from>
+					<to>diagnostic_capital_income_distribution_sum</to>
+				</connector>
+				<connector uid="651" angle="142.654">
+					<from>capital_income_distribution</from>
+					<to>non_bank_profits_1</to>
+				</connector>
+				<connector uid="652" angle="51.4648">
+					<from>labour_income_distribution</from>
+					<to>wages_1</to>
+				</connector>
+				<connector uid="653" angle="247.699">
+					<from>capital_income_distribution</from>
+					<to>rent_4</to>
+				</connector>
+				<connector uid="654" angle="162.128">
+					<from>capital_income_distribution</from>
+					<to>bank_profits_1</to>
+				</connector>
+				<stock label_side="center" x="3135.88" y="2450.94" width="393.288" height="141.411" name="Firms\nChecking\nAccounts 1"/>
+				<flow label_side="top" x="3225.46" y="2761.3" name="firms paying\ninterest 1">
+					<pts>
+						<pt x="3225.46" y="2592.35"/>
+						<pt x="3225.46" y="2939.24"/>
+					</pts>
+				</flow>
+				<flow label_side="left" x="3303.27" y="2324.29" name="government\nspending 1">
+					<pts>
+						<pt x="3303.27" y="2197.63"/>
+						<pt x="3303.27" y="2450.94"/>
+					</pts>
+				</flow>
+				<flow label_side="right" x="3356.8" y="2322.87" name="private investment 2">
+					<pts>
+						<pt x="3356.8" y="2194.79"/>
+						<pt x="3356.8" y="2450.94"/>
+					</pts>
+				</flow>
+				<flow label_side="top" x="3285.1" y="2756.55" name="firms taxes 1">
+					<pts>
+						<pt x="3285.1" y="2592.35"/>
+						<pt x="3285.1" y="2941.75"/>
+					</pts>
+				</flow>
+				<flow color="black" background="#00F900" font_color="black" label_side="top" x="3382.7" y="2762.59" name="Central Bank public\ninvestment 1">
+					<pts>
+						<pt x="3382.7" y="2932.82"/>
+						<pt x="3382.7" y="2592.35"/>
+					</pts>
+				</flow>
+				<flow x="3625.05" y="2505.18" name="private\ninsurance administration\nincome 1">
+					<pts>
+						<pt x="3720.93" y="2505.18"/>
+						<pt x="3529.16" y="2505.18"/>
+					</pts>
+				</flow>
+				<connector uid="655" angle="343.748">
+					<from>administrative_costs_of_providing_insurance</from>
+					<to>private_insurance_administration_income_1</to>
+				</connector>
+				<connector uid="656" angle="342.183">
+					<from>insurance_premiums</from>
+					<to>private_insurance_administration_income_1</to>
+				</connector>
+				<connector uid="657" angle="346.934">
+					<from>
+						<alias uid="536"/>
+					</from>
+					<to>private_insurance_administration_income_1</to>
+				</connector>
+				<connector uid="658" angle="339.289">
+					<from>private_investment_1</from>
+					<to>private_investment_2</to>
+				</connector>
+				<connector uid="659" angle="342.218">
+					<from>government_consumption</from>
+					<to>government_spending_1</to>
+				</connector>
+				<connector uid="660" angle="344.858">
+					<from>public_investment_1</from>
+					<to>government_spending_1</to>
+				</connector>
+				<connector uid="661" angle="339.121">
+					<from>sum_of_subsidies_spent</from>
+					<to>government_spending_1</to>
+				</connector>
+				<connector uid="662" angle="348.662">
+					<from>risky_bank_assets</from>
+					<to>firms_paying_interest_1</to>
+				</connector>
+				<connector uid="663" angle="349.949">
+					<from>risky_interest_1</from>
+					<to>firms_paying_interest_1</to>
+				</connector>
+				<connector uid="664" angle="347.927">
+					<from>safe_bank_assets</from>
+					<to>firms_paying_interest_1</to>
+				</connector>
+				<connector uid="665" angle="348.418">
+					<from>
+						<alias uid="586"/>
+					</from>
+					<to>firms_paying_interest_1</to>
+				</connector>
+				<connector uid="666" angle="345.241">
+					<from>exploratory_bank_assets</from>
+					<to>firms_paying_interest_1</to>
+				</connector>
+				<connector uid="667" angle="345.904">
+					<from>exploratory_interest</from>
+					<to>firms_paying_interest_1</to>
+				</connector>
+				<connector uid="668" angle="351.364">
+					<from>Central_Bank_interest_payment</from>
+					<to>firms_paying_interest_1</to>
+				</connector>
+				<connector uid="669" angle="345.934">
+					<from>sum_of_energy_taxes</from>
+					<to>firms_taxes_1</to>
+				</connector>
+				<connector uid="670" angle="341.149">
+					<from>central_bank_investment_1</from>
+					<to>Central_Bank_public_investment_1</to>
+				</connector>
+				<text_box uid="671" x="2632.85" y="2951.41" width="260" height="58">transfer payments, consumption and worker/labour income distributions have to be determined --&gt; all distributions need to add up to 1</text_box>
+				<text_box uid="672" x="2632.85" y="3046.62" width="260" height="58">model the consumption based on available savings in each income group, leave the current implementation for now</text_box>
+				<text_box uid="673" x="1928.89" y="3015.2" width="260" height="58">from Bella</text_box>
+				<text_box uid="674" x="2141.78" y="3009.41" width="260" height="58">from WID</text_box>
+				<text_box uid="675" x="2349.25" y="3015.2" width="260" height="58">policy to be set</text_box>
+				<text_box uid="676" x="1747.35" y="3018.96" width="120.854" height="58">have this as policies</text_box>
+				<connector uid="678" angle="37.4655">
+					<from>
+						<alias uid="603"/>
+					</from>
+					<to>household_consumption</to>
+				</connector>
+				<aux x="2973.52" y="2710.31" name="consumption tbd"/>
+				<connector uid="679" angle="276.347">
+					<from>household_consumption</from>
+					<to>consumption_tbd</to>
 				</connector>
 				<alias label_side="bottom" uid="8" x="3390.96" y="1872.37" width="18" height="18">
 					<of>time_to_reach_savings_goal</of>
@@ -5598,7 +6659,7 @@ income shape s(t) = s_1980 * rel_innovation^S1 * rel_unempl^S2</text_box>
 				<alias font_style="italic" label_side="top" uid="37" x="1454" y="767.201" width="20.1367" height="20.1367">
 					<of>owner_savings_interest</of>
 				</alias>
-				<alias color="blue" background="white" font_style="italic" label_side="bottom" uid="70" x="1465.2" y="2401.48" width="18" height="18">
+				<alias color="blue" background="white" font_style="italic" label_side="bottom" uid="70" x="201.47" y="2839.16" width="18" height="18">
 					<shape type="circle" radius="18"/>
 					<of>net_owner_income</of>
 				</alias>
@@ -5630,7 +6691,7 @@ income shape s(t) = s_1980 * rel_innovation^S1 * rel_unempl^S2</text_box>
 					<shape type="circle" radius="18"/>
 					<of>consumption_habits_adjustment_time</of>
 				</alias>
-				<alias font_style="italic" label_side="bottom" uid="79" x="1411.99" y="2563.13" width="18" height="18">
+				<alias font_style="italic" label_side="bottom" uid="79" x="148.26" y="3000.81" width="18" height="18">
 					<of>owner_consumption</of>
 				</alias>
 				<alias font_style="italic" uid="92" x="2475.06" y="1907.19" width="18" height="18">
@@ -5639,34 +6700,34 @@ income shape s(t) = s_1980 * rel_innovation^S1 * rel_unempl^S2</text_box>
 				<alias font_style="italic" label_side="right" uid="101" x="2565.5" y="1560.18" width="18" height="18">
 					<of>inflation_effect_on_consumption</of>
 				</alias>
-				<alias font_style="italic" label_side="left" uid="106" x="1659.7" y="2573.64" width="18" height="18">
+				<alias font_style="italic" label_side="left" uid="106" x="395.97" y="3011.32" width="18" height="18">
 					<of>owner_consumption</of>
 				</alias>
-				<alias font_style="italic" label_side="left" uid="108" x="1659.7" y="2601.64" width="18" height="18">
+				<alias font_style="italic" label_side="left" uid="108" x="395.97" y="3039.32" width="18" height="18">
 					<of>worker_consumption</of>
 				</alias>
-				<alias font_style="italic" label_side="left" uid="110" x="1659.7" y="2546.64" width="18" height="18">
+				<alias font_style="italic" label_side="left" uid="110" x="395.97" y="2984.32" width="18" height="18">
 					<of>private_investment</of>
 				</alias>
-				<alias font_style="italic" label_side="left" uid="112" x="1659.7" y="2516.64" width="18" height="18">
+				<alias font_style="italic" label_side="left" uid="112" x="395.97" y="2954.32" width="18" height="18">
 					<of>government_spending</of>
 				</alias>
-				<alias font_style="italic" label_side="right" uid="114" x="2191.12" y="2512.64" width="18" height="18">
+				<alias font_style="italic" label_side="right" uid="114" x="927.39" y="2950.32" width="18" height="18">
 					<of>non_bank_profits</of>
 				</alias>
-				<alias font_style="italic" label_side="right" uid="116" x="2191.12" y="2546.64" width="18" height="18">
+				<alias font_style="italic" label_side="right" uid="116" x="927.39" y="2984.32" width="18" height="18">
 					<of>wages</of>
 				</alias>
-				<alias font_style="italic" label_side="right" uid="120" x="2191.12" y="2623.64" width="18" height="18">
+				<alias font_style="italic" label_side="right" uid="120" x="927.39" y="3061.32" width="18" height="18">
 					<of>rent</of>
 				</alias>
-				<alias font_style="italic" label_side="right" uid="118" x="2191.12" y="2583.64" width="18" height="18">
+				<alias font_style="italic" label_side="right" uid="118" x="927.39" y="3021.32" width="18" height="18">
 					<of>firms_paying_interest</of>
 				</alias>
-				<alias font_style="italic" uid="126" x="1894.54" y="2445.72" width="18" height="18">
+				<alias font_style="italic" uid="126" x="630.81" y="2883.4" width="18" height="18">
 					<of>net_owner_income</of>
 				</alias>
-				<alias font_style="italic" uid="128" x="2009.54" y="2444.72" width="18" height="18">
+				<alias font_style="italic" uid="128" x="745.81" y="2882.4" width="18" height="18">
 					<of>net_worker_income</of>
 				</alias>
 				<alias color="blue" background="white" font_style="italic" uid="176" x="1487.12" y="443.533" width="18" height="18">
@@ -5765,8 +6826,34 @@ income shape s(t) = s_1980 * rel_innovation^S1 * rel_unempl^S2</text_box>
 				<alias font_style="italic" uid="549" x="4133.02" y="306.004" width="18" height="18">
 					<of>relative_productivity_growth</of>
 				</alias>
-				<alias font_style="italic" uid="552" x="4399.31" y="519.102" width="18" height="18">
+				<alias font_style="italic" uid="552" x="4235.57" y="723.248" width="18" height="18">
 					<of>&quot;gross_income_in_2021c$&quot;</of>
+				</alias>
+				<alias label_side="left" uid="586" x="2498.2" y="2219.21" width="18" height="18">
+					<of>average_private_debt_interest</of>
+				</alias>
+				<alias color="blue" background="white" font_style="italic" uid="594" x="2737.38" y="1979.87" width="18" height="18">
+					<shape type="circle" radius="18"/>
+					<of>relative_capital_to_labour_income</of>
+				</alias>
+				<alias font_style="italic" font_weight="bold" uid="598" x="2470.15" y="2325.79" width="18" height="18">
+					<of>government_transfers_1</of>
+				</alias>
+				<alias font_style="italic" uid="603" x="2374.25" y="2567.25" width="18" height="18">
+					<of>actual_worker_consumption</of>
+				</alias>
+				<alias font_style="italic" uid="611" x="3048.05" y="2037.35" width="75.554" height="75.9667">
+					<of>Firms_Checking_Accounts</of>
+				</alias>
+				<alias font_style="italic" uid="613" x="2967.74" y="2092.09" width="18" height="18">
+					<of>time_to_pay_out_profits</of>
+				</alias>
+				<alias color="blue" background="white" font_style="italic" uid="621" x="3265.03" y="2031.02" width="18" height="18">
+					<shape type="circle" radius="18"/>
+					<of>total_capital_income</of>
+				</alias>
+				<alias font_style="italic" uid="677" x="1813.01" y="2920.9" width="18" height="18">
+					<of>actual_wage_tax_policy</of>
 				</alias>
 			</view>
 		</views>
@@ -9352,7 +10439,7 @@ Higher elasticity → more nervous markets.</doc>
 				<range min="0.01" max="0.05"/>
 				<units>1/year</units>
 			</aux>
-			<aux name="climate adjusted\nfailure rate" ai_state="B">
+			<aux name="climate adjusted\nfailure rate" ai_state="B" access="output" isee:autocreated="true">
 				<doc>This is the current failure rate, given today’s climate conditions.
 “If loans were issued today, what would be the probability of failure under today’s climate stress?”</doc>
 				<dimensions>
@@ -11529,7 +12616,7 @@ average_private_debt_safe_interest</eqn>
 				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
 				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="768" page_height="588" isee:page_cols="7" isee:page_rows="9" isee:scroll_x="1222.5" isee:scroll_y="2557.5" zoom="120" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="770" page_height="559" isee:page_cols="7" isee:page_rows="10" isee:scroll_x="2091.67" isee:scroll_y="1876.67" zoom="120" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
 					<stock color="blue" background="white" font_color="blue" font_size="11pt" label_side="top">
 						<shape type="rectangle" width="45" height="35"/>
@@ -14591,7 +15678,7 @@ ELSE 0</eqn>
 				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
 				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="770" page_height="559" isee:page_cols="4" isee:page_rows="5" isee:scroll_x="87" isee:scroll_y="190" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="770" page_height="559" isee:page_cols="4" isee:page_rows="5" isee:scroll_x="2022" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
 					<stock color="blue" background="white" font_color="blue" font_size="11pt" label_side="top">
 						<shape type="rectangle" width="45" height="35"/>
@@ -15459,7 +16546,7 @@ ELSE 0</eqn>
 				<eqn>Government_Debt*average_government_debt_interest_rate</eqn>
 				<units>b$/year</units>
 			</aux>
-			<aux name="debt to\nGDP ratio" ai_state="B">
+			<aux name="debt to\nGDP ratio" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Calibrated Output}
 </doc>
 				<dimensions>
@@ -18117,7 +19204,7 @@ ELSE
 				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
 				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="770" page_height="559" isee:page_cols="9" isee:page_rows="7" isee:scroll_x="1310" isee:scroll_y="510.833" zoom="120" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="770" page_height="559" isee:page_cols="9" isee:page_rows="7" isee:scroll_x="2137.5" isee:scroll_y="767.5" zoom="80" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
 					<stock color="blue" background="white" font_color="blue" font_size="11pt" label_side="top">
 						<shape type="rectangle" width="45" height="35"/>
