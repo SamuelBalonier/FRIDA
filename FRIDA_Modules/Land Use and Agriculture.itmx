@@ -21,7 +21,7 @@
 		<dim name="CropImpactsCase" size="11"/>
 		<dim name="Run" size="1"/>
 	</dimensions>
-	<isee:prefs saved_runs="10" keep="false" show_module_prefix="true" live_update_on_drag="true" show_restore_buttons="false" layer="model" isee:design="Deluxe Prev-Next Blue Green Pastel" isee:design_custom="false" interface_secure_mode="true" interface_scale_ui="true" interface_max_page_width="10000" interface_max_page_height="10000" interface_min_page_width="0" interface_min_page_height="0" rifp="true">
+	<isee:prefs saved_runs="10" keep="false" show_module_prefix="true" live_update_on_drag="false" show_restore_buttons="false" layer="model" isee:design="Deluxe Prev-Next Blue Green Pastel" isee:design_custom="false" interface_secure_mode="true" interface_scale_ui="true" interface_max_page_width="10000" interface_max_page_height="10000" interface_min_page_width="0" interface_min_page_height="0" rifp="true">
 		<isee:tag_styles>
 			<isee:tag_style tag="Assumption"/>
 			<isee:tag_style tag="Calibrated Output"/>
@@ -586,10 +586,14 @@ This isn&apos;t in the uncertainty analysis b/c it needs to be integrated with t
 				<connect2 to="Crop.agricultural_water_withdrawal" from="Freshwater.agricultural_water_withdrawal"/>
 				<connect to="Land_Use_Forcing.agricultural_water_withdrawal" from="Freshwater.agricultural_water_withdrawal"/>
 				<connect2 to="Land_Use_Forcing.agricultural_water_withdrawal" from="Freshwater.agricultural_water_withdrawal"/>
+				<connect to="SDG_Indicators.available_water_supply" from="Freshwater.available_water_supply"/>
+				<connect2 to="SDG_Indicators.available_water_supply" from="Freshwater.available_water_supply"/>
 				<connect to="Crop.fraction_of_cropland_irrigated" from="Freshwater.fraction_of_cropland_irrigated"/>
 				<connect2 to="Crop.fraction_of_cropland_irrigated" from="Freshwater.fraction_of_cropland_irrigated"/>
 				<connect to="Biosphere_Indicators.total_water_withdrawal" from="Freshwater.total_water_withdrawal"/>
 				<connect2 to="Biosphere_Indicators.total_water_withdrawal" from="Freshwater.total_water_withdrawal"/>
+				<connect to="SDG_Indicators.total_water_withdrawal" from="Freshwater.total_water_withdrawal"/>
+				<connect2 to="SDG_Indicators.total_water_withdrawal" from="Freshwater.total_water_withdrawal"/>
 				<connect to="Sea_Level.total_groundwater_anomaly" from="Freshwater.total_groundwater_anomaly"/>
 				<connect2 to="Sea_Level.total_groundwater_anomaly" from="Freshwater.total_groundwater_anomaly"/>
 				<connect to="Freshwater.Cropland" from="Land_Use.Cropland"/>
@@ -674,6 +678,8 @@ This isn&apos;t in the uncertainty analysis b/c it needs to be integrated with t
 				<connect2 to="Land_Use.initial_crop_yield" from="Crop.initial_crop_yield"/>
 				<connect to="Inflation.irrigation_water_used_per_unit_of_crop_production" from="Crop.irrigation_water_used_per_unit_of_crop_production"/>
 				<connect2 to="Inflation.irrigation_water_used_per_unit_of_crop_production" from="Crop.irrigation_water_used_per_unit_of_crop_production"/>
+				<connect to="SDG_Indicators.rel_change_in_crop_productivity_from_temperature" from="Crop.rel_change_in_crop_productivity_from_temperature"/>
+				<connect2 to="SDG_Indicators.rel_change_in_crop_productivity_from_temperature" from="Crop.rel_change_in_crop_productivity_from_temperature"/>
 				<connect to="Freshwater.Residue_coverage" from="Crop.Residue_coverage"/>
 				<connect2 to="Freshwater.Residue_coverage" from="Crop.Residue_coverage"/>
 				<connect to="Cropland_Carbon_Balance.UNIT_GtC_per_PCal_1" from="Crop.UNIT_GtC_per_PCal_crop"/>
@@ -3488,7 +3494,7 @@ Multimodel fit based on data from Franke et al. 2020</doc>
 				<eqn>crop_prod_linear_temp_effect[selected_crops_damages_case]*Absolute_Surface_Temperature</eqn>
 				<units>pct</units>
 			</aux>
-			<aux name="rel change in crop productivity\nfrom temperature" ai_state="B">
+			<aux name="rel change in crop productivity\nfrom temperature" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -5381,7 +5387,7 @@ harvest_index_for_food_crops * (1 - Fraction_of_crop_production_for_energy - Fra
 				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
 				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="768" page_height="588" isee:page_cols="5" isee:page_rows="6" isee:scroll_x="1047.5" isee:scroll_y="799.167" zoom="120" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="770" page_height="559" isee:page_cols="5" isee:page_rows="6" isee:scroll_x="822" isee:scroll_y="1630" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
 					<stock color="blue" background="white" font_color="blue" font_size="11pt" label_side="top">
 						<shape type="rectangle" width="45" height="35"/>
@@ -5549,7 +5555,7 @@ harvest_index_for_food_crops * (1 - Fraction_of_crop_production_for_energy - Fra
 					<from>Atmospheric_CO2_Concentration_1</from>
 					<to>rel_change_in_crop_productivity_from_CO2</to>
 				</connector>
-				<aux x="1264.14" y="2093.71" name="crop prod linear temp effect"/>
+				<aux x="1198.64" y="2104.14" name="crop prod linear temp effect"/>
 				<aux x="1412" y="2093.71" name="crop prod squared temp effect"/>
 				<connector uid="87" angle="82.8137">
 					<from>crop_prod_squared_temp_effect</from>
@@ -5560,26 +5566,26 @@ harvest_index_for_food_crops * (1 - Fraction_of_crop_production_for_energy - Fra
 					<from>crop_prod_linear_CO2_effect</from>
 					<to>rel_change_in_crop_productivity_from_CO2</to>
 				</connector>
-				<aux x="1264.14" y="2036.57" name="rel change in crop productivity\nfrom temperature linear"/>
-				<connector uid="86" angle="90.2339">
+				<aux x="1216.64" y="2036.57" name="rel change in crop productivity\nfrom temperature linear"/>
+				<connector uid="86" angle="75.0834">
 					<from>crop_prod_linear_temp_effect</from>
 					<to>rel_change_in_crop_productivity_from_temperature_linear</to>
 				</connector>
-				<connector uid="82" angle="124.753">
+				<connector uid="82" angle="139.856">
 					<from>Absolute_Surface_Temperature</from>
 					<to>rel_change_in_crop_productivity_from_temperature_linear</to>
 				</connector>
-				<aux x="1331.14" y="1970.43" name="rel change in crop productivity\nfrom temperature"/>
-				<connector uid="93" angle="44.6299">
+				<aux x="1324.68" y="1937.17" name="rel change in crop productivity\nfrom temperature"/>
+				<connector uid="93" angle="42.6125">
 					<from>rel_change_in_crop_productivity_from_temperature_linear</from>
 					<to>rel_change_in_crop_productivity_from_temperature</to>
 				</connector>
-				<connector uid="94" angle="140.718">
+				<connector uid="94" angle="131.298">
 					<from>rel_change_in_crop_productivity_from_temperature_squared</from>
 					<to>rel_change_in_crop_productivity_from_temperature</to>
 				</connector>
 				<aux x="1509.14" y="1909.14" name="rel change in crop productivity from climate"/>
-				<connector uid="95" angle="39.096">
+				<connector uid="95" angle="28.7373">
 					<from>rel_change_in_crop_productivity_from_temperature</from>
 					<to>rel_change_in_crop_productivity_from_climate</to>
 				</connector>
@@ -5788,20 +5794,20 @@ harvest_index_for_food_crops * (1 - Fraction_of_crop_production_for_energy - Fra
 					<from>Total_average_harvest_index</from>
 					<to>crop_residue_production</to>
 				</connector>
-				<aux font_style="italic" font_weight="bold" x="1491.14" y="1988.43" name="selected crops\ndamages case"/>
-				<connector uid="204" angle="358.869">
+				<aux font_style="italic" font_weight="bold" x="1509.14" y="1992.31" name="selected crops\ndamages case"/>
+				<connector uid="204" angle="358.224">
 					<from>selected_crops_damages_case</from>
 					<to>rel_change_in_crop_productivity_from_CO2</to>
 				</connector>
-				<connector uid="205" angle="194.092">
+				<connector uid="205" angle="187.278">
 					<from>selected_crops_damages_case</from>
 					<to>rel_change_in_crop_productivity_from_temperature_squared</to>
 				</connector>
-				<connector uid="206" angle="181.758">
+				<connector uid="206" angle="178.39">
 					<from>selected_crops_damages_case</from>
 					<to>rel_change_in_crop_productivity_from_temperature_linear</to>
 				</connector>
-				<connector uid="207" angle="64.6192">
+				<connector uid="207" angle="77.4094">
 					<from>selected_crops_damages_case</from>
 					<to>rel_change_in_crop_productivity_from_climate</to>
 				</connector>
@@ -6188,7 +6194,7 @@ ELSE average_yearly_demand_per_capita</eqn>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>PCal/Mp/Year</units>
 			</aux>
-			<aux name="start year" access="input">
+			<aux name="start year" ai_state="B" access="input">
 				<eqn>2024</eqn>
 				<units>Year</units>
 			</aux>
@@ -9417,11 +9423,11 @@ ELSE
 Surface_Temperature_Anomaly_relative_to_1750*STA_maximum_aboveground_biomass_per_area_parameter[selected_climate_case]</eqn>
 				<units>1</units>
 			</aux>
-			<aux name="today 1" access="input">
+			<aux name="today 1" ai_state="B" access="input">
 				<eqn>2025</eqn>
 				<units>year</units>
 			</aux>
-			<aux name="switch land carbon\nimpact 1" access="input">
+			<aux name="switch land carbon\nimpact 1" ai_state="B" access="input">
 				<eqn>1</eqn>
 				<units>dmnl</units>
 			</aux>
@@ -11126,7 +11132,7 @@ Neeed to look up </doc>
 	</model>
 	<model name="Freshwater">
 		<variables>
-			<stock name="available\nwater supply" ai_state="B">
+			<stock name="available\nwater supply" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Calibrated Output}
 From Billy and Lan:
 This is water that can be used by humans for ag (irrigation), domestic, industry
@@ -11684,7 +11690,7 @@ ELSE
 				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
 				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="808" page_height="561" isee:page_cols="2" isee:page_rows="3" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="770" page_height="559" isee:page_cols="2" isee:page_rows="3" isee:scroll_x="100" isee:scroll_y="221" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
 					<stock color="blue" background="white" font_color="blue" font_size="11pt" label_side="top">
 						<shape type="rectangle" width="45" height="35"/>
