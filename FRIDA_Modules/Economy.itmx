@@ -39,7 +39,7 @@
 		</dim>
 		<dim name="Run" size="1"/>
 	</dimensions>
-	<isee:prefs saved_runs="10" keep="false" show_module_prefix="true" live_update_on_drag="false" show_restore_buttons="false" layer="model" isee:design="Deluxe Prev-Next Blue Green Pastel" isee:design_custom="false" interface_secure_mode="true" interface_scale_ui="true" interface_max_page_width="10000" interface_max_page_height="10000" interface_min_page_width="0" interface_min_page_height="0" rifp="true">
+	<isee:prefs saved_runs="10" keep="false" show_module_prefix="true" live_update_on_drag="true" show_restore_buttons="false" layer="model" isee:design="Deluxe Prev-Next Blue Green Pastel" isee:design_custom="false" interface_secure_mode="true" interface_scale_ui="true" interface_max_page_width="10000" interface_max_page_height="10000" interface_min_page_width="0" interface_min_page_height="0" rifp="true">
 		<isee:tag_styles>
 			<isee:tag_style tag="Assumption"/>
 			<isee:tag_style tag="Calibrated Output"/>
@@ -306,6 +306,8 @@
 				<connect2 to='Government."Real_GDP_in_2021c$"' from='GDP."Real_GDP_in_2021c$"'/>
 				<connect to='Inflation."Real_GDP_in_2021c$_1"' from='GDP."Real_GDP_in_2021c$"'/>
 				<connect2 to='Inflation."Real_GDP_in_2021c$_1"' from='GDP."Real_GDP_in_2021c$"'/>
+				<connect to='SDG_Indicators."Real_GDP_in_2021c$"' from='GDP."Real_GDP_in_2021c$"'/>
+				<connect2 to='SDG_Indicators."Real_GDP_in_2021c$"' from='GDP."Real_GDP_in_2021c$"'/>
 				<connect to='SDG_Indicators."Real_GDP_in_2021c$_1"' from='GDP."Real_GDP_in_2021c$"'/>
 				<connect2 to='SDG_Indicators."Real_GDP_in_2021c$_1"' from='GDP."Real_GDP_in_2021c$"'/>
 				<connect to='SDG_Indicators."Real_GDP_in_2021c$_2"' from='GDP."Real_GDP_in_2021c$"'/>
@@ -452,6 +454,8 @@
 				<connect2 to="Wind_energy.ratio_of_fulfilled_subsidy_requests_to_unfulfilled_subsidy_requests_for_investments_into_Wind_energy" from="Government.ratio_of_fulfilled_subsidy_requests_to_unfulfilled_subsidy_requests_for_investments_into_Wind_energy"/>
 				<connect to="Fossil_energy_coal.ratio_of_fulfilled_subsidy_requests_to_unfulfilled_subsidy_requests_for_investments_into_coal_extraction" from="Government.ratio_of_fulfilled_subsidy_requests_to_unfulfilled_subsidy_requests_for_investments_into_coal_extraction"/>
 				<connect2 to="Fossil_energy_coal.ratio_of_fulfilled_subsidy_requests_to_unfulfilled_subsidy_requests_for_investments_into_coal_extraction" from="Government.ratio_of_fulfilled_subsidy_requests_to_unfulfilled_subsidy_requests_for_investments_into_coal_extraction"/>
+				<connect to='SDG_Indicators."real_total_public_tax_income_2021c$_1"' from='Government."real_total_public_tax_income_2021c$"'/>
+				<connect2 to='SDG_Indicators."real_total_public_tax_income_2021c$_1"' from='Government."real_total_public_tax_income_2021c$"'/>
 				<connect to="Central_Bank_Policies.safe_interest" from="Government.safe_interest"/>
 				<connect2 to="Central_Bank_Policies.safe_interest" from="Government.safe_interest"/>
 				<connect to="Finance.safe_interest" from="Government.safe_interest"/>
@@ -692,8 +696,8 @@
 				<connect2 to="Finance.firms_paying_interest" from="Circular_Flow.firms_paying_interest"/>
 				<connect to="SDG_Indicators.Gini_1" from="Circular_Flow.Gini"/>
 				<connect2 to="SDG_Indicators.Gini_1" from="Circular_Flow.Gini"/>
-				<connect to="SDG_Indicators.income_shape" from="Circular_Flow.income_shape"/>
-				<connect2 to="SDG_Indicators.income_shape" from="Circular_Flow.income_shape"/>
+				<connect to="SDG_Indicators.gross_worker_income" from="Circular_Flow.gross_worker_income"/>
+				<connect2 to="SDG_Indicators.gross_worker_income" from="Circular_Flow.gross_worker_income"/>
 				<connect to="SDG_Indicators.income_shape_1" from="Circular_Flow.income_shape"/>
 				<connect2 to="SDG_Indicators.income_shape_1" from="Circular_Flow.income_shape"/>
 				<connect to='Government."inflation_adjustment_b$_per_bc$_3"' from='Circular_Flow."inflation_adjustment_b$_per_bc$"'/>
@@ -732,6 +736,10 @@
 				<connect2 to="Government.rent_tax_1" from="Circular_Flow.rent_tax"/>
 				<connect to="Finance.risky_interest_1" from="Circular_Flow.risky_interest_1"/>
 				<connect2 to="Finance.risky_interest_1" from="Circular_Flow.risky_interest_1"/>
+				<connect to="SDG_Indicators.sophisticated_income_shape" from="Circular_Flow.sophisticated_income_shape"/>
+				<connect2 to="SDG_Indicators.sophisticated_income_shape" from="Circular_Flow.sophisticated_income_shape"/>
+				<connect to="SDG_Indicators.sophisticated_income_shape_1" from="Circular_Flow.sophisticated_income_shape"/>
+				<connect2 to="SDG_Indicators.sophisticated_income_shape_1" from="Circular_Flow.sophisticated_income_shape"/>
 				<connect to="Government.wage_tax_1" from="Circular_Flow.wage_tax"/>
 				<connect2 to="Government.wage_tax_1" from="Circular_Flow.wage_tax"/>
 				<connect to="Inflation.wages_1" from="Circular_Flow.wages"/>
@@ -1144,6 +1152,8 @@
 				<connect2 to="Employment.working_age_population_2" from="Demographics.working_age_population"/>
 			</module>
 			<module name="Inflation" isee:label="" ai_state="B">
+				<connect to="SDG_Indicators.cropland_inflation_contribution" from="Inflation.cropland_inflation_contribution"/>
+				<connect2 to="SDG_Indicators.cropland_inflation_contribution" from="Inflation.cropland_inflation_contribution"/>
 				<connect to='Employment."inflation_adjustment_$_per_c$"' from='Inflation."inflation_adjustment_$_per_c$"'/>
 				<connect2 to='Employment."inflation_adjustment_$_per_c$"' from='Inflation."inflation_adjustment_$_per_c$"'/>
 				<connect to='Circular_Flow."inflation_adjustment_b$_per_bc$"' from='Inflation."inflation_adjustment_b$_per_bc$"'/>
@@ -1437,7 +1447,7 @@
 				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
 				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="770" page_height="559" isee:page_cols="2" isee:page_rows="3" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="824" page_height="577" isee:page_cols="2" isee:page_rows="3" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
 					<stock color="blue" background="white" font_color="blue" font_size="12.51pt" label_side="top">
 						<shape type="rectangle" width="45" height="35"/>
@@ -3054,7 +3064,7 @@ ELSE wage_tax_rate[Run]</eqn>
 				<eqn>RAMP((wealth_taxation_rate)/time_to_implement_wealth_tax_policy, wealth_tax_policy_start_year, wealth_tax_policy_start_year+ time_to_implement_wealth_tax_policy)</eqn>
 				<units>1/year</units>
 			</aux>
-			<aux name="gross worker income" ai_state="B">
+			<aux name="gross worker income" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -3826,7 +3836,7 @@ Portion of insurance premiums that are costs paid to workers eventually</doc>
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>unemployment_rate[1]/INIT(unemployment_rate)</eqn>
+				<eqn>unemployment_rate/INIT(unemployment_rate)</eqn>
 				<units>dmnl</units>
 			</aux>
 			<aux name="percentile fraction" ai_state="G">
@@ -3997,11 +4007,11 @@ Portion of insurance premiums that are costs paid to workers eventually</doc>
 				<units>dmnl</units>
 			</aux>
 			<aux name="S3" ai_state="F">
-				<eqn>0</eqn>
+				<eqn>-0.288</eqn>
 				<units>dmnl</units>
 			</aux>
 			<aux name="S4" ai_state="F">
-				<eqn>0</eqn>
+				<eqn>-0.00319</eqn>
 				<units>dmnl</units>
 			</aux>
 			<aux name="S5" ai_state="F">
@@ -4009,18 +4019,18 @@ Portion of insurance premiums that are costs paid to workers eventually</doc>
 				<units>dmnl</units>
 			</aux>
 			<aux name="S6" ai_state="F">
-				<eqn>0</eqn>
+				<eqn>-0.155</eqn>
 				<units>dmnl</units>
 			</aux>
 			<aux name="S7" ai_state="F">
 				<eqn>0</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="sophisticated\nincome shape" ai_state="F">
+			<aux name="sophisticated\nincome shape" ai_state="F" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>0*s_1980*relative_productivity_growth^S1_soph*relative_unemployment^S2_soph*relative_female_literacy^S3*relative_debt_to_GDP_ratio^S4*relative_inflation^S5*relative_climate_related_failure_rate_of_loans^S6*relative_business_cycles^S7</eqn>
+				<eqn>s_1980*relative_productivity_growth^S1_soph*relative_unemployment^S2_soph*relative_female_literacy^S3*relative_debt_to_GDP_ratio^S4*relative_climate_related_failure_rate_of_loans^S6</eqn>
 				<units>dmnl</units>
 			</aux>
 			<aux name="S1 soph" ai_state="F">
@@ -4437,7 +4447,10 @@ ELSE 0</eqn>
 				<non_negative/>
 				<units>b$/year</units>
 			</flow>
-			<aux name="consumption tbd" ai_state="F"/>
+			<aux name="consumption tbd" ai_state="F">
+				<eqn>0*household_consumption[1,P2]</eqn>
+				<units>dmnl</units>
+			</aux>
 		</variables>
 		<views>
 			<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
@@ -4487,7 +4500,7 @@ ELSE 0</eqn>
 				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
 				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="770" page_height="559" isee:page_cols="7" isee:page_rows="9" isee:scroll_x="1681.25" isee:scroll_y="2158.75" zoom="80" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="824" page_height="577" isee:page_cols="7" isee:page_rows="9" isee:scroll_x="3698" isee:scroll_y="109" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
 					<stock color="blue" background="white" font_color="blue" font_size="11pt" label_side="top">
 						<shape type="rectangle" width="45" height="35"/>
@@ -4649,13 +4662,13 @@ ELSE 0</eqn>
 					</pts>
 				</flow>
 				<aux label_side="right" x="2889.89" y="1737.4" name="wage tax rate"/>
-				<connector uid="16" angle="165.401">
+				<connector uid="16" angle="165.399">
 					<from>
 						<alias uid="17"/>
 					</from>
 					<to>wage_tax</to>
 				</connector>
-				<connector uid="18" angle="115.261">
+				<connector uid="18" angle="115.262">
 					<from>Worker_Savings</from>
 					<to>worker_savings_interest</to>
 				</connector>
@@ -4726,7 +4739,7 @@ ELSE 0</eqn>
 					<to>desired_worker_savings</to>
 				</connector>
 				<aux label_side="bottom" x="1224.48" y="752.613" name="net owner income"/>
-				<connector uid="33" angle="87.8774">
+				<connector uid="33" angle="87.8768">
 					<from>non_bank_profits</from>
 					<to>gross_owner_income</to>
 				</connector>
@@ -4785,7 +4798,7 @@ ELSE 0</eqn>
 					<to>government_spending</to>
 				</connector>
 				<aux font_style="italic" font_weight="bold" x="2507.95" y="1429.46" name="government\ntransfers 1"/>
-				<connector uid="57" angle="75.1091">
+				<connector uid="57" angle="75.1056">
 					<from>government_transfers_1</from>
 					<to>transfers</to>
 				</connector>
@@ -4890,7 +4903,7 @@ ELSE 0</eqn>
 					</from>
 					<to>actual_worker_consumption</to>
 				</connector>
-				<connector uid="89" angle="157.121">
+				<connector uid="89" angle="157.122">
 					<from>actual_worker_consumption</from>
 					<to>worker_consumption</to>
 				</connector>
@@ -4908,7 +4921,7 @@ ELSE 0</eqn>
 					<to>actual_percentage_of_worker_income_to_consumption</to>
 				</connector>
 				<aux label_side="left" label_angle="225" x="1979.4" y="816.558" name="ratio of profits\nto wages"/>
-				<connector uid="93" angle="72.4654">
+				<connector uid="93" angle="72.4651">
 					<from>non_bank_profits</from>
 					<to>ratio_of_profits_to_wages</to>
 				</connector>
@@ -5112,7 +5125,7 @@ ELSE 0</eqn>
 						<pt x="1060.22" y="1470.74"/>
 					</pts>
 				</flow>
-				<connector uid="150" angle="203.637">
+				<connector uid="150" angle="203.638">
 					<from>owner_savings</from>
 					<to>wealth_tax</to>
 				</connector>
@@ -5122,7 +5135,7 @@ ELSE 0</eqn>
 					<to>actual_wealth_tax_policy</to>
 				</connector>
 				<aux x="2491.74" y="1062.38" name="gross worker income"/>
-				<connector uid="163" angle="79.3055">
+				<connector uid="163" angle="79.3048">
 					<from>wages</from>
 					<to>gross_worker_income</to>
 				</connector>
@@ -5482,7 +5495,7 @@ ELSE 0</eqn>
 					</from>
 					<to>worker_savings_interest</to>
 				</connector>
-				<connector uid="252" angle="137.074">
+				<connector uid="252" angle="137.073">
 					<from>
 						<alias uid="253"/>
 					</from>
@@ -5685,7 +5698,7 @@ ELSE 0</eqn>
 					<from>wealth_tax_policy_start_year</from>
 					<to>actual_wealth_tax_policy</to>
 				</connector>
-				<flow color="black" background="#00F900" font_color="black" x="1289.05" y="1599.29" name="insurance taxation">
+				<flow color="black" background="#00F900" font_color="black" x="1289.05" y="1599.3" name="insurance taxation">
 					<pts>
 						<pt x="1289.05" y="1477.83"/>
 						<pt x="1289.05" y="1741.76"/>
@@ -5696,7 +5709,7 @@ ELSE 0</eqn>
 					<to>insurance_taxation</to>
 				</connector>
 				<stock color="black" background="#00F900" font_style="italic" font_weight="bold" font_color="black" x="1397.2" y="1602.08" name="government\ninsurance taxation rate 1"/>
-				<connector uid="416" angle="193.214">
+				<connector uid="416" angle="193.217">
 					<from>government_insurance_taxation_rate_1</from>
 					<to>insurance_taxation</to>
 				</connector>
@@ -5721,7 +5734,7 @@ ELSE 0</eqn>
 					<from>actual_wealth_tax_policy</from>
 					<to>actual_wealth_tax_rate</to>
 				</connector>
-				<connector uid="451" angle="9.89325">
+				<connector uid="451" angle="9.89297">
 					<from>actual_wealth_tax_rate</from>
 					<to>wealth_tax</to>
 				</connector>
@@ -5744,7 +5757,7 @@ ELSE 0</eqn>
 					<from>actual_wage_tax_policy</from>
 					<to>actual_wage_tax_rate</to>
 				</connector>
-				<connector uid="467" angle="91.0072">
+				<connector uid="467" angle="91.0086">
 					<from>actual_wage_tax_rate</from>
 					<to>wage_tax</to>
 				</connector>
@@ -5978,7 +5991,7 @@ ELSE 0</eqn>
 				</connector>
 				<group locked="true" color="black" font_color="black" font_size="12pt" x="2916.32" y="1171.36" width="451.354" height="388.818" name="Government Public Investment\nTaxation from Wage"/>
 				<aux color="black" background="#00F900" font_style="italic" font_weight="bold" font_color="black" x="1201.22" y="1744.39" name="fraction of default covered\nby government insurance"/>
-				<connector uid="523" angle="62.0904">
+				<connector uid="523" angle="58.8123">
 					<from>fraction_of_default_covered_by_government_insurance</from>
 					<to>insurance_taxation</to>
 				</connector>
@@ -6140,28 +6153,12 @@ income shape s(t) = s_1980 * rel_innovation^S1 * rel_unempl^S2</text_box>
 				<aux x="4994.75" y="399.961" name="S6"/>
 				<aux x="5133.87" y="411.895" name="S7"/>
 				<aux x="4833.27" y="541.652" name="sophisticated\nincome shape"/>
-				<connector uid="564" angle="202.362">
-					<from>S7</from>
-					<to>sophisticated_income_shape</to>
-				</connector>
-				<connector uid="565" angle="203.013">
-					<from>relative_business_cycles</from>
-					<to>sophisticated_income_shape</to>
-				</connector>
 				<connector uid="566" angle="214.135">
 					<from>S6</from>
 					<to>sophisticated_income_shape</to>
 				</connector>
 				<connector uid="567" angle="268.721">
 					<from>relative_climate_related_failure_rate_of_loans</from>
-					<to>sophisticated_income_shape</to>
-				</connector>
-				<connector uid="568" angle="275.268">
-					<from>S5</from>
-					<to>sophisticated_income_shape</to>
-				</connector>
-				<connector uid="569" angle="268.426">
-					<from>relative_inflation</from>
 					<to>sophisticated_income_shape</to>
 				</connector>
 				<connector uid="570" angle="285.978">
@@ -6613,9 +6610,9 @@ income shape s(t) = s_1980 * rel_innovation^S1 * rel_unempl^S2</text_box>
 				</connector>
 				<text_box uid="671" x="2632.85" y="2951.41" width="260" height="58">transfer payments, consumption and worker/labour income distributions have to be determined --&gt; all distributions need to add up to 1</text_box>
 				<text_box uid="672" x="2632.85" y="3046.62" width="260" height="58">model the consumption based on available savings in each income group, leave the current implementation for now</text_box>
-				<text_box uid="673" x="1928.89" y="3015.2" width="260" height="58">from Bella</text_box>
-				<text_box uid="674" x="2141.78" y="3009.41" width="260" height="58">from WID</text_box>
-				<text_box uid="675" x="2349.25" y="3015.2" width="260" height="58">policy to be set</text_box>
+				<text_box uid="673" x="1928.89" y="3015.2" width="72.6367" height="58">from Bella</text_box>
+				<text_box uid="674" x="2141.78" y="3009.41" width="93.5" height="58">from WID</text_box>
+				<text_box uid="675" x="2349.25" y="3015.2" width="124.36" height="58">policy to be set</text_box>
 				<text_box uid="676" x="1747.35" y="3018.96" width="120.854" height="58">have this as policies</text_box>
 				<connector uid="678" angle="37.4655">
 					<from>
@@ -6628,6 +6625,25 @@ income shape s(t) = s_1980 * rel_innovation^S1 * rel_unempl^S2</text_box>
 					<from>household_consumption</from>
 					<to>consumption_tbd</to>
 				</connector>
+				<stacked_container uid="680" x="4927.06" y="581.047" width="380.641" height="360.086">
+					<graph width="380.641" height="360.086" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
+						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
+							<entity name="S6"/>
+						</plot>
+						<plot color="red" isee:keep_zero_visible="true" pen_width="1" index="1" show_y_axis="true">
+							<entity name="S4"/>
+						</plot>
+						<plot color="fuchsia" isee:keep_zero_visible="true" pen_width="1" index="2" show_y_axis="true">
+							<entity name="S2_soph"/>
+						</plot>
+						<plot color="#008F44" isee:keep_zero_visible="true" pen_width="1" index="3" show_y_axis="true">
+							<entity name="S1_soph"/>
+						</plot>
+						<plot color="#FF7F00" isee:keep_zero_visible="true" pen_width="1" index="4" show_y_axis="true">
+							<entity name="S3"/>
+						</plot>
+					</graph>
+				</stacked_container>
 				<alias label_side="bottom" uid="8" x="3390.96" y="1872.37" width="18" height="18">
 					<of>time_to_reach_savings_goal</of>
 				</alias>
@@ -15678,7 +15694,7 @@ ELSE 0</eqn>
 				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
 				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="770" page_height="559" isee:page_cols="4" isee:page_rows="5" isee:scroll_x="2022" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="824" page_height="577" isee:page_cols="4" isee:page_rows="5" isee:scroll_y="46" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
 					<stock color="blue" background="white" font_color="blue" font_size="11pt" label_side="top">
 						<shape type="rectangle" width="45" height="35"/>
@@ -19085,7 +19101,7 @@ ELSE
 				<eqn>public_expenditure/&quot;inflation_adjustment_b$_per_bc$&quot;</eqn>
 				<units>bc$/year</units>
 			</aux>
-			<aux name="real total public tax income 2021c$" ai_state="B">
+			<aux name="real total public tax income 2021c$" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -19204,7 +19220,7 @@ ELSE
 				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
 				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="770" page_height="559" isee:page_cols="9" isee:page_rows="7" isee:scroll_x="2137.5" isee:scroll_y="767.5" zoom="80" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="824" page_height="577" isee:page_cols="9" isee:page_rows="7" isee:scroll_x="1188.75" isee:scroll_y="23.75" zoom="80" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
 					<stock color="blue" background="white" font_color="blue" font_size="11pt" label_side="top">
 						<shape type="rectangle" width="45" height="35"/>
@@ -22606,7 +22622,7 @@ If gap &lt; 0 → inflation should fall.</doc>
 				<eqn>INFLATION_IMPACT_GROWTH_RATE(Cropland, time_to_measure_growth_rate, initial_growth_rate_in_cropland)</eqn>
 				<units>dmnl/year</units>
 			</aux>
-			<aux name="cropland inflation contribution" ai_state="B">
+			<aux name="cropland inflation contribution" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -23070,7 +23086,7 @@ ELSE
 				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
 				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="770" page_height="559" isee:page_cols="3" isee:page_rows="5" isee:scroll_x="858" isee:scroll_y="307" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="824" page_height="577" isee:page_cols="3" isee:page_rows="5" isee:scroll_x="627" isee:scroll_y="472" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
 					<stock color="blue" background="white" font_color="blue" font_size="11pt" label_side="top">
 						<shape type="rectangle" width="45" height="35"/>
@@ -23350,11 +23366,11 @@ ELSE
 					<from>productivity_growth_1</from>
 					<to>employment_and_productivity_growth</to>
 				</connector>
-				<aux x="1188.33" y="404.314" name="time to measure growth rate"/>
-				<aux background="#E5FF31" label_side="top" x="1124.66" y="516.5" name="weight of marginal energy\ncost inflation"/>
+				<aux x="1170.33" y="298.283" name="time to measure growth rate"/>
+				<aux background="#E5FF31" label_side="top" x="1010.75" y="488.428" name="weight of marginal energy\ncost inflation"/>
 				<stock font_style="italic" font_weight="bold" label_side="center" x="1345.64" y="407.375" name="Cropland"/>
 				<aux x="1319.19" y="470.428" name="growth rate in cropland"/>
-				<connector uid="64" angle="335.488">
+				<connector uid="64" angle="310.851">
 					<from>time_to_measure_growth_rate</from>
 					<to>growth_rate_in_cropland</to>
 				</connector>
@@ -23362,17 +23378,17 @@ ELSE
 					<from>Cropland</from>
 					<to>growth_rate_in_cropland</to>
 				</connector>
-				<aux x="1170.33" y="577.5" name="cropland inflation contribution"/>
+				<aux x="1198.82" y="585.23" name="cropland inflation contribution"/>
 				<aux background="#E5FF31" label_side="top" x="1314.14" y="599.673" name="weight of cropland inflation contribution"/>
-				<connector uid="66" angle="171.235">
+				<connector uid="66" angle="172.861">
 					<from>weight_of_cropland_inflation_contribution</from>
 					<to>cropland_inflation_contribution</to>
 				</connector>
-				<connector uid="67" angle="185.61">
+				<connector uid="67" angle="193.528">
 					<from>growth_rate_in_cropland</from>
 					<to>cropland_inflation_contribution</to>
 				</connector>
-				<connector uid="68" angle="196.848">
+				<connector uid="68" angle="190.689">
 					<from>cropland_inflation_contribution</from>
 					<to>inflation_gap</to>
 				</connector>
@@ -23383,7 +23399,7 @@ ELSE
 				</connector>
 				<aux font_style="italic" font_weight="bold" x="729.79" y="486.928" name="fertilizer used per\nunit of crop production"/>
 				<aux x="899.023" y="511.267" name="growth rate in fertilizer used\nper unit of crop production"/>
-				<connector uid="70" angle="200.289">
+				<connector uid="70" angle="218.133">
 					<from>time_to_measure_growth_rate</from>
 					<to>growth_rate_in_fertilizer_used_per_unit_of_crop_production</to>
 				</connector>
@@ -23405,24 +23421,24 @@ ELSE
 					<from>fertilizer_used_per_unit_of_crop_production_inflation_contribution</from>
 					<to>inflation_gap</to>
 				</connector>
-				<aux font_style="italic" font_weight="bold" label_side="top" x="1503.35" y="255.217" name="grazing land"/>
-				<aux x="1503.35" y="320.858" name="growth rate in grazing land"/>
+				<aux font_style="italic" font_weight="bold" label_side="top" x="1672.37" y="215.404" name="grazing land"/>
+				<aux x="1649.39" y="260.772" name="growth rate in grazing land"/>
 				<aux x="1366.75" y="660.5" name="grazing land inflation contribution"/>
 				<aux background="#E5FF31" x="1529.27" y="660.5" name="weight of grazing land inflation contribution"/>
 				<connector uid="81" angle="180">
 					<from>weight_of_grazing_land_inflation_contribution</from>
 					<to>grazing_land_inflation_contribution</to>
 				</connector>
-				<connector uid="82" angle="267.088">
+				<connector uid="82" angle="253.734">
 					<from>growth_rate_in_grazing_land</from>
 					<to>grazing_land_inflation_contribution</to>
 				</connector>
-				<aux x="1591.19" y="386.314" name="initial growth rate in grazing land"/>
-				<connector uid="83" angle="143.307">
+				<aux x="1783.57" y="224.537" name="initial growth rate in grazing land"/>
+				<connector uid="83" angle="195.113">
 					<from>initial_growth_rate_in_grazing_land</from>
 					<to>growth_rate_in_grazing_land</to>
 				</connector>
-				<connector uid="84" angle="270">
+				<connector uid="84" angle="243.141">
 					<from>grazing_land</from>
 					<to>growth_rate_in_grazing_land</to>
 				</connector>
@@ -23430,7 +23446,7 @@ ELSE
 					<from>grazing_land_inflation_contribution</from>
 					<to>inflation_gap</to>
 				</connector>
-				<connector uid="86" angle="14.8378">
+				<connector uid="86" angle="4.47716">
 					<from>time_to_measure_growth_rate</from>
 					<to>growth_rate_in_grazing_land</to>
 				</connector>
@@ -23573,7 +23589,7 @@ ELSE
 					<from>average_marginal_net_cost_of_energy_with_historical_cost_adjustment</from>
 					<to>growth_rate_in_energy_costs</to>
 				</connector>
-				<connector uid="122" angle="139.302">
+				<connector uid="122" angle="156.741">
 					<from>time_to_measure_growth_rate</from>
 					<to>growth_rate_in_energy_costs</to>
 				</connector>
@@ -23647,7 +23663,7 @@ ELSE
 					</graph>
 				</stacked_container>
 				<aux x="1041.19" y="546.379" name="energy market balance\ncontribution"/>
-				<connector uid="140" angle="224.695">
+				<connector uid="140" angle="322.711">
 					<from>weight_of_marginal_energy_cost_inflation</from>
 					<to>energy_market_balance_contribution</to>
 				</connector>
@@ -23659,6 +23675,19 @@ ELSE
 					<from>energy_market_balance_contribution</from>
 					<to>inflation_gap</to>
 				</connector>
+				<stacked_container uid="144" x="1452.3" y="452.02" width="490.215" height="351.738">
+					<graph width="490.215" height="351.738" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
+						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
+							<entity name="cropland_inflation_contribution[*]"/>
+						</plot>
+						<plot color="red" isee:keep_zero_visible="true" pen_width="1" index="1" show_y_axis="true">
+							<entity name="fertilizer_used_per_unit_of_crop_production_inflation_contribution[*]"/>
+						</plot>
+						<plot color="fuchsia" isee:keep_zero_visible="true" pen_width="1" index="2" show_y_axis="true">
+							<entity name="irrigation_water_used_per_unit_of_crop_production_inflation_contribution[*]"/>
+						</plot>
+					</graph>
+				</stacked_container>
 				<alias color="blue" background="white" font_style="italic" uid="79" x="809.75" y="1305.5" width="18" height="18">
 					<shape type="circle" radius="18"/>
 					<of>time_to_measure_growth_rate</of>

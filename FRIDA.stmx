@@ -8,11 +8,11 @@
 		<product version="4.4" isee:build_number="4016" isee:saved_by_v1="true" lang="en">Stella Architect</product>
 	</header>
 	<ai_information>
-		<status verified="false" mixed="true" trusted="false" tampered="false" uses="true" analyzed="false" log_truncated="false" timestamp="1797519572" algorithm="ed25519" keyurl="https://iseesystems.com/keys/stella01.txt" want_var_info="true" want_var_status="true" want_log="true" sampling="10" signature="rp2TJJ8GFtJoW8Hk6co79CZKQGfD5R2WciabNM+W2sXu+kzRfzSuVdnCkl+U9iGBLzflh7J0BzE0QpG5lBPwCQ=="/>
+		<status verified="false" mixed="true" trusted="false" tampered="false" uses="true" analyzed="false" log_truncated="false" timestamp="1797952381" algorithm="ed25519" keyurl="https://iseesystems.com/keys/stella01.txt" want_var_info="true" want_var_status="true" want_log="true" sampling="10" signature="l97YbqNKXLGVGwjhD+gEVX9L76yioRqJBSNhOLWwLNRJIcRlLviDMtLv5L9GaqwW+RwYY2QjjdX12Sn8+5igDQ=="/>
 	</ai_information>
-	<sim_specs isee:sim_duration="0" isee:run_prefix="Run" isee:simulation_delay="0" isee:restore_on_start="false" isee:save_interval="1" method="RK4" time_units="Year" isee:instantaneous_flows="false" isee:ignore_module_errors="true" isee:strict_units="false" isee:loop_scores="false" isee:loop_exhaustive_allowed="1000">
+	<sim_specs isee:sim_duration="0" isee:run_prefix="Run" isee:simulation_delay="0" isee:restore_on_start="false" isee:save_interval="1" method="RK4" time_units="Year" isee:instantaneous_flows="false" isee:ignore_module_errors="false" isee:strict_units="false" isee:loop_scores="false" isee:loop_exhaustive_allowed="1000">
 		<start>1980</start>
-		<stop>Simulation_End</stop>
+		<stop>2150</stop>
 		<dt reciprocal="true">8</dt>
 	</sim_specs>
 	<dimensions>
@@ -93,7 +93,7 @@
 		<dim name="Renewable_Age_Group" size="7"/>
 		<dim name="Run" size="1"/>
 	</dimensions>
-	<isee:prefs saved_runs="10" keep="false" show_module_prefix="true" live_update_on_drag="false" show_restore_buttons="false" layer="model" isee:design="Deluxe Prev-Next Blue Green Pastel" isee:design_custom="false" interface_secure_mode="true" interface_scale_ui="true" interface_max_page_width="10000" interface_max_page_height="10000" interface_min_page_width="0" interface_min_page_height="0" rifp="true">
+	<isee:prefs saved_runs="10" keep="false" show_module_prefix="true" live_update_on_drag="true" show_restore_buttons="false" layer="model" isee:design="Deluxe Prev-Next Blue Green Pastel" isee:design_custom="false" interface_secure_mode="true" interface_scale_ui="true" interface_max_page_width="10000" interface_max_page_height="10000" interface_min_page_width="0" interface_min_page_height="0" rifp="true">
 		<isee:tag_styles>
 			<isee:tag_style tag="Assumption"/>
 			<isee:tag_style tag="Calibrated Output"/>
@@ -128,9 +128,6 @@
 	<isee:number_format_extenders/>
 	<default_format/>
 	<data>
-		<export resource="r../Data/SDG_results.csv" precomputed="false" isee:format="numbers">
-			<table name="SDG values" use_settings="true"/>
-		</export>
 		<import isee:overwrite="false" isee:timevarying="true" resource="r../Data/frida_input_data.csv"/>
 		<import isee:overwrite="false" isee:timevarying="true" orientation="horizontal" resource="r../Data/sdg_data.csv"/>
 	</data>
@@ -139,7 +136,7 @@
 			<isee:variable starting_value="1" ending_value="100" type="incremental" min="1" max="100" seed="12345" name="Climate_Units.selected_climate_case[1]" num_samples="100"/>
 		</isee:sensi_specs>
 	</isee:sensi_specs_list>
-	<isee:optimizer_specs_list active_index="21">
+	<isee:optimizer_specs_list active_index="23">
 		<isee:optimizer_specs name="Demographics Calibration" method="Powell" use_additional_starts_file="false" additional_starts="0" report_interval="1" confidence_range="0" maxiter="0">
 			<isee:parameter name="Demographics.infant_mortality_alpha[1]" scaling="100000"/>
 			<isee:parameter name="Demographics.infant_mortality_gamma[1]" scaling="100000"/>
@@ -800,34 +797,42 @@
 			<isee:parameter name="Circular_Flow.S1" min="-1" max="1"/>
 			<isee:payoff name="Income distribution" action="min"/>
 		</isee:optimizer_specs>
-		<isee:optimizer_specs name="Income distribution sophisticated" method="Powell" use_additional_starts_file="false" additional_starts="0" report_interval="1" confidence_range="0" maxiter="100">
+		<isee:optimizer_specs name="SDG 2" method="Powell" use_additional_starts_file="false" additional_starts="0" report_interval="1" confidence_range="0" maxiter="1000">
+			<isee:parameter name="SDG_Indicators.cropland_inflation_sensitivity_of_Hunger_income_treshold" min="-1" max="1" scaling="100"/>
+			<isee:payoff name="SDG 2" action="min"/>
+			<isee:payoff name="SDG 6" action="min" inactive="true"/>
+			<isee:payoff name="Income distribution sophisticated" action="min" inactive="true"/>
+		</isee:optimizer_specs>
+		<isee:optimizer_specs name="Income distribution sophisticated" method="Powell" use_additional_starts_file="false" additional_starts="0" report_interval="1" confidence_range="0" maxiter="1000">
 			<isee:parameter name="Circular_Flow.S1_soph" min="-1" max="1" scaling="100"/>
 			<isee:parameter name="Circular_Flow.S2_soph" min="-1" max="1" scaling="100"/>
 			<isee:parameter name="Circular_Flow.S3" min="-1" max="1" scaling="100"/>
 			<isee:parameter name="Circular_Flow.S4" min="-1" max="1" scaling="100"/>
-			<isee:parameter name="Circular_Flow.S5" min="-1" max="1" scaling="100"/>
 			<isee:parameter name="Circular_Flow.S6" min="-1" max="1" scaling="100"/>
-			<isee:parameter name="Circular_Flow.S7" min="-1" max="1" scaling="100"/>
 			<isee:payoff name="Income distribution sophisticated" action="min"/>
+		</isee:optimizer_specs>
+		<isee:optimizer_specs name="SDG 6" method="Powell" use_additional_starts_file="false" additional_starts="0" report_interval="1" confidence_range="0" maxiter="1000">
+			<isee:parameter name="SDG_Indicators.water_stress_sensitivity_of_water_income_threshold" min="0" max="10" scaling="100"/>
+			<isee:payoff name="SDG 6" action="min"/>
 		</isee:optimizer_specs>
 	</isee:optimizer_specs_list>
 	<isee:payoff_specs_list>
-		<isee:payoff_specs name="Population Payoff" calibration="true" recompute_weights="true" compare_tolerance="0" compare_type="ls" compare_run="Calibration Data">
-			<isee:payoff_element name="Demographics.Population[1]" weight="0.0070583971166533" compare_name="Demographics.Population[1]" compare_run="Calibration Data" tolerance="0" type="ls"/>
-			<isee:payoff_element name="Demographics.Aged_0_years[1]" weight="0.108907040854157" compare_name="Demographics.Aged_0_years[1]" compare_run="Calibration Data" tolerance="0" type="ls"/>
-			<isee:payoff_element name="Demographics.Aged_1_to_20_years[1]" weight="0.00201796654834666" compare_name="Demographics.Aged_1_to_20_years[1]" compare_run="Calibration Data" tolerance="0" type="ls"/>
-			<isee:payoff_element name="Demographics.Aged_20_to_40_years[1]" weight="0.00387721439483182" compare_name="Demographics.Aged_1_to_20_years[1]" compare_run="Calibration Data" tolerance="0" type="ls"/>
-			<isee:payoff_element name="Demographics.Aged_40_to_60_years[1]" weight="0.00376236988199209" compare_name="Demographics.Aged_1_to_20_years[1]" compare_run="Calibration Data" tolerance="0" type="ls"/>
-			<isee:payoff_element name="Demographics.Aged_60_to_65_years[1]" weight="0.169422867610727" compare_name="Demographics.Aged_1_to_20_years[1]" compare_run="Calibration Data" tolerance="0" type="ls"/>
-			<isee:payoff_element name="Demographics.Aged_Over_75_years[1]" weight="0.204331433003298" compare_name="Demographics.Aged_1_to_20_years[1]" compare_run="Calibration Data" tolerance="0" type="ls"/>
-			<isee:payoff_element name="Demographics.deaths_0_years[1]" weight="47.9975591626885" compare_name="Demographics.deaths_0_years[1]" compare_run="Calibration Data" tolerance="0" type="ls"/>
-			<isee:payoff_element name="Demographics.deaths_1_to_20_years[1]" weight="59.1575392523421" compare_name="Demographics.deaths_1_to_20_years[1]" compare_run="Calibration Data" tolerance="0" type="ls"/>
-			<isee:payoff_element name="Demographics.deaths_20_to_40_years[1]" weight="55.6235574458565" compare_name="Demographics.deaths_20_to_40_years[1]" compare_run="Calibration Data" tolerance="0" type="ls"/>
-			<isee:payoff_element name="Demographics.deaths_40_to_60_years[1]" weight="5.48275734641781" compare_name="Demographics.deaths_40_to_60_years[1]" compare_run="Calibration Data" tolerance="0" type="ls"/>
-			<isee:payoff_element name="Demographics.deaths_60_to_65_years[1]" weight="22.0888866051027" compare_name="Demographics.deaths_60_to_65_years[1]" compare_run="Calibration Data" tolerance="0" type="ls"/>
-			<isee:payoff_element name="Demographics.deaths_Over_75_years[1]" weight="1.21562797035461" compare_name="Demographics.deaths_Over_75_years[1]" compare_run="Calibration Data" tolerance="0" type="ls"/>
-			<isee:payoff_element name="Demographics.Births[1]" weight="0.107469348066457" compare_name="Demographics.Births[1]" compare_run="Calibration Data" tolerance="0" type="ls"/>
-			<isee:payoff_element name="Demographics.total_deaths[1]" weight="0.244811782464994" compare_name="Demographics.total_deaths[1]" compare_run="Calibration Data" tolerance="0" type="ls"/>
+		<isee:payoff_specs name="Population Payoff" calibration="true" recompute_weights="true" compare_tolerance="0" compare_type="ls" compare_run="-1">
+			<isee:payoff_element name="Demographics.Population[1]" weight="0.0070583971166533" compare_name="Demographics.Population[1]" compare_run="-1" tolerance="0" type="ls"/>
+			<isee:payoff_element name="Demographics.Aged_0_years[1]" weight="0.108907040854157" compare_name="Demographics.Aged_0_years[1]" compare_run="-1" tolerance="0" type="ls"/>
+			<isee:payoff_element name="Demographics.Aged_1_to_20_years[1]" weight="0.00201796654834666" compare_name="Demographics.Aged_1_to_20_years[1]" compare_run="-1" tolerance="0" type="ls"/>
+			<isee:payoff_element name="Demographics.Aged_20_to_40_years[1]" weight="0.00387721439483182" compare_name="Demographics.Aged_1_to_20_years[1]" compare_run="-1" tolerance="0" type="ls"/>
+			<isee:payoff_element name="Demographics.Aged_40_to_60_years[1]" weight="0.00376236988199209" compare_name="Demographics.Aged_1_to_20_years[1]" compare_run="-1" tolerance="0" type="ls"/>
+			<isee:payoff_element name="Demographics.Aged_60_to_65_years[1]" weight="0.169422867610727" compare_name="Demographics.Aged_1_to_20_years[1]" compare_run="-1" tolerance="0" type="ls"/>
+			<isee:payoff_element name="Demographics.Aged_Over_75_years[1]" weight="0.204331433003298" compare_name="Demographics.Aged_1_to_20_years[1]" compare_run="-1" tolerance="0" type="ls"/>
+			<isee:payoff_element name="Demographics.deaths_0_years[1]" weight="47.9975591626885" compare_name="Demographics.deaths_0_years[1]" compare_run="-1" tolerance="0" type="ls"/>
+			<isee:payoff_element name="Demographics.deaths_1_to_20_years[1]" weight="59.1575392523421" compare_name="Demographics.deaths_1_to_20_years[1]" compare_run="-1" tolerance="0" type="ls"/>
+			<isee:payoff_element name="Demographics.deaths_20_to_40_years[1]" weight="55.6235574458565" compare_name="Demographics.deaths_20_to_40_years[1]" compare_run="-1" tolerance="0" type="ls"/>
+			<isee:payoff_element name="Demographics.deaths_40_to_60_years[1]" weight="5.48275734641781" compare_name="Demographics.deaths_40_to_60_years[1]" compare_run="-1" tolerance="0" type="ls"/>
+			<isee:payoff_element name="Demographics.deaths_60_to_65_years[1]" weight="22.0888866051027" compare_name="Demographics.deaths_60_to_65_years[1]" compare_run="-1" tolerance="0" type="ls"/>
+			<isee:payoff_element name="Demographics.deaths_Over_75_years[1]" weight="1.21562797035461" compare_name="Demographics.deaths_Over_75_years[1]" compare_run="-1" tolerance="0" type="ls"/>
+			<isee:payoff_element name="Demographics.Births[1]" weight="0.107469348066457" compare_name="Demographics.Births[1]" compare_run="-1" tolerance="0" type="ls"/>
+			<isee:payoff_element name="Demographics.total_deaths[1]" weight="0.244811782464994" compare_name="Demographics.total_deaths[1]" compare_run="-1" tolerance="0" type="ls"/>
 			<isee:payoff_element name="Demographics.female_population_literacy_percentage[1]" weight="0.6815073073229">
 				<isee:time_range type="terminal_value"/>
 			</isee:payoff_element>
@@ -838,7 +843,7 @@
 				<isee:time_range type="terminal_value"/>
 			</isee:payoff_element>
 		</isee:payoff_specs>
-		<isee:payoff_specs name="Land Use and Agriculture Payoff" calibration="true" recompute_weights="true" compare_tolerance="0" compare_type="ls" compare_run="Calibration Data">
+		<isee:payoff_specs name="Land Use and Agriculture Payoff" calibration="true" recompute_weights="true" compare_tolerance="0" compare_type="ls" compare_run="-1">
 			<isee:payoff_element name="Crop.crop_production[1]" weight="0.00000964060837300992">
 				<isee:time_range type="terminal_value"/>
 			</isee:payoff_element>
@@ -921,7 +926,7 @@
 				<isee:time_range type="terminal_value"/>
 			</isee:payoff_element>
 		</isee:payoff_specs>
-		<isee:payoff_specs name="Emissions Payoff" calibration="true" recompute_weights="true" compare_tolerance="0" compare_type="ls" compare_run="Calibration Data">
+		<isee:payoff_specs name="Emissions Payoff" calibration="true" recompute_weights="true" compare_tolerance="0" compare_type="ls" compare_run="-1">
 			<isee:payoff_element name="Concrete.CO2_emissions[1]" weight="0.00012133">
 				<isee:time_range type="terminal_value"/>
 			</isee:payoff_element>
@@ -974,12 +979,12 @@
 				<isee:time_range type="terminal_value"/>
 			</isee:payoff_element>
 		</isee:payoff_specs>
-		<isee:payoff_specs name="Literacy Payoff" calibration="true" recompute_weights="true" compare_tolerance="0" compare_type="ls" compare_run="Calibration Data">
+		<isee:payoff_specs name="Literacy Payoff" calibration="true" recompute_weights="true" compare_tolerance="0" compare_type="ls" compare_run="-1">
 			<isee:payoff_element name="Demographics.female_population_literacy_percentage[1]" weight="0.681507307321808">
 				<isee:time_range type="terminal_value"/>
 			</isee:payoff_element>
 		</isee:payoff_specs>
-		<isee:payoff_specs name="Behavioral Change Payoff" calibration="true" recompute_weights="true" compare_tolerance="0" compare_type="ls" compare_run="Calibration Data">
+		<isee:payoff_specs name="Behavioral Change Payoff" calibration="true" recompute_weights="true" compare_tolerance="0" compare_type="ls" compare_run="-1">
 			<isee:payoff_element name="Animal_Products.animal_products_production[1]" weight="0.00150328118659404">
 				<isee:time_range type="terminal_value"/>
 			</isee:payoff_element>
@@ -1002,7 +1007,7 @@
 				<isee:time_range type="terminal_value"/>
 			</isee:payoff_element>
 		</isee:payoff_specs>
-		<isee:payoff_specs name="Energy Demand" calibration="true" recompute_weights="true" compare_tolerance="0" compare_type="ls" compare_run="Calibration Data">
+		<isee:payoff_specs name="Energy Demand" calibration="true" recompute_weights="true" compare_tolerance="0" compare_type="ls" compare_run="-1">
 			<isee:payoff_element name="Energy_demand.energy_demand_for_Buildings[1]" weight="1.8367960352319e-17">
 				<isee:time_range type="terminal_value"/>
 			</isee:payoff_element>
@@ -1010,12 +1015,12 @@
 				<isee:time_range type="terminal_value"/>
 			</isee:payoff_element>
 		</isee:payoff_specs>
-		<isee:payoff_specs name="Ocean C cycle payoff" calibration="true" recompute_weights="true" compare_tolerance="0" compare_type="ls" compare_run="Calibration Data">
+		<isee:payoff_specs name="Ocean C cycle payoff" calibration="true" recompute_weights="true" compare_tolerance="0" compare_type="ls" compare_run="-1">
 			<isee:payoff_element name="Ocean.Air_sea_co2_flux[1]" weight="40.8029">
 				<isee:time_range type="terminal_value"/>
 			</isee:payoff_element>
 		</isee:payoff_specs>
-		<isee:payoff_specs name="Carbon Balance Payoff" calibration="true" recompute_weights="true" compare_tolerance="0" compare_type="ls" compare_run="Calibration Data">
+		<isee:payoff_specs name="Carbon Balance Payoff" calibration="true" recompute_weights="true" compare_tolerance="0" compare_type="ls" compare_run="-1">
 			<isee:payoff_element name="Terrestrial_Carbon_Balance.Terrestrial_carbon_balance[1]" weight="1.68442">
 				<isee:time_range type="terminal_value"/>
 			</isee:payoff_element>
@@ -1053,7 +1058,7 @@
 				<isee:time_range type="terminal_value"/>
 			</isee:payoff_element>
 		</isee:payoff_specs>
-		<isee:payoff_specs name="Concrete Payoff" calibration="true" recompute_weights="true" compare_tolerance="0" compare_type="ls" compare_run="Calibration Data">
+		<isee:payoff_specs name="Concrete Payoff" calibration="true" recompute_weights="true" compare_tolerance="0" compare_type="ls" compare_run="-1">
 			<isee:payoff_element name="Concrete.concrete_waste_generation[1]" weight="0.00033323">
 				<isee:time_range type="terminal_value"/>
 			</isee:payoff_element>
@@ -1076,7 +1081,7 @@
 				<isee:time_range type="terminal_value"/>
 			</isee:payoff_element>
 		</isee:payoff_specs>
-		<isee:payoff_specs name="Economic Payoff" calibration="true" recompute_weights="true" compare_tolerance="0" compare_type="ls" compare_run="Calibration Data">
+		<isee:payoff_specs name="Economic Payoff" calibration="true" recompute_weights="true" compare_tolerance="0" compare_type="ls" compare_run="-1">
 			<isee:payoff_element name="Circular_Flow.private_consumption[1]" weight="2.57459942556655e-7">
 				<isee:time_range type="terminal_value"/>
 			</isee:payoff_element>
@@ -1126,7 +1131,7 @@
 				<isee:time_range type="terminal_value"/>
 			</isee:payoff_element>
 		</isee:payoff_specs>
-		<isee:payoff_specs name="Employment Sector Shares" calibration="true" recompute_weights="true" compare_tolerance="0" compare_type="ls" compare_run="Calibration Data">
+		<isee:payoff_specs name="Employment Sector Shares" calibration="true" recompute_weights="true" compare_tolerance="0" compare_type="ls" compare_run="-1">
 			<isee:payoff_element name="Employment.share_of_employment_in_agriculture[1]" weight="13483.6">
 				<isee:time_range type="terminal_value"/>
 			</isee:payoff_element>
@@ -1137,7 +1142,7 @@
 				<isee:time_range type="terminal_value"/>
 			</isee:payoff_element>
 		</isee:payoff_specs>
-		<isee:payoff_specs name="Real GDP" calibration="true" recompute_weights="true" compare_tolerance="0" compare_type="ls" compare_run="Calibration Data">
+		<isee:payoff_specs name="Real GDP" calibration="true" recompute_weights="true" compare_tolerance="0" compare_type="ls" compare_run="-1">
 			<isee:payoff_element name='GDP."Real_GDP_in_2021c$"[1]' weight="1.33443744596582e-7">
 				<isee:time_range type="terminal_value"/>
 			</isee:payoff_element>
@@ -1145,7 +1150,7 @@
 				<isee:time_range type="terminal_value"/>
 			</isee:payoff_element>
 		</isee:payoff_specs>
-		<isee:payoff_specs name="Energy Payoff" calibration="true" recompute_weights="true" compare_tolerance="0" compare_type="ls" compare_run="Calibration Data">
+		<isee:payoff_specs name="Energy Payoff" calibration="true" recompute_weights="true" compare_tolerance="0" compare_type="ls" compare_run="-1">
 			<isee:payoff_element name="Fossil_energy.Secondary_Fossil_Energy_Output[1]" weight="3.30536894404148e-9">
 				<isee:time_range type="terminal_value"/>
 			</isee:payoff_element>
@@ -1297,7 +1302,7 @@
 				<isee:time_range type="terminal_value"/>
 			</isee:payoff_element>
 		</isee:payoff_specs>
-		<isee:payoff_specs name="Econ &amp; Energy Payoff" calibration="true" recompute_weights="true" compare_tolerance="0" compare_type="ls" compare_run="Calibration Data">
+		<isee:payoff_specs name="Econ &amp; Energy Payoff" calibration="true" recompute_weights="true" compare_tolerance="0" compare_type="ls" compare_run="-1">
 			<isee:payoff_element name="Circular_Flow.private_consumption[1]" weight="1.30607e-7">
 				<isee:time_range type="terminal_value"/>
 			</isee:payoff_element>
@@ -1491,17 +1496,17 @@
 				<isee:time_range type="terminal_value"/>
 			</isee:payoff_element>
 		</isee:payoff_specs>
-		<isee:payoff_specs name="SDG 10.1.1" calibration="true" recompute_weights="false" compare_tolerance="0" compare_type="ls" compare_run="Calibration Data">
+		<isee:payoff_specs name="SDG 10.1.1" calibration="true" recompute_weights="false" compare_tolerance="0" compare_type="ls" compare_run="-1">
 			<isee:payoff_element name="Circular_Flow.bottom_40_share_of_real_income[1]" weight="558203.1452268">
 				<isee:time_range type="terminal_value"/>
 			</isee:payoff_element>
 		</isee:payoff_specs>
-		<isee:payoff_specs name="Fertilizer Demand Payoff" calibration="true" recompute_weights="true" compare_tolerance="0" compare_type="ls" compare_run="Calibration Data">
+		<isee:payoff_specs name="Fertilizer Demand Payoff" calibration="true" recompute_weights="true" compare_tolerance="0" compare_type="ls" compare_run="-1">
 			<isee:payoff_element name="Fertilizer_Demand.total_yearly_demand[1]" weight="0.0126316708125524">
 				<isee:time_range type="terminal_value"/>
 			</isee:payoff_element>
 		</isee:payoff_specs>
-		<isee:payoff_specs name="Land Use and Agriculture without Fertilizer Payoff " calibration="true" recompute_weights="true" compare_tolerance="0" compare_type="ls" compare_run="Calibration Data">
+		<isee:payoff_specs name="Land Use and Agriculture without Fertilizer Payoff " calibration="true" recompute_weights="true" compare_tolerance="0" compare_type="ls" compare_run="-1">
 			<isee:payoff_element name="Crop.crop_production[1]" weight="0.0000117220319202202">
 				<isee:time_range type="terminal_value"/>
 			</isee:payoff_element>
@@ -1575,17 +1580,17 @@
 				<isee:time_range type="terminal_value"/>
 			</isee:payoff_element>
 		</isee:payoff_specs>
-		<isee:payoff_specs name="Transport Energy Demand" calibration="true" recompute_weights="true" compare_tolerance="0" compare_type="ls" compare_run="Calibration Data">
+		<isee:payoff_specs name="Transport Energy Demand" calibration="true" recompute_weights="true" compare_tolerance="0" compare_type="ls" compare_run="-1">
 			<isee:payoff_element name="Transportation_Energy_Demand.total_yearly_demand[1]" weight="2.65499354103779e-18">
 				<isee:time_range type="terminal_value"/>
 			</isee:payoff_element>
 		</isee:payoff_specs>
-		<isee:payoff_specs name="PM2.5 Emissions from Energy" calibration="true" recompute_weights="true" compare_tolerance="0" compare_type="ls" compare_run="Calibration Data">
+		<isee:payoff_specs name="PM2.5 Emissions from Energy" calibration="true" recompute_weights="true" compare_tolerance="0" compare_type="ls" compare_run="-1">
 			<isee:payoff_element name="Emissions.pm25_emissions_from_energy[1]" weight="0.0635701219869934">
 				<isee:time_range type="terminal_value"/>
 			</isee:payoff_element>
 		</isee:payoff_specs>
-		<isee:payoff_specs name="CCS" calibration="true" recompute_weights="true" compare_tolerance="0" compare_type="ls" compare_run="Calibration Data">
+		<isee:payoff_specs name="CCS" calibration="true" recompute_weights="true" compare_tolerance="0" compare_type="ls" compare_run="-1">
 			<isee:payoff_element name="CCS.BECC_Capacity[1]" weight="8.6908730288106e-13">
 				<isee:time_range type="terminal_value"/>
 			</isee:payoff_element>
@@ -1619,8 +1624,18 @@
 				<isee:time_range type="terminal_value"/>
 			</isee:payoff_element>
 		</isee:payoff_specs>
-		<isee:payoff_specs name="Income distribution sophisticated" calibration="true" recompute_weights="true" compare_tolerance="0" compare_type="ls" compare_run="Calibration Data">
-			<isee:payoff_element name="Circular_Flow.sophisticated_income_shape[*]" weight="4.60285863208388">
+		<isee:payoff_specs name="Income distribution sophisticated" calibration="true" recompute_weights="true" compare_tolerance="0" compare_type="ls" compare_run="-1">
+			<isee:payoff_element name="Circular_Flow.sophisticated_income_shape[*]" weight="4987.81992576063">
+				<isee:time_range type="terminal_value"/>
+			</isee:payoff_element>
+		</isee:payoff_specs>
+		<isee:payoff_specs name="SDG 2" calibration="true" recompute_weights="true" compare_tolerance="0" compare_type="ls" compare_run="Calibration Data">
+			<isee:payoff_element name="SDG_Indicators.SDG_2[*]" weight="0.421114808865373">
+				<isee:time_range type="terminal_value"/>
+			</isee:payoff_element>
+		</isee:payoff_specs>
+		<isee:payoff_specs name="SDG 6" calibration="true" recompute_weights="true" compare_tolerance="0" compare_type="ls" compare_run="Calibration Data">
+			<isee:payoff_element name="SDG_Indicators.SDG_6[*]" weight="0.0442463482711224">
 				<isee:time_range type="terminal_value"/>
 			</isee:payoff_element>
 		</isee:payoff_specs>
@@ -2283,6 +2298,8 @@
 				<connect2 to="Central_Bank_Policies.Nominal_GDP" from="Demographics.Nominal_GDP"/>
 				<connect to="Government.Nominal_GDP" from="Demographics.Nominal_GDP"/>
 				<connect2 to="Government.Nominal_GDP" from="Demographics.Nominal_GDP"/>
+				<connect to="SDG_Indicators.Nominal_GDP" from="Demographics.Nominal_GDP"/>
+				<connect2 to="SDG_Indicators.Nominal_GDP" from="Demographics.Nominal_GDP"/>
 				<connect to="Government.old_age_dependents" from="Demographics.old_age_dependents"/>
 				<connect2 to="Government.old_age_dependents" from="Demographics.old_age_dependents"/>
 				<connect to="Employment.Passing_66" from="Demographics.Passing_65"/>
@@ -2935,8 +2952,6 @@
 				<connect2 to="Bio_fuel_energy.Fraction_of_crop_production_for_energy" from="Crop.Fraction_of_crop_production_for_energy"/>
 				<connect to="Inflation.irrigation_water_used_per_unit_of_crop_production" from="Crop.irrigation_water_used_per_unit_of_crop_production"/>
 				<connect2 to="Inflation.irrigation_water_used_per_unit_of_crop_production" from="Crop.irrigation_water_used_per_unit_of_crop_production"/>
-				<connect to="SDG_Indicators.rel_change_in_crop_productivity_from_temperature" from="Crop.rel_change_in_crop_productivity_from_temperature"/>
-				<connect2 to="SDG_Indicators.rel_change_in_crop_productivity_from_temperature" from="Crop.rel_change_in_crop_productivity_from_temperature"/>
 				<connect to="Cropland_Carbon_Balance.UNIT_GtC_per_PCal_1" from="Crop.UNIT_GtC_per_PCal_crop"/>
 				<connect2 to="Cropland_Carbon_Balance.UNIT_GtC_per_PCal_1" from="Crop.UNIT_GtC_per_PCal_crop"/>
 				<connect to="Terrestrial_Carbon_Balance.UNIT_GtC_per_PCal" from="Crop.UNIT_GtC_per_PCal_crop"/>
@@ -3761,14 +3776,18 @@
 				<connect2 to="Central_Bank_Policies.Nominal_GDP" from="Demographics.Nominal_GDP"/>
 				<connect to="SDG_Indicators.Gini_1" from="Circular_Flow.Gini"/>
 				<connect2 to="SDG_Indicators.Gini_1" from="Circular_Flow.Gini"/>
-				<connect to="SDG_Indicators.income_shape" from="Circular_Flow.income_shape"/>
-				<connect2 to="SDG_Indicators.income_shape" from="Circular_Flow.income_shape"/>
+				<connect to="SDG_Indicators.gross_worker_income" from="Circular_Flow.gross_worker_income"/>
+				<connect2 to="SDG_Indicators.gross_worker_income" from="Circular_Flow.gross_worker_income"/>
 				<connect to="SDG_Indicators.income_shape_1" from="Circular_Flow.income_shape"/>
 				<connect2 to="SDG_Indicators.income_shape_1" from="Circular_Flow.income_shape"/>
 				<connect to='SDG_Indicators."per_capita_total_income_in_2021c$"' from='Circular_Flow."per_capita_total_income_in_2021c$"'/>
 				<connect2 to='SDG_Indicators."per_capita_total_income_in_2021c$"' from='Circular_Flow."per_capita_total_income_in_2021c$"'/>
 				<connect to='SDG_Indicators."per_capita_total_income_in_2021c$_1"' from='Circular_Flow."per_capita_total_income_in_2021c$"'/>
 				<connect2 to='SDG_Indicators."per_capita_total_income_in_2021c$_1"' from='Circular_Flow."per_capita_total_income_in_2021c$"'/>
+				<connect to="SDG_Indicators.sophisticated_income_shape" from="Circular_Flow.sophisticated_income_shape"/>
+				<connect2 to="SDG_Indicators.sophisticated_income_shape" from="Circular_Flow.sophisticated_income_shape"/>
+				<connect to="SDG_Indicators.sophisticated_income_shape_1" from="Circular_Flow.sophisticated_income_shape"/>
+				<connect2 to="SDG_Indicators.sophisticated_income_shape_1" from="Circular_Flow.sophisticated_income_shape"/>
 				<connect to="SDG_Indicators.worker_share_of_net_income_1" from="Circular_Flow.worker_share_of_net_income"/>
 				<connect2 to="SDG_Indicators.worker_share_of_net_income_1" from="Circular_Flow.worker_share_of_net_income"/>
 				<connect to="Circular_Flow.female_population_literacy_percentage" from="Demographics.female_population_literacy_percentage"/>
@@ -3873,6 +3892,8 @@
 				<connect2 to='Energy_investments."Real_GDP_in_2021c$"' from='GDP."Real_GDP_in_2021c$"'/>
 				<connect to='Energy_investments."Real_GDP_in_2021c$_1"' from='GDP."Real_GDP_in_2021c$"'/>
 				<connect2 to='Energy_investments."Real_GDP_in_2021c$_1"' from='GDP."Real_GDP_in_2021c$"'/>
+				<connect to='SDG_Indicators."Real_GDP_in_2021c$"' from='GDP."Real_GDP_in_2021c$"'/>
+				<connect2 to='SDG_Indicators."Real_GDP_in_2021c$"' from='GDP."Real_GDP_in_2021c$"'/>
 				<connect to='SDG_Indicators."Real_GDP_in_2021c$_1"' from='GDP."Real_GDP_in_2021c$"'/>
 				<connect2 to='SDG_Indicators."Real_GDP_in_2021c$_1"' from='GDP."Real_GDP_in_2021c$"'/>
 				<connect to='SDG_Indicators."Real_GDP_in_2021c$_2"' from='GDP."Real_GDP_in_2021c$"'/>
@@ -3925,6 +3946,8 @@
 				<connect2 to="Wind_energy.ratio_of_fulfilled_subsidy_requests_to_unfulfilled_subsidy_requests_for_investments_into_Wind_energy" from="Government.ratio_of_fulfilled_subsidy_requests_to_unfulfilled_subsidy_requests_for_investments_into_Wind_energy"/>
 				<connect to="Fossil_energy_coal.ratio_of_fulfilled_subsidy_requests_to_unfulfilled_subsidy_requests_for_investments_into_coal_extraction" from="Government.ratio_of_fulfilled_subsidy_requests_to_unfulfilled_subsidy_requests_for_investments_into_coal_extraction"/>
 				<connect2 to="Fossil_energy_coal.ratio_of_fulfilled_subsidy_requests_to_unfulfilled_subsidy_requests_for_investments_into_coal_extraction" from="Government.ratio_of_fulfilled_subsidy_requests_to_unfulfilled_subsidy_requests_for_investments_into_coal_extraction"/>
+				<connect to='SDG_Indicators."real_total_public_tax_income_2021c$_1"' from='Government."real_total_public_tax_income_2021c$"'/>
+				<connect2 to='SDG_Indicators."real_total_public_tax_income_2021c$_1"' from='Government."real_total_public_tax_income_2021c$"'/>
 				<connect to="Energy_investments.tax_revenue_on_investments_in_bio_fuel_energy_capacity" from="Government.tax_revenue_on_investments_in_bio_fuel_energy_capacity"/>
 				<connect2 to="Energy_investments.tax_revenue_on_investments_in_bio_fuel_energy_capacity" from="Government.tax_revenue_on_investments_in_bio_fuel_energy_capacity"/>
 				<connect to="Energy_investments.tax_revenue_on_investments_in_coal_energy_conversion" from="Government.tax_revenue_on_investments_in_coal_energy_conversion"/>
@@ -4085,6 +4108,8 @@
 				<connect2 to="Government.Total_investment_in_CCS_from_the_government" from="CCS.Total_investment_in_CCS_from_the_government"/>
 				<connect to="Government.unemployment_goal_policy" from="Government_Regulations.actual_unemployment_goal"/>
 				<connect2 to="Government.unemployment_goal_policy" from="Government_Regulations.actual_unemployment_goal"/>
+				<connect to="SDG_Indicators.cropland_inflation_contribution" from="Inflation.cropland_inflation_contribution"/>
+				<connect2 to="SDG_Indicators.cropland_inflation_contribution" from="Inflation.cropland_inflation_contribution"/>
 				<connect to="Inflation.animal_products_demand" from="Food_Demand.animal_products_demand"/>
 				<connect2 to="Inflation.animal_products_demand" from="Food_Demand.animal_products_demand"/>
 				<connect to="Inflation.animal_products_production" from="Animal_Products.animal_products_production"/>
@@ -4193,6 +4218,8 @@ This is what determines when the model stops calculating</doc>
 				<connect2 to="SDG_Indicators.available_water_supply" from="Freshwater.available_water_supply"/>
 				<connect to="SDG_Indicators.crop_residue_litter_1" from="Crop.crop_residue_litter"/>
 				<connect2 to="SDG_Indicators.crop_residue_litter_1" from="Crop.crop_residue_litter"/>
+				<connect to="SDG_Indicators.cropland_inflation_contribution" from="Inflation.cropland_inflation_contribution"/>
+				<connect2 to="SDG_Indicators.cropland_inflation_contribution" from="Inflation.cropland_inflation_contribution"/>
 				<connect to="SDG_Indicators.female_population_literacy_percentage_1" from="Demographics.female_population_literacy_percentage"/>
 				<connect2 to="SDG_Indicators.female_population_literacy_percentage_1" from="Demographics.female_population_literacy_percentage"/>
 				<connect to="SDG_Indicators.Fraction_forest_removed_1" from="Biosphere_Indicators.Fraction_forest_removed"/>
@@ -4203,6 +4230,8 @@ This is what determines when the model stops calculating</doc>
 				<connect2 to="SDG_Indicators.Fraction_forest_removed_High_risk_boundary_value_1" from="Biosphere_Indicators.Fraction_forest_removed_High_risk_boundary_value"/>
 				<connect to="SDG_Indicators.Gini_1" from="Circular_Flow.Gini"/>
 				<connect2 to="SDG_Indicators.Gini_1" from="Circular_Flow.Gini"/>
+				<connect to="SDG_Indicators.gross_worker_income" from="Circular_Flow.gross_worker_income"/>
+				<connect2 to="SDG_Indicators.gross_worker_income" from="Circular_Flow.gross_worker_income"/>
 				<connect to="SDG_Indicators.HANPP_as_fraction_of_Holocene_net_primary_production_1" from="Biosphere_Indicators.HANPP_as_fraction_of_Holocene_net_primary_production"/>
 				<connect2 to="SDG_Indicators.HANPP_as_fraction_of_Holocene_net_primary_production_1" from="Biosphere_Indicators.HANPP_as_fraction_of_Holocene_net_primary_production"/>
 				<connect to="SDG_Indicators.HANPP_as_fraction_of_Holocene_net_primary_production_Boundary_value" from="Biosphere_Indicators.HANPP_as_fraction_of_Holocene_net_primary_production_Boundary_value"/>
@@ -4211,8 +4240,6 @@ This is what determines when the model stops calculating</doc>
 				<connect2 to="SDG_Indicators.HANPP_as_fraction_of_Holocene_net_primary_production_High_risk_boundary_value" from="Biosphere_Indicators.HANPP_as_fraction_of_Holocene_net_primary_production_High_risk_boundary_value"/>
 				<connect to="SDG_Indicators.HANPP_from_harvest_or_destruction_1" from="Biosphere_Indicators.HANPP_from_harvest_or_destruction"/>
 				<connect2 to="SDG_Indicators.HANPP_from_harvest_or_destruction_1" from="Biosphere_Indicators.HANPP_from_harvest_or_destruction"/>
-				<connect to="SDG_Indicators.income_shape" from="Circular_Flow.income_shape"/>
-				<connect2 to="SDG_Indicators.income_shape" from="Circular_Flow.income_shape"/>
 				<connect to="SDG_Indicators.income_shape_1" from="Circular_Flow.income_shape"/>
 				<connect2 to="SDG_Indicators.income_shape_1" from="Circular_Flow.income_shape"/>
 				<connect to="SDG_Indicators.life_expectancy_1" from="Demographics.life_expectancy"/>
@@ -4223,6 +4250,8 @@ This is what determines when the model stops calculating</doc>
 				<connect2 to="SDG_Indicators.Maximum_amount_of_consumptive_blue_water_use_Boundary_value" from="Biosphere_Indicators.Maximum_amount_of_consumptive_blue_water_use_Boundary_value"/>
 				<connect to="SDG_Indicators.Maximum_amount_of_consumptive_blue_water_use_High_risk_boundary_value_1" from="Biosphere_Indicators.Maximum_amount_of_consumptive_blue_water_use_High_risk_boundary_value"/>
 				<connect2 to="SDG_Indicators.Maximum_amount_of_consumptive_blue_water_use_High_risk_boundary_value_1" from="Biosphere_Indicators.Maximum_amount_of_consumptive_blue_water_use_High_risk_boundary_value"/>
+				<connect to="SDG_Indicators.Nominal_GDP" from="Demographics.Nominal_GDP"/>
+				<connect2 to="SDG_Indicators.Nominal_GDP" from="Demographics.Nominal_GDP"/>
 				<connect to='SDG_Indicators."per_capita_total_income_in_2021c$"' from='Circular_Flow."per_capita_total_income_in_2021c$"'/>
 				<connect2 to='SDG_Indicators."per_capita_total_income_in_2021c$"' from='Circular_Flow."per_capita_total_income_in_2021c$"'/>
 				<connect to='SDG_Indicators."per_capita_total_income_in_2021c$_1"' from='Circular_Flow."per_capita_total_income_in_2021c$"'/>
@@ -4235,14 +4264,20 @@ This is what determines when the model stops calculating</doc>
 				<connect2 to="SDG_Indicators.Primary_Fossil_Energy_FUEL_2" from="Fossil_energy_oil.Primary_Fossil_Energy_FUEL"/>
 				<connect to="SDG_Indicators.Primary_Fossil_Energy_FUEL_3" from="Fossil_energy_gas.Primary_Fossil_Energy_FUEL"/>
 				<connect2 to="SDG_Indicators.Primary_Fossil_Energy_FUEL_3" from="Fossil_energy_gas.Primary_Fossil_Energy_FUEL"/>
+				<connect to='SDG_Indicators."Real_GDP_in_2021c$"' from='GDP."Real_GDP_in_2021c$"'/>
+				<connect2 to='SDG_Indicators."Real_GDP_in_2021c$"' from='GDP."Real_GDP_in_2021c$"'/>
 				<connect to='SDG_Indicators."Real_GDP_in_2021c$_1"' from='GDP."Real_GDP_in_2021c$"'/>
 				<connect2 to='SDG_Indicators."Real_GDP_in_2021c$_1"' from='GDP."Real_GDP_in_2021c$"'/>
 				<connect to='SDG_Indicators."Real_GDP_in_2021c$_2"' from='GDP."Real_GDP_in_2021c$"'/>
 				<connect2 to='SDG_Indicators."Real_GDP_in_2021c$_2"' from='GDP."Real_GDP_in_2021c$"'/>
-				<connect to="SDG_Indicators.rel_change_in_crop_productivity_from_temperature" from="Crop.rel_change_in_crop_productivity_from_temperature"/>
-				<connect2 to="SDG_Indicators.rel_change_in_crop_productivity_from_temperature" from="Crop.rel_change_in_crop_productivity_from_temperature"/>
+				<connect to='SDG_Indicators."real_total_public_tax_income_2021c$_1"' from='Government."real_total_public_tax_income_2021c$"'/>
+				<connect2 to='SDG_Indicators."real_total_public_tax_income_2021c$_1"' from='Government."real_total_public_tax_income_2021c$"'/>
 				<connect to="SDG_Indicators.Renewable_Energy_Output_Share_1" from="Energy_supply.Renewable_Energy_Output_Share"/>
 				<connect2 to="SDG_Indicators.Renewable_Energy_Output_Share_1" from="Energy_supply.Renewable_Energy_Output_Share"/>
+				<connect to="SDG_Indicators.sophisticated_income_shape" from="Circular_Flow.sophisticated_income_shape"/>
+				<connect2 to="SDG_Indicators.sophisticated_income_shape" from="Circular_Flow.sophisticated_income_shape"/>
+				<connect to="SDG_Indicators.sophisticated_income_shape_1" from="Circular_Flow.sophisticated_income_shape"/>
+				<connect2 to="SDG_Indicators.sophisticated_income_shape_1" from="Circular_Flow.sophisticated_income_shape"/>
 				<connect to="SDG_Indicators.Surface_Temperature_Anomaly_1" from="Energy_Balance_Model.Surface_Temperature_Anomaly"/>
 				<connect2 to="SDG_Indicators.Surface_Temperature_Anomaly_1" from="Energy_Balance_Model.Surface_Temperature_Anomaly"/>
 				<connect to="SDG_Indicators.total_water_withdrawal" from="Freshwater.total_water_withdrawal"/>
@@ -4307,7 +4342,7 @@ This is what determines when the model stops calculating</doc>
 				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
 				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="770" page_height="559" isee:page_cols="5" isee:page_rows="9" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="824" page_height="577" isee:page_cols="5" isee:page_rows="9" isee:scroll_x="182" isee:scroll_y="2" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
 					<stock color="blue" background="white" font_color="blue" font_size="11pt" label_side="top">
 						<shape type="rectangle" width="45" height="35"/>
@@ -5239,7 +5274,7 @@ Lorem ipsum dolor sit amet</text_box>
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>income_shape_1</eqn>
+				<eqn>sophisticated_income_shape_1</eqn>
 				<units>dmnl</units>
 			</aux>
 			<aux name="1 yellow" ai_state="F">
@@ -5266,13 +5301,6 @@ Lorem ipsum dolor sit amet</text_box>
 				<eqn>80</eqn>
 				<units>Year</units>
 			</aux>
-			<aux name="scaling factor 2021 mean income\nto WID empirical" ai_state="F">
-				<dimensions>
-					<dim name="Run"/>
-				</dimensions>
-				<eqn>WID_2021_mean_income/FRIDA_2021_mean_income</eqn>
-				<units>dmnl</units>
-			</aux>
 			<aux name="extreme poverty" ai_state="F">
 				<eqn>1095</eqn>
 				<units>c$/person/year</units>
@@ -5281,26 +5309,11 @@ Lorem ipsum dolor sit amet</text_box>
 				<eqn>1533</eqn>
 				<units>c$/person/year</units>
 			</aux>
-			<aux name="WID 2021\nmean income" ai_state="F">
-				<eqn>24962</eqn>
-				<units>c$/person/year</units>
-			</aux>
-			<aux name="FRIDA 2021\nmean income" ai_state="F">
-				<eqn>209000</eqn>
-				<units>c$/person/year</units>
-			</aux>
-			<aux name="SDG 1a" ai_state="F">
-				<dimensions>
-					<dim name="Run"/>
-				</dimensions>
-				<eqn>100 * NORMALCDF(-INF, (LN(MAX(1e-9, extreme_poverty)) - (LN(total_income_copy * scaling_factor_2021_mean_income_to_WID_empirical) - 0.5 * shape_copy^2)) / shape_copy)</eqn>
-				<units>percent</units>
-			</aux>
 			<aux name="SDG 1b" ai_state="F">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>100 * NORMALCDF(-INF, (LN(MAX(1e-9, moderate_poverty)) - (LN(total_income_copy * scaling_factor_2021_mean_income_to_WID_empirical) - 0.5 * shape_copy^2)) / shape_copy)</eqn>
+				<eqn>100 * NORMALCDF(-INF, (LN(MAX(1e-9, moderate_poverty)) - (LN(total_income_copy) - 0.5 * shape_copy^2)) / shape_copy)</eqn>
 				<units>percent</units>
 			</aux>
 			<aux name="SDG 3" ai_state="F">
@@ -5333,11 +5346,11 @@ Lorem ipsum dolor sit amet</text_box>
 				<units>percent</units>
 			</aux>
 			<aux name="6a yellow" ai_state="F">
-				<eqn>80</eqn>
+				<eqn>20</eqn>
 				<units>percent</units>
 			</aux>
 			<aux name="6a green" ai_state="F">
-				<eqn>95</eqn>
+				<eqn>5</eqn>
 				<units>percent</units>
 			</aux>
 			<aux name="SDG 6b" ai_state="F">
@@ -5506,11 +5519,11 @@ Lorem ipsum dolor sit amet</text_box>
 				<units>(kgCO2/c$)/(Million*tCO2/bc$)</units>
 			</aux>
 			<aux name="9 yellow" ai_state="F">
-				<eqn>0.11</eqn>
+				<eqn>0.296</eqn>
 				<units>kgCO2/c$</units>
 			</aux>
 			<aux name="9 green" ai_state="F">
-				<eqn>0.2</eqn>
+				<eqn>0.148</eqn>
 				<units>kgCO2/c$</units>
 			</aux>
 			<aux name="Worker income\ngrowth rate" ai_state="F">
@@ -5575,7 +5588,8 @@ Lorem ipsum dolor sit amet</text_box>
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>total_yearly_concrete_use_1*Mtonne_to_Gt</eqn>
+				<eqn>total_yearly_concrete_use_1*Mtonne_to_Gt
+*&quot;Non-metallic_correction_factor&quot;</eqn>
 				<units>Gt/Year</units>
 			</aux>
 			<aux name="Fossil fuel\nmaterial footprint" ai_state="F">
@@ -5601,14 +5615,14 @@ Lorem ipsum dolor sit amet</text_box>
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>Biomass_material_footprint+&quot;Non-metallic_material_footprint&quot;+Fossil_fuel_material_footprint</eqn>
-				<units>Gt/Year</units>
+				<eqn>(Biomass_material_footprint+&quot;Non-metallic_material_footprint&quot;+Fossil_fuel_material_footprint)*unit_Gt_to_t</eqn>
+				<units>t/Year</units>
 			</aux>
 			<aux name="Biomass\nmaterial footprint" ai_state="F">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>GtC_to_Gt*Biomass_footprint</eqn>
+				<eqn>GtC_to_Gt*Wet_biomass_material_footprint</eqn>
 				<units>Gt/Year</units>
 			</aux>
 			<aux name="GtC to Gt" ai_state="F">
@@ -5623,50 +5637,37 @@ Lorem ipsum dolor sit amet</text_box>
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>Total_material_footprint</eqn>
-				<units>Gt/Year</units>
+				<eqn>Total_material_footprint*metal_ore_compensation_factor</eqn>
+				<units>t/Year</units>
 			</aux>
 			<aux name="12 green" ai_state="F">
-				<eqn>50</eqn>
-				<units>Gt/Year</units>
-			</aux>
-			<aux name="12 yellow" ai_state="F">
-				<eqn>100</eqn>
-				<units>Gt/Year</units>
+				<eqn>50000000000</eqn>
+				<units>t/Year</units>
 			</aux>
 			<aux name="income shape copy" ai_state="F">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>income_shape</eqn>
+				<eqn>sophisticated_income_shape</eqn>
 				<units>dmnl</units>
 			</aux>
 			<aux name="Hunger income threshold" ai_state="F">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>IF TIME &lt;= 2024 
+				<eqn>IF TIME &gt; 2000 THEN &quot;2000_Hunger_income_threshold&quot;*relative_cropland_inflation_contribution^cropland_inflation_sensitivity_of_Hunger_income_treshold
 
-THEN
-&quot;per_capita_total_income_in_2021c$_1&quot; * EXP(income_shape_copy * INVNORM(MIN(0.999999, MAX(0.000001, Hunger_SDG / 100)), 0, 1) - 0.5 * income_shape_copy^2) 
-
-ELSE
-
-0*PREVIOUS(SELF,  100) + (876*(243/(rel_change_in_crop_productivity_from_temperature))*temperature_sensitivity_of_Hunger_income_threshold)</eqn>
+ELSE &quot;2000_Hunger_income_threshold&quot;</eqn>
 				<units>c$/person/year</units>
 			</aux>
 			<aux name="Water income threshold" ai_state="F">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>IF TIME &lt;= 2024 
+				<eqn>IF TIME &gt; 2000 THEN
+&quot;2000_Water_income_threshold&quot;*relative_water_stress^water_stress_sensitivity_of_water_income_threshold
 
-THEN
-&quot;per_capita_total_income_in_2021c$_1&quot; * EXP(income_shape_copy * INVNORM(MIN(0.999999, MAX(0.000001, Water_SDG / 100)), 0, 1) - 0.5 * income_shape_copy^2) 
-
-ELSE
-
-0*PREVIOUS(SELF,  100) + (2720*(water_stress/(0.112))*water_stress_sensitivity_of_water_income_threshold)</eqn>
+ELSE &quot;2000_Water_income_threshold&quot;</eqn>
 				<units>c$/person/year</units>
 			</aux>
 			<aux name="Housing income threshold" ai_state="F">
@@ -5726,13 +5727,6 @@ ELSE
 				</dimensions>
 				<eqn>100 * NORMALCDF((LN(MAX(1e-9, Electricity_income_threshold)) - (LN(&quot;per_capita_total_income_in_2021c$_1&quot;) - 0.5 * income_shape_copy^2)) / income_shape_copy, INF)</eqn>
 				<units>percent</units>
-			</aux>
-			<aux name="income shape" ai_state="F" access="input">
-				<dimensions>
-					<dim name="Run"/>
-				</dimensions>
-				<eqn>TIME</eqn>
-				<units>dmnl</units>
 			</aux>
 			<aux name="per capita total income\nin 2021c$ 1" ai_state="F" access="input">
 				<dimensions>
@@ -5955,16 +5949,173 @@ ELSE
 				<eqn>1</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="rel change in crop productivity\nfrom temperature" ai_state="F" access="input">
+			<aux name="relative water stress" ai_state="F">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>water_stress/INIT(water_stress)</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="2000 Water\nincome threshold" ai_state="F">
+				<eqn>2675.15354821</eqn>
+				<units>c$/person/year</units>
+			</aux>
+			<aux name="16 yellow" ai_state="F">
+				<eqn>0.24</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="16 green" ai_state="F">
+				<eqn>0.28</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="international poverty line" ai_state="F">
+				<eqn>456.25</eqn>
+				<units>c$/person/year</units>
+			</aux>
+			<aux name="SDG 1" ai_state="F">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>100 * NORMALCDF(-INF, (LN(MAX(1e-9, international_poverty_line)) - (LN(total_income_copy) - 0.5 * shape_copy^2)) / shape_copy)</eqn>
+				<units>percent</units>
+			</aux>
+			<aux name="SDG 10" ai_state="F">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>gross_worker_income/Nominal_GDP*unit_percent</eqn>
+				<units>percent</units>
+			</aux>
+			<aux name="10 green" ai_state="F">
+				<eqn>0</eqn>
+				<units>percent</units>
+			</aux>
+			<aux name="10 yellow" ai_state="F">
+				<eqn>0</eqn>
+				<units>percent</units>
+			</aux>
+			<aux name="gross worker income" ai_state="F" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
-				<units>pct</units>
+				<units>b$/year</units>
 			</aux>
-			<aux name="temperature sensitivity\nof Hunger income threshold" ai_state="F">
-				<eqn>1</eqn>
+			<aux name="Nominal GDP" ai_state="F" access="input">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
+				<units>b$/year</units>
+			</aux>
+			<aux name="unit Gt to t" ai_state="F">
+				<eqn>1000000000</eqn>
+				<units>t/Gt</units>
+			</aux>
+			<aux name="metal ore compensation factor" ai_state="F">
+				<eqn>1.1</eqn>
 				<units>dmnl</units>
+			</aux>
+			<aux name="Non-metallic\ncorrection factor" ai_state="F">
+				<eqn>2.02</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="cropland inflation contribution" ai_state="F" access="input">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
+				<units>dmnl/year</units>
+			</aux>
+			<aux name="Total government revenue" ai_state="F">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>&quot;real_total_public_tax_income_2021c$_1&quot;/&quot;Real_GDP_in_2021c$&quot;</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="sophisticated\nincome shape" ai_state="F" access="input">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="sophisticated\nincome shape 1" ai_state="F" access="input">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="relative cropland\ninflation contribution" ai_state="F">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>cropland_inflation_contribution/INIT(cropland_inflation_contribution)</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="cropland inflation sensitivity\nof Hunger income treshold" ai_state="F">
+				<eqn>0</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="2000 Hunger\nincome threshold" ai_state="F">
+				<eqn>771.249618347</eqn>
+				<units>c$/person/year</units>
+			</aux>
+			<aux name="reference hunger\nincome threshold for 2000 value" ai_state="F">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>IF TIME &lt;= 2024 THEN &quot;per_capita_total_income_in_2021c$_1&quot; * EXP(income_shape_copy * INVNORM(MIN(0.999999, MAX(0.000001, Hunger_SDG / 100)), 0, 1) - 0.5 * income_shape_copy^2) ELSE PREVIOUS(SELF[Run],  100)</eqn>
+			</aux>
+			<aux name="reference water\nincome threshold for 2000 value" ai_state="F">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>IF TIME &lt;= 2024 THEN &quot;per_capita_total_income_in_2021c$_1&quot; * EXP(income_shape_copy * INVNORM(MIN(0.999999, MAX(0.000001, Water_SDG / 100)), 0, 1) - 0.5 * income_shape_copy^2) ELSE PREVIOUS(SELF[Run],  100)</eqn>
+			</aux>
+			<aux name="real total public tax income 2021c$ 1" ai_state="F" access="input">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
+				<units>bc$/year</units>
+			</aux>
+			<aux name="Real GDP in 2021c$" ai_state="F" access="input">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
+				<units>bc$/year</units>
+			</aux>
+			<aux name="SDG 16" ai_state="F">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>Total_government_revenue</eqn>
+			</aux>
+			<aux name="SDG 10c" ai_state="F">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>NORMALCDF(-INF, LN(0.5) / sophisticated_income_shape)</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="10c yellow" ai_state="F">
+				<eqn>0.15</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="10c green" ai_state="F">
+				<eqn>0.1</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="SDG 1a" ai_state="F">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>100 * NORMALCDF(-INF, (LN(MAX(1e-9, extreme_poverty)) - (LN(total_income_copy) - 0.5 * shape_copy^2)) / shape_copy)</eqn>
+				<units>percent</units>
 			</aux>
 		</variables>
 		<views>
@@ -6015,7 +6166,7 @@ ELSE
 				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
 				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="770" page_height="559" isee:page_cols="9" isee:page_rows="4" isee:scroll_x="468" isee:scroll_y="34" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="824" page_height="577" isee:page_cols="9" isee:page_rows="4" isee:scroll_x="1825" zoom="80" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
 					<stock color="blue" background="white" font_color="blue" font_size="11pt" label_side="top">
 						<shape type="rectangle" width="45" height="35"/>
@@ -6053,55 +6204,22 @@ ELSE
 					</graph>
 					<table color="black" background="#E0E0E0" text_align="right" font_size="12pt" orientation="vertical" wrap_text="false" isee:auto_fit="true" isee:use_alternate_row_colors="false" isee:unlimited_table_length="false" blank_column_width="80" column_width="160" interval="1" report_balances="beginning" report_flows="instantaneous" header_font_style="normal" header_font_weight="normal" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="12pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 				</style>
-				<text_box uid="1" x="1421.17" y="667.774" width="102.038" height="31.4115">SDG Translation</text_box>
 				<aux x="1813.22" y="463.737" name="1 yellow"/>
 				<aux x="1813.22" y="528.781" name="1 green"/>
 				<aux x="1984.19" y="475.143" name="2 yellow"/>
 				<aux x="1984.19" y="546.781" name="2 green"/>
 				<aux x="2163.58" y="475.143" name="3 yellow"/>
 				<aux x="2163.58" y="555.944" name="3 green"/>
-				<aux x="1684.47" y="695.344" name="scaling factor 2021 mean income\nto WID empirical"/>
 				<aux x="1768.64" y="601.193" name="extreme poverty"/>
 				<aux x="1856.03" y="601.193" name="moderate poverty"/>
-				<aux x="1648.98" y="756.36" name="WID 2021\nmean income"/>
-				<connector uid="10" angle="59.8204">
-					<from>WID_2021_mean_income</from>
-					<to>scaling_factor_2021_mean_income_to_WID_empirical</to>
-				</connector>
-				<aux x="1566.99" y="695.344" name="FRIDA 2021\nmean income"/>
-				<connector uid="11" angle="17.0505">
-					<from>FRIDA_2021_mean_income</from>
-					<to>scaling_factor_2021_mean_income_to_WID_empirical</to>
-				</connector>
-				<aux x="1776.98" y="658.774" name="SDG 1a"/>
 				<aux x="1856.03" y="655.468" name="SDG 1b"/>
-				<connector uid="12" angle="268.853">
-					<from>extreme_poverty</from>
-					<to>SDG_1a</to>
-				</connector>
 				<connector uid="13" angle="275.133">
 					<from>moderate_poverty</from>
 					<to>SDG_1b</to>
 				</connector>
-				<connector uid="14" angle="85.4671">
-					<from>total_income_copy</from>
-					<to>SDG_1a</to>
-				</connector>
 				<connector uid="15" angle="51.1411">
 					<from>total_income_copy</from>
 					<to>SDG_1b</to>
-				</connector>
-				<connector uid="16" angle="353.12">
-					<from>scaling_factor_2021_mean_income_to_WID_empirical</from>
-					<to>SDG_1b</to>
-				</connector>
-				<connector uid="17" angle="12.255">
-					<from>scaling_factor_2021_mean_income_to_WID_empirical</from>
-					<to>SDG_1a</to>
-				</connector>
-				<connector uid="18" angle="129.608">
-					<from>shape_copy</from>
-					<to>SDG_1a</to>
 				</connector>
 				<connector uid="19" angle="70.4888">
 					<from>shape_copy</from>
@@ -6231,7 +6349,7 @@ ELSE
 				<aux x="4308.51" y="685.719" name="SDG 10b"/>
 				<aux x="4308.51" y="602.178" name="10b green"/>
 				<aux x="4309.84" y="522.421" name="10b yellow"/>
-				<stacked_container uid="52" x="4271.48" y="187.89" width="140.777" height="201.471">
+				<stacked_container uid="52" x="4143.47" y="204.329" width="140.777" height="201.471">
 					<graph width="140.777" height="201.471" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
 						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
 							<entity name="SDG_10b[*]"/>
@@ -6333,176 +6451,6 @@ Better go with SDG 11.6.2 Population weighted annual mean PM2.5 concentration</t
 Similarly, the concentration in cities (again global) has decreased from 37 to 28 over this period
 
 --&gt; emission in FRIDA have grown by 40% in this time!</text_box>
-				<stacked_container uid="72" x="6202.02" y="143.651" width="208.142" height="223.569">
-					<table width="208.142" height="223.569" isee:export_name="SDG values" isee:mark_for_export="true" title="SDG values">
-						<item type="time"/>
-						<item>
-							<entity name="SDG_1a[*]"/>
-						</item>
-						<item>
-							<entity name="SDG_1b[*]"/>
-						</item>
-						<item>
-							<entity name='"1_yellow"'/>
-						</item>
-						<item>
-							<entity name='"1_green"'/>
-						</item>
-						<item>
-							<entity name="SDG_2[*]"/>
-						</item>
-						<item>
-							<entity name='"2_yellow"'/>
-						</item>
-						<item>
-							<entity name='"2_green"'/>
-						</item>
-						<item>
-							<entity name="SDG_3[*]"/>
-						</item>
-						<item>
-							<entity name='"3_yellow"'/>
-						</item>
-						<item>
-							<entity name='"3_green"'/>
-						</item>
-						<item>
-							<entity name="SDG_4[*]"/>
-						</item>
-						<item>
-							<entity name='"4_yellow"'/>
-						</item>
-						<item>
-							<entity name='"4_green"'/>
-						</item>
-						<item>
-							<entity name="SDG_6a[*]"/>
-						</item>
-						<item>
-							<entity name='"6a_yellow"'/>
-						</item>
-						<item>
-							<entity name='"6a_green"'/>
-						</item>
-						<item>
-							<entity name="SDG_6b[*]"/>
-						</item>
-						<item>
-							<entity name='"6b_yellow"'/>
-						</item>
-						<item>
-							<entity name='"6b_green"'/>
-						</item>
-						<item>
-							<entity name="SDG_7a[*]"/>
-						</item>
-						<item>
-							<entity name='"7a_yellow"'/>
-						</item>
-						<item>
-							<entity name='"7a_green"'/>
-						</item>
-						<item>
-							<entity name="SDG_7c[*]"/>
-						</item>
-						<item>
-							<entity name='"7c_yellow"'/>
-						</item>
-						<item>
-							<entity name='"7c_green"'/>
-						</item>
-						<item>
-							<entity name="SDG_8[*]"/>
-						</item>
-						<item>
-							<entity name='"8_yellow"'/>
-						</item>
-						<item>
-							<entity name='"8_green"'/>
-						</item>
-						<item>
-							<entity name="SDG_9[*]"/>
-						</item>
-						<item>
-							<entity name='"9_yellow"'/>
-						</item>
-						<item>
-							<entity name='"9_green"'/>
-						</item>
-						<item>
-							<entity name="SDG_10a[*]"/>
-						</item>
-						<item>
-							<entity name='"10a_yellow"'/>
-						</item>
-						<item>
-							<entity name='"10a_green"'/>
-						</item>
-						<item>
-							<entity name="SDG_10b[*]"/>
-						</item>
-						<item>
-							<entity name='"10b_yellow"'/>
-						</item>
-						<item>
-							<entity name='"10b_green"'/>
-						</item>
-						<item>
-							<entity name="SDG_11a[*]"/>
-						</item>
-						<item>
-							<entity name='"11a_yellow"'/>
-						</item>
-						<item>
-							<entity name='"11a_green"'/>
-						</item>
-						<item>
-							<entity name="SDG_12[*]"/>
-						</item>
-						<item>
-							<entity name='"12_yellow"'/>
-						</item>
-						<item>
-							<entity name='"12_green"'/>
-						</item>
-						<item>
-							<entity name="SDG_13[*]"/>
-						</item>
-						<item>
-							<entity name='"13_yellow"'/>
-						</item>
-						<item>
-							<entity name='"13_green"'/>
-						</item>
-						<item>
-							<entity name="SDG_14[*]"/>
-						</item>
-						<item>
-							<entity name='"14_yellow"'/>
-						</item>
-						<item>
-							<entity name='"14_green"'/>
-						</item>
-						<item>
-							<entity name="SDG_15a[*]"/>
-						</item>
-						<item>
-							<entity name='"15a_yellow"'/>
-						</item>
-						<item>
-							<entity name='"15a_green"'/>
-						</item>
-						<item>
-							<entity name="SDG_15b[*]"/>
-						</item>
-						<item>
-							<entity name='"15b_yellow"'/>
-						</item>
-						<item>
-							<entity name='"15b_green"'/>
-						</item>
-					</table>
-				</stacked_container>
 				<connector uid="73" angle="145.484">
 					<from>
 						<alias uid="74"/>
@@ -6530,20 +6478,20 @@ Similarly, the concentration in cities (again global) has decreased from 37 to 2
 				</stacked_container>
 				<aux x="3881.8" y="517.737" name="9 yellow"/>
 				<aux x="3871.42" y="623.455" name="9 green"/>
-				<aux x="4086.09" y="882.8" name="Worker income\ngrowth rate"/>
-				<aux x="4079.15" y="793.99" width="18" height="18" name="Smoothed worker\nincome growth"/>
+				<aux x="4196.04" y="1540.71" name="Worker income\ngrowth rate"/>
+				<aux x="4198.1" y="1460.9" name="Smoothed worker\nincome growth"/>
 				<connector uid="80" angle="99.1214">
 					<from>Worker_income_growth_rate</from>
 					<to>Smoothed_worker_income_growth</to>
 				</connector>
-				<aux x="4106.15" y="632.561" name="10a green"/>
-				<aux x="4104.09" y="522.421" name="10a yellow"/>
-				<aux x="4106.15" y="729.179" name="SDG 10a"/>
+				<aux x="4216.1" y="1290.48" name="10a green"/>
+				<aux x="4214.04" y="1180.34" name="10a yellow"/>
+				<aux x="4216.1" y="1387.09" name="SDG 10a"/>
 				<connector uid="81" angle="100.628">
 					<from>Smoothed_worker_income_growth</from>
 					<to>SDG_10a</to>
 				</connector>
-				<stacked_container uid="82" x="4073.72" y="184.068" width="178.227" height="232.85">
+				<stacked_container uid="82" x="4151.21" y="929.103" width="178.227" height="232.85">
 					<graph width="178.227" height="232.85" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
 						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
 							<entity name="SDG_10a[*]"/>
@@ -6556,8 +6504,8 @@ Similarly, the concentration in cities (again global) has decreased from 37 to 2
 						</plot>
 					</graph>
 				</stacked_container>
-				<aux x="4847.47" y="689.16" name="Carbon to dry biomass"/>
-				<aux x="4840.68" y="633.911" name="Dry to wet biomass"/>
+				<aux x="4803.78" y="689.16" name="Carbon to dry biomass"/>
+				<aux x="4796.27" y="632.561" name="Dry to wet biomass"/>
 				<aux x="4964.77" y="698.397" name="Biomass footprint"/>
 				<aux x="4885.11" y="689.16" name="Dry biomass\nmaterial footprint"/>
 				<aux x="4889.77" y="632.561" name="Wet biomass\nmaterial footprint"/>
@@ -6573,7 +6521,7 @@ Similarly, the concentration in cities (again global) has decreased from 37 to 2
 					<from>Carbon_to_dry_biomass</from>
 					<to>Dry_biomass_material_footprint</to>
 				</connector>
-				<connector uid="97" angle="1.57525">
+				<connector uid="97" angle="0">
 					<from>Dry_to_wet_biomass</from>
 					<to>Wet_biomass_material_footprint</to>
 				</connector>
@@ -6605,10 +6553,6 @@ Similarly, the concentration in cities (again global) has decreased from 37 to 2
 				</connector>
 				<aux x="4973.2" y="615.092" name="Biomass\nmaterial footprint"/>
 				<aux x="4920.91" y="588.01" name="GtC to Gt"/>
-				<connector uid="107" angle="67.6377">
-					<from>Biomass_footprint</from>
-					<to>Biomass_material_footprint</to>
-				</connector>
 				<connector uid="108" angle="354.19">
 					<from>GtC_to_Gt</from>
 					<to>Biomass_material_footprint</to>
@@ -6628,10 +6572,7 @@ Similarly, the concentration in cities (again global) has decreased from 37 to 2
 						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
 							<entity name="SDG_12[*]"/>
 						</plot>
-						<plot color="red" isee:keep_zero_visible="true" pen_width="1" index="1" show_y_axis="true">
-							<entity name='"12_yellow"'/>
-						</plot>
-						<plot color="#008F44" isee:keep_zero_visible="true" pen_width="1" index="2" show_y_axis="true">
+						<plot color="#008F44" isee:keep_zero_visible="true" pen_width="1" index="1" show_y_axis="true">
 							<entity name='"12_green"'/>
 						</plot>
 					</graph>
@@ -6641,19 +6582,13 @@ Similarly, the concentration in cities (again global) has decreased from 37 to 2
 					<to>SDG_12</to>
 				</connector>
 				<aux x="5185.7" y="559.738" name="12 green"/>
-				<aux x="5185.7" y="507.768" name="12 yellow"/>
 				<aux label_side="bottom" x="1768.64" y="763.932" name="total income copy"/>
 				<aux x="1845.14" y="767.342" name="shape copy"/>
-				<aux x="781.228" y="281.008" name="income shape copy"/>
-				<stacked_container uid="125" x="130.053" y="1233.39" width="474.766" height="658.87">
-					<graph width="474.766" height="658.87" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
-						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true"/>
-					</graph>
-				</stacked_container>
-				<aux x="1271.99" y="641.708" name="Hunger income threshold"/>
-				<aux x="1277.21" y="520.52" name="Water income threshold"/>
-				<aux x="1280.9" y="398.258" name="Housing income threshold"/>
-				<aux x="1277.21" y="294.458" name="Electricity income threshold"/>
+				<aux x="676.785" y="287.644" name="income shape copy"/>
+				<aux x="1137.61" y="683.98" name="Hunger income threshold"/>
+				<aux x="1172.77" y="527.156" name="Water income threshold"/>
+				<aux x="1176.46" y="404.894" name="Housing income threshold"/>
+				<aux x="1172.77" y="301.094" name="Electricity income threshold"/>
 				<connector uid="126" angle="12.5335">
 					<from>income_shape_copy</from>
 					<to>Electricity_income_threshold</to>
@@ -6662,18 +6597,10 @@ Similarly, the concentration in cities (again global) has decreased from 37 to 2
 					<from>income_shape_copy</from>
 					<to>Housing_income_threshold</to>
 				</connector>
-				<connector uid="128" angle="358.225">
-					<from>income_shape_copy</from>
-					<to>Water_income_threshold</to>
-				</connector>
-				<connector uid="129" angle="349.015">
-					<from>income_shape_copy</from>
-					<to>Hunger_income_threshold</to>
-				</connector>
-				<aux x="1367.22" y="640.774" name="Hunger SDG"/>
-				<aux x="1385.22" y="534.891" name="Water SDG"/>
-				<aux x="1399.11" y="294.458" name="Electricity SDG"/>
-				<aux x="1381.11" y="402.068" name="Housing SDG"/>
+				<aux x="943.727" y="601.694" name="Hunger SDG"/>
+				<aux x="943.727" y="509.156" name="Water SDG"/>
+				<aux x="1294.67" y="301.094" name="Electricity SDG"/>
+				<aux x="1276.67" y="408.704" name="Housing SDG"/>
 				<connector uid="134" angle="160.463">
 					<from>Electricity_SDG</from>
 					<to>Electricity_income_threshold</to>
@@ -6682,18 +6609,10 @@ Similarly, the concentration in cities (again global) has decreased from 37 to 2
 					<from>Housing_SDG</from>
 					<to>Housing_income_threshold</to>
 				</connector>
-				<connector uid="136" angle="187.636">
-					<from>Water_SDG</from>
-					<to>Water_income_threshold</to>
-				</connector>
-				<connector uid="137" angle="196.049">
-					<from>Hunger_SDG</from>
-					<to>Hunger_income_threshold</to>
-				</connector>
-				<aux x="1271.99" y="595.058" name="SDG 2"/>
-				<aux x="1277.21" y="465.708" name="SDG 6"/>
-				<aux x="1285.03" y="355.028" name="SDG 11"/>
-				<aux x="1277.21" y="234.638" name="SDG 7"/>
+				<aux x="1167.55" y="601.694" name="SDG 2"/>
+				<aux x="1172.77" y="472.344" name="SDG 6"/>
+				<aux x="1180.59" y="361.664" name="SDG 11"/>
+				<aux x="1172.77" y="241.274" name="SDG 7"/>
 				<connector uid="138" angle="90">
 					<from>Electricity_income_threshold</from>
 					<to>SDG_7</to>
@@ -6706,7 +6625,7 @@ Similarly, the concentration in cities (again global) has decreased from 37 to 2
 					<from>Water_income_threshold</from>
 					<to>SDG_6</to>
 				</connector>
-				<connector uid="141" angle="90">
+				<connector uid="141" angle="70.0051">
 					<from>Hunger_income_threshold</from>
 					<to>SDG_2</to>
 				</connector>
@@ -6726,8 +6645,7 @@ Similarly, the concentration in cities (again global) has decreased from 37 to 2
 					<from>income_shape_copy</from>
 					<to>SDG_2</to>
 				</connector>
-				<aux font_style="italic" font_weight="bold" x="585.439" y="259.054" name="income shape"/>
-				<aux font_style="italic" font_weight="bold" x="785.82" y="398.258" name="per capita total income\nin 2021c$ 1"/>
+				<aux font_style="italic" font_weight="bold" x="681.377" y="404.894" name="per capita total income\nin 2021c$ 1"/>
 				<connector uid="151" angle="352.508">
 					<from>&quot;per_capita_total_income_in_2021c$_1&quot;</from>
 					<to>SDG_7</to>
@@ -6748,27 +6666,15 @@ Similarly, the concentration in cities (again global) has decreased from 37 to 2
 					<from>&quot;per_capita_total_income_in_2021c$_1&quot;</from>
 					<to>SDG_6</to>
 				</connector>
-				<connector uid="156" angle="9.47116">
-					<from>&quot;per_capita_total_income_in_2021c$_1&quot;</from>
-					<to>Water_income_threshold</to>
-				</connector>
 				<connector uid="157" angle="2.77973">
 					<from>&quot;per_capita_total_income_in_2021c$_1&quot;</from>
 					<to>SDG_2</to>
 				</connector>
-				<connector uid="158" angle="331.928">
-					<from>&quot;per_capita_total_income_in_2021c$_1&quot;</from>
-					<to>Hunger_income_threshold</to>
-				</connector>
-				<aux font_style="italic" font_weight="bold" x="1843" y="840.269" name="income shape 1"/>
+				<aux font_style="italic" font_weight="bold" x="1930.27" y="863.098" name="income shape 1"/>
 				<aux font_style="italic" font_weight="bold" x="1754.38" y="845.098" name="per capita total income\nin 2021c$"/>
 				<connector uid="159" angle="78.9446">
 					<from>&quot;per_capita_total_income_in_2021c$&quot;</from>
 					<to>total_income_copy</to>
-				</connector>
-				<connector uid="160" angle="60.1297">
-					<from>income_shape_1</from>
-					<to>shape_copy</to>
 				</connector>
 				<aux font_style="italic" font_weight="bold" x="2163.58" y="726.225" name="life expectancy 1"/>
 				<aux font_style="italic" font_weight="bold" x="2360.04" y="734.341" name="female population\nliteracy percentage 1"/>
@@ -6791,7 +6697,7 @@ Similarly, the concentration in cities (again global) has decreased from 37 to 2
 				<aux font_style="italic" font_weight="bold" x="3487.01" y="854.15" name="unemployment rate"/>
 				<aux font_style="italic" font_weight="bold" x="3843.47" y="864.8" name="Real GDP in 2021c$ 1"/>
 				<aux font_style="italic" font_weight="bold" x="3952.93" y="828.96" name="Total CO2 Emissions 1"/>
-				<aux font_style="italic" font_weight="bold" x="4079.15" y="936.317" width="18" height="18" name="worker share of net income 1"/>
+				<aux font_style="italic" font_weight="bold" x="4198.1" y="1603.23" name="worker share of net income 1"/>
 				<aux font_style="italic" font_weight="bold" x="4308.51" y="767.26" name="Gini 1"/>
 				<aux font_style="italic" font_weight="bold" x="5891.45" y="866.558" name="Fraction\nforest removed 1"/>
 				<aux font_style="italic" font_weight="bold" x="5764.48" y="930.005" name="HANPP as fraction of\nHolocene net primary production 1"/>
@@ -6839,9 +6745,9 @@ Similarly, the concentration in cities (again global) has decreased from 37 to 2
 					</from>
 					<to>SDG_11a</to>
 				</connector>
-				<aux font_style="italic" font_weight="bold" x="4932.1" y="798.426" name="crop residue litter 1"/>
+				<aux font_style="italic" font_weight="bold" x="4879.19" y="793.89" name="crop residue litter 1"/>
 				<aux font_style="italic" font_weight="bold" x="4998.51" y="793.89" name="HANPP from harvest or destruction 1"/>
-				<connector uid="176" angle="71.9147">
+				<connector uid="176" angle="48.1335">
 					<from>crop_residue_litter_1</from>
 					<to>Biomass_footprint</to>
 				</connector>
@@ -6915,8 +6821,8 @@ Similarly, the concentration in cities (again global) has decreased from 37 to 2
 					<from>HANPP_as_fraction_of_Holocene_net_primary_production_High_risk_boundary_value</from>
 					<to>&quot;15a_yellow&quot;</to>
 				</connector>
-				<stacked_container uid="195" x="1623.05" y="201.401" width="144.932" height="201.488">
-					<graph width="144.932" height="201.488" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
+				<stacked_container uid="195" x="1580.86" y="199.298" width="187.125" height="203.591">
+					<graph width="187.125" height="203.591" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
 						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
 							<entity name="SDG_1a[*]"/>
 						</plot>
@@ -6928,8 +6834,8 @@ Similarly, the concentration in cities (again global) has decreased from 37 to 2
 						</plot>
 					</graph>
 				</stacked_container>
-				<stacked_container uid="196" x="1798.04" y="201.401" width="144.932" height="201.488">
-					<graph width="144.932" height="201.488" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
+				<stacked_container uid="196" x="1785.98" y="205.013" width="153.911" height="197.876">
+					<graph width="153.911" height="197.876" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
 						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
 							<entity name="SDG_1b[*]"/>
 						</plot>
@@ -6954,46 +6860,243 @@ Similarly, the concentration in cities (again global) has decreased from 37 to 2
 						</plot>
 					</graph>
 				</stacked_container>
-				<connector uid="198" angle="31.9404">
-					<from>income_shape</from>
-					<to>income_shape_copy</to>
-				</connector>
-				<aux font_style="italic" font_weight="bold" x="2551.02" y="945.004" name="total\nwater\nwithdrawal"/>
-				<stock font_style="italic" font_weight="bold" x="2670.96" y="959.09" name="available\nwater supply"/>
-				<aux x="2569.02" y="860.539" name="water stress"/>
-				<connector uid="199" angle="65.8767">
+				<aux font_style="italic" font_weight="bold" x="1565.8" y="530.964" name="total\nwater\nwithdrawal"/>
+				<stock font_style="italic" font_weight="bold" x="1579.49" y="467.057" name="available\nwater supply"/>
+				<aux x="1472.07" y="503.19" name="water stress"/>
+				<connector uid="199" angle="151.402">
 					<from>total_water_withdrawal</from>
 					<to>water_stress</to>
 				</connector>
-				<connector uid="200" angle="141.403">
+				<connector uid="200" angle="198.591">
 					<from>available_water_supply</from>
 					<to>water_stress</to>
 				</connector>
-				<aux x="2444.22" y="954.031" name="unit year"/>
-				<connector uid="201" angle="56.3845">
+				<aux x="1490.07" y="598.663" name="unit year"/>
+				<connector uid="201" angle="120.223">
 					<from>unit_year</from>
 					<to>water_stress</to>
 				</connector>
-				<connector uid="202" angle="199.629">
-					<from>
-						<alias uid="203"/>
-					</from>
-					<to>Water_income_threshold</to>
-				</connector>
-				<aux x="1349.22" y="563.688" name="water stress sensitivity\nof water income threshold"/>
-				<connector uid="204" angle="96.9197">
+				<aux x="1284.67" y="535.417" name="water stress sensitivity\nof water income threshold"/>
+				<connector uid="204" angle="123.639">
 					<from>water_stress_sensitivity_of_water_income_threshold</from>
 					<to>Water_income_threshold</to>
 				</connector>
-				<aux font_style="italic" font_weight="bold" x="1155.2" y="732.348" name="rel change in crop productivity\nfrom temperature"/>
-				<aux x="1344.87" y="732.348" name="temperature sensitivity\nof Hunger income threshold"/>
-				<connector uid="207" angle="37.8155">
-					<from>rel_change_in_crop_productivity_from_temperature</from>
+				<aux x="1255.07" y="467.057" name="relative water stress"/>
+				<aux x="1367.75" y="517.417" name="2000 Water\nincome threshold"/>
+				<connector uid="215" angle="214.88">
+					<from>relative_water_stress</from>
+					<to>Water_income_threshold</to>
+				</connector>
+				<connector uid="216" angle="189.81">
+					<from>&quot;2000_Water_income_threshold&quot;</from>
+					<to>Water_income_threshold</to>
+				</connector>
+				<aux x="6405.48" y="532.256" name="16 yellow"/>
+				<aux x="6405.48" y="657.432" name="16 green"/>
+				<stacked_container uid="221" x="6172.17" y="219.552" width="253.059" height="237.139">
+					<graph width="253.059" height="237.139" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
+						<plot color="red" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
+							<entity name='"16_yellow"'/>
+						</plot>
+						<plot color="#008F44" isee:keep_zero_visible="true" pen_width="1" index="1" show_y_axis="true">
+							<entity name='"16_green"'/>
+						</plot>
+						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="2" show_y_axis="true">
+							<entity name="SDG_16[*]"/>
+						</plot>
+					</graph>
+				</stacked_container>
+				<aux x="1618.1" y="1249.14" name="international poverty line"/>
+				<aux x="1610.32" y="1306.72" name="SDG 1"/>
+				<connector uid="226" angle="274.887">
+					<from>international_poverty_line</from>
+					<to>SDG_1</to>
+				</connector>
+				<connector uid="228" angle="240.827">
+					<from>total_income_copy</from>
+					<to>SDG_1</to>
+				</connector>
+				<connector uid="229" angle="214.137">
+					<from>shape_copy</from>
+					<to>SDG_1</to>
+				</connector>
+				<stacked_container uid="230" x="1535.3" y="1036.13" width="160.151" height="195.917">
+					<graph width="160.151" height="195.917" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
+						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
+							<entity name="SDG_1[*]"/>
+						</plot>
+						<plot color="red" isee:keep_zero_visible="true" pen_width="1" index="1" show_y_axis="true">
+							<entity name='"1_yellow"'/>
+						</plot>
+						<plot color="#008F44" isee:keep_zero_visible="true" pen_width="1" index="2" show_y_axis="true">
+							<entity name='"1_green"'/>
+						</plot>
+					</graph>
+				</stacked_container>
+				<text_box uid="231" x="742.289" y="130.271" width="429.297" height="47.5312">Determination of Income thresholds for the four access SDGs, with Food and Water being affected by &quot;biophysical breaks&quot;</text_box>
+				<aux x="4470.21" y="1347.25" name="SDG 10"/>
+				<aux x="4463.38" y="1260.71" name="10 green"/>
+				<aux x="4445.38" y="1177.12" name="10 yellow"/>
+				<aux font_style="italic" font_weight="bold" x="4424.21" y="1430.03" name="gross worker income"/>
+				<aux font_style="italic" font_weight="bold" x="4436.5" y="1505.88" name="Nominal GDP"/>
+				<connector uid="233" angle="68.9288">
+					<from>gross_worker_income</from>
+					<to>SDG_10</to>
+				</connector>
+				<connector uid="234" angle="5.37834">
+					<from>Nominal_GDP</from>
+					<to>SDG_10</to>
+				</connector>
+				<stacked_container uid="235" x="4395.13" y="938.617" width="145.293" height="202.046">
+					<graph width="145.293" height="202.046" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
+						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
+							<entity name="SDG_10[*]"/>
+						</plot>
+						<plot color="red" isee:keep_zero_visible="true" pen_width="1" index="1" show_y_axis="true">
+							<entity name='"10_yellow"'/>
+						</plot>
+						<plot color="#008F44" isee:keep_zero_visible="true" pen_width="1" index="2" show_y_axis="true">
+							<entity name='"10_green"'/>
+						</plot>
+					</graph>
+				</stacked_container>
+				<connector uid="237" angle="130.587">
+					<from>
+						<alias uid="236"/>
+					</from>
+					<to>SDG_10</to>
+				</connector>
+				<aux x="4927.18" y="540.421" name="unit Gt to t"/>
+				<connector uid="238" angle="5.31125">
+					<from>unit_Gt_to_t</from>
+					<to>Total_material_footprint</to>
+				</connector>
+				<aux x="4941.93" y="507.768" name="metal ore compensation factor"/>
+				<connector uid="239" angle="46.5382">
+					<from>metal_ore_compensation_factor</from>
+					<to>SDG_12</to>
+				</connector>
+				<aux x="5157.06" y="618.875" name="Non-metallic\ncorrection factor"/>
+				<connector uid="242" angle="176.805">
+					<from>&quot;Non-metallic_correction_factor&quot;</from>
+					<to>&quot;Non-metallic_material_footprint&quot;</to>
+				</connector>
+				<aux font_style="italic" font_weight="bold" x="1343.21" y="724.277" name="cropland inflation contribution"/>
+				<aux x="6298.7" y="744.362" name="Total government revenue"/>
+				<connector uid="244" angle="6.82433">
+					<from>Wet_biomass_material_footprint</from>
+					<to>Biomass_material_footprint</to>
+				</connector>
+				<aux font_style="italic" font_weight="bold" x="504.893" y="266.186" name="sophisticated\nincome shape"/>
+				<connector uid="245" angle="352.884">
+					<from>sophisticated_income_shape</from>
+					<to>income_shape_copy</to>
+				</connector>
+				<aux font_style="italic" font_weight="bold" x="1920.64" y="786.176" name="sophisticated\nincome shape 1"/>
+				<connector uid="246" angle="95.1566">
+					<from>sophisticated_income_shape_1</from>
+					<to>shape_copy</to>
+				</connector>
+				<aux x="1244.78" y="714.822" name="relative cropland\ninflation contribution"/>
+				<connector uid="247" angle="147.67">
+					<from>cropland_inflation_contribution</from>
+					<to>relative_cropland_inflation_contribution</to>
+				</connector>
+				<aux x="1276.67" y="660.07" name="cropland inflation sensitivity\nof Hunger income treshold"/>
+				<connector uid="248" angle="152.48">
+					<from>relative_cropland_inflation_contribution</from>
 					<to>Hunger_income_threshold</to>
 				</connector>
-				<connector uid="208" angle="128.803">
-					<from>temperature_sensitivity_of_Hunger_income_threshold</from>
+				<connector uid="249" angle="191.705">
+					<from>cropland_inflation_sensitivity_of_Hunger_income_treshold</from>
 					<to>Hunger_income_threshold</to>
+				</connector>
+				<aux x="1008.24" y="642.07" name="2000 Hunger\nincome threshold"/>
+				<connector uid="250" angle="342.051">
+					<from>&quot;2000_Hunger_income_threshold&quot;</from>
+					<to>Hunger_income_threshold</to>
+				</connector>
+				<aux x="809.562" y="598.663" name="reference hunger\nincome threshold for 2000 value"/>
+				<aux x="820.784" y="512.964" name="reference water\nincome threshold for 2000 value"/>
+				<connector uid="252" angle="327.582">
+					<from>income_shape_copy</from>
+					<to>reference_water_income_threshold_for_2000_value</to>
+				</connector>
+				<connector uid="253" angle="206.774">
+					<from>Water_SDG</from>
+					<to>reference_water_income_threshold_for_2000_value</to>
+				</connector>
+				<connector uid="255" angle="318.118">
+					<from>income_shape_copy</from>
+					<to>reference_hunger_income_threshold_for_2000_value</to>
+				</connector>
+				<connector uid="256" angle="203.706">
+					<from>Hunger_SDG</from>
+					<to>reference_hunger_income_threshold_for_2000_value</to>
+				</connector>
+				<connector uid="258" angle="301.856">
+					<from>&quot;per_capita_total_income_in_2021c$_1&quot;</from>
+					<to>reference_hunger_income_threshold_for_2000_value</to>
+				</connector>
+				<connector uid="259" angle="311.804">
+					<from>&quot;per_capita_total_income_in_2021c$_1&quot;</from>
+					<to>reference_water_income_threshold_for_2000_value</to>
+				</connector>
+				<aux font_style="italic" font_weight="bold" x="6303.55" y="865.676" name="real total public tax income 2021c$ 1"/>
+				<aux font_style="italic" font_weight="bold" x="6197.04" y="872.309" name="Real GDP in 2021c$"/>
+				<connector uid="264" angle="60.6927">
+					<from>&quot;Real_GDP_in_2021c$&quot;</from>
+					<to>Total_government_revenue</to>
+				</connector>
+				<connector uid="265" angle="82.7332">
+					<from>&quot;real_total_public_tax_income_2021c$_1&quot;</from>
+					<to>Total_government_revenue</to>
+				</connector>
+				<aux x="6260.15" y="538.535" name="SDG 16"/>
+				<connector uid="266" angle="86.8839">
+					<from>Total_government_revenue</from>
+					<to>SDG_16</to>
+				</connector>
+				<aux x="4386.13" y="694.788" name="SDG 10c"/>
+				<aux x="4411.11" y="525.578" name="10c yellow"/>
+				<aux x="4404.13" y="620.178" name="10c green"/>
+				<connector uid="268" angle="40.469">
+					<from>
+						<alias uid="267"/>
+					</from>
+					<to>SDG_10c</to>
+				</connector>
+				<stacked_container uid="269" x="4329.44" y="200.344" width="149.379" height="209.441">
+					<graph width="149.379" height="209.441" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
+						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
+							<entity name="SDG_10c[*]"/>
+						</plot>
+						<plot color="red" isee:keep_zero_visible="true" pen_width="1" index="1" show_y_axis="true">
+							<entity name='"10c_yellow"'/>
+						</plot>
+						<plot color="#008F44" isee:keep_zero_visible="true" pen_width="1" index="2" show_y_axis="true">
+							<entity name='"10c_green"'/>
+						</plot>
+					</graph>
+				</stacked_container>
+				<text_box uid="271" x="1485.38" y="133.564" width="260" height="58">The chosen SDG indicators</text_box>
+				<text_box uid="272" x="1485.38" y="953.94" width="260" height="58">Additional SDG indicators (not used)</text_box>
+				<aux x="1776.98" y="658.774" name="SDG 1a"/>
+				<connector uid="18" angle="129.608">
+					<from>shape_copy</from>
+					<to>SDG_1a</to>
+				</connector>
+				<connector uid="14" angle="85.4671">
+					<from>total_income_copy</from>
+					<to>SDG_1a</to>
+				</connector>
+				<connector uid="12" angle="268.853">
+					<from>extreme_poverty</from>
+					<to>SDG_1a</to>
+				</connector>
+				<connector uid="273" angle="180.879">
+					<from>water_stress</from>
+					<to>relative_water_stress</to>
 				</connector>
 				<alias color="blue" background="white" font_style="italic" uid="43" x="3575.1" y="743.375" width="18" height="18">
 					<shape type="circle" radius="18"/>
@@ -7014,13 +7117,24 @@ Similarly, the concentration in cities (again global) has decreased from 37 to 2
 				<alias font_style="italic" uid="194" x="1972.9" y="627.805" width="18" height="18">
 					<of>SDG_2</of>
 				</alias>
-				<alias color="blue" background="white" font_style="italic" uid="203" x="1403.17" y="463.387" width="18" height="18">
-					<shape type="circle" radius="18"/>
-					<of>water_stress</of>
+				<alias font_style="italic" uid="236" x="4538.33" y="1358.49" width="18" height="18">
+					<of>unit_percent</of>
+				</alias>
+				<alias font_style="italic" font_weight="bold" uid="267" x="4374.1" y="758.121" width="18" height="18">
+					<of>sophisticated_income_shape</of>
 				</alias>
 			</view>
 		</views>
 	</model>
+	<isee:controls>
+		<isee:control priority="interactive" name="Circular_Flow.S1_soph" value="-0.0367277927698915"/>
+		<isee:control priority="interactive" name="Circular_Flow.S2_soph" value="0.119497921811283"/>
+		<isee:control priority="interactive" name="Circular_Flow.S3" value="-0.288295021521748"/>
+		<isee:control priority="interactive" name="Circular_Flow.S4" value="-0.00319066030818641"/>
+		<isee:control priority="interactive" name="Circular_Flow.S6" value="-0.154694256627868"/>
+		<isee:control priority="interactive" name="SDG_Indicators.cropland_inflation_sensitivity_of_Hunger_income_treshold" value="0.856953850455206"/>
+		<isee:control priority="interactive" name="SDG_Indicators.water_stress_sensitivity_of_water_income_threshold" value="3.23739375985959"/>
+	</isee:controls>
 	<isee:user_controlled>
 		<ent name="Simulation End" preserve="true" lock="false"/>
 		<ent name="Government Regulations.GF tax on CO2e emissions" preserve="true" lock="false"/>
@@ -7066,6 +7180,11 @@ Similarly, the concentration in cities (again global) has decreased from 37 to 2
 		<ent name="Government Regulations.decision fraction of default covered by government insurance" preserve="true" lock="false"/>
 		<ent name="Government Regulations.insurance coverage level" preserve="true" lock="false"/>
 		<ent name="Government Regulations.insurance coverage start year" preserve="true" lock="false"/>
+		<ent name="Circular Flow.S1 soph" preserve="false" lock="false"/>
+		<ent name="Circular Flow.S2 soph" preserve="false" lock="false"/>
+		<ent name="Circular Flow.S3" preserve="false" lock="false"/>
+		<ent name="Circular Flow.S4" preserve="false" lock="false"/>
+		<ent name="Circular Flow.S6" preserve="false" lock="false"/>
 	</isee:user_controlled>
 	<macro name="EPSILON">
 		<eqn>output</eqn>
