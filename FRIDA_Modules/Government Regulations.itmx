@@ -51,7 +51,7 @@
 		<isee:time_format name="Builtin" type="adaptive"/>
 	</isee:time_formats>
 	<isee:number_format_extenders/>
-	<default_format/>
+	<isee:default_format/>
 	<model_units>
 		<unit name="Gh">
 			<eqn>Giga*h</eqn>
@@ -244,7 +244,7 @@
 	</model_units>
 	<model name="Government_Regulations">
 		<variables>
-			<aux name="forestation policy" access="output" isee:autocreated="true">
+			<aux name="forestation policy" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy}
 To determine the maximum afforestation rate per year, the distribution of all scenarios described in the AR6 report for the variable Land Cover|Forest|Afforestation and Reforestation was used as a basis 
 Based on this distribution, the median values ​​within the 90% quantile range were calculated for each year
@@ -260,14 +260,14 @@ THEN ILE_forestation_policy
 ELSE GF_forestation_policy</eqn>
 				<units>Mha/year</units>
 			</aux>
-			<aux name="start year" access="output">
+			<aux name="start year" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>2025</eqn>
 				<format precision="full"/>
 				<units>Year</units>
 			</aux>
-			<aux name="rate of decommissioning oil fossil\nfuel extraction capital" access="output">
+			<aux name="rate of decommissioning oil fossil\nfuel extraction capital" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>TIME</eqn>
@@ -278,7 +278,7 @@ ELSE GF_forestation_policy</eqn>
 				</gf>
 				<units>1/year</units>
 			</aux>
-			<aux name="rate of decommissioning coal fossil\nfuel extraction capital" access="output">
+			<aux name="rate of decommissioning coal fossil\nfuel extraction capital" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>TIME</eqn>
@@ -289,7 +289,7 @@ ELSE GF_forestation_policy</eqn>
 				</gf>
 				<units>1/year</units>
 			</aux>
-			<aux name="rate of decommissioning gas fossil\nfuel extraction capital" access="output">
+			<aux name="rate of decommissioning gas fossil\nfuel extraction capital" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>TIME</eqn>
@@ -300,13 +300,13 @@ ELSE GF_forestation_policy</eqn>
 				</gf>
 				<units>1/year</units>
 			</aux>
-			<aux name="tax on CO2e emissions" access="output" isee:autocreated="true">
+			<aux name="tax on CO2e emissions" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy}
 </doc>
 				<eqn>IF use_ILE_mode THEN ILE_tax_on_CO2e_emissions ELSE GF_tax_on_CO2e_emissions</eqn>
 				<units>c$/(tCO2e/year)</units>
 			</aux>
-			<aux name="tax on SO2 emissions" access="output" isee:autocreated="true">
+			<aux name="tax on SO2 emissions" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy}
 </doc>
 				<eqn>TIME</eqn>
@@ -317,7 +317,7 @@ ELSE GF_forestation_policy</eqn>
 				</gf>
 				<units>c$/(tSO2/year)</units>
 			</aux>
-			<aux name="Moratorium on fossil energy year" access="output" isee:autocreated="true">
+			<aux name="Moratorium on fossil energy year" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy}
 </doc>
 				<eqn>3000</eqn>
@@ -325,7 +325,7 @@ ELSE GF_forestation_policy</eqn>
 				<range min="2070" max="2150"/>
 				<units>Year</units>
 			</aux>
-			<aux name="tax rate on newly installed\nhydropower capacity" access="output" isee:autocreated="true">
+			<aux name="tax rate on newly installed\nhydropower capacity" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy}
 </doc>
 				<eqn>IF use_ILE_mode 
@@ -333,7 +333,7 @@ THEN ILE_tax_rate_on_newly_installed_hydropower_capacity
 ELSE GF_tax_rate_on_newly_installed_hydropower_capacity</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="tax rate on newly installed\nnuclear energy capacity" access="output" isee:autocreated="true">
+			<aux name="tax rate on newly installed\nnuclear energy capacity" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy}
 </doc>
 				<eqn>IF use_ILE_mode 
@@ -341,7 +341,7 @@ THEN ILE_tax_rate_on_newly_installed_nuclear_energy_capacity
 ELSE GF_tax_rate_on_newly_installed_nuclear_energy_capacity</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="tax rate on newly installed\ncoal extraction capacity" access="output">
+			<aux name="tax rate on newly installed\ncoal extraction capacity" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>IF use_ILE_mode 
@@ -349,7 +349,7 @@ THEN ILE_tax_rate_on_newly_installed_coal_extraction_capacity
 ELSE GF_tax_rate_on_newly_installed_coal_extraction_capacity</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="tax rate on newly installed\ncoal energy production capacity" access="output" isee:autocreated="true">
+			<aux name="tax rate on newly installed\ncoal energy production capacity" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy}
 </doc>
 				<eqn>IF use_ILE_mode 
@@ -357,7 +357,7 @@ THEN ILE_tax_rate_on_newly_installed_coal_energy_production_capacity
 ELSE GF_tax_rate_on_newly_installed_coal_energy_production_capacity</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="tax rate on newly installed\noil extraction capacity" access="output">
+			<aux name="tax rate on newly installed\noil extraction capacity" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>IF use_ILE_mode 
@@ -365,7 +365,7 @@ THEN ILE_tax_rate_on_newly_installed_oil_extraction_capacity
 ELSE GF_tax_rate_on_newly_installed_oil_extraction_capacity</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="tax rate on newly installed\noil energy production capacity" access="output" isee:autocreated="true">
+			<aux name="tax rate on newly installed\noil energy production capacity" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy}
 </doc>
 				<eqn>IF use_ILE_mode 
@@ -373,7 +373,7 @@ THEN ILE_tax_rate_on_newly_installed_oil_energy_production_capacity
 ELSE GF_tax_rate_on_newly_installed_oil_energy_production_capacity</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="tax rate on newly installed\ngas extraction capacity" access="output">
+			<aux name="tax rate on newly installed\ngas extraction capacity" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>IF use_ILE_mode 
@@ -381,7 +381,7 @@ THEN ILE_tax_rate_on_newly_installed_gas_extraction_capacity
 ELSE GF_tax_rate_on_newly_installed_gas_extraction_capacity</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="tax rate on newly installed\ngas energy production capacity" access="output" isee:autocreated="true">
+			<aux name="tax rate on newly installed\ngas energy production capacity" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy}
 </doc>
 				<eqn>IF use_ILE_mode 
@@ -389,7 +389,7 @@ THEN ILE_tax_rate_on_newly_installed_gas_energy_production_capacity
 ELSE GF_tax_rate_on_newly_installed_gas_energy_production_capacity</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="tax rate on newly installed\nbio energy capacity" access="output" isee:autocreated="true">
+			<aux name="tax rate on newly installed\nbio energy capacity" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy}
 </doc>
 				<eqn>IF use_ILE_mode 
@@ -397,7 +397,7 @@ THEN ILE_tax_rate_on_newly_installed_bio_energy_capacity
 ELSE GF_tax_rate_on_newly_installed_bio_energy_capacity</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="concrete residential and service\nmaintenance policy" access="output">
+			<aux name="concrete residential and service\nmaintenance policy" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>TIME</eqn>
@@ -408,7 +408,7 @@ ELSE GF_tax_rate_on_newly_installed_bio_energy_capacity</eqn>
 				</gf>
 				<units>dmnl</units>
 			</aux>
-			<aux name="concrete infrastructure maintenance policy" access="output">
+			<aux name="concrete infrastructure maintenance policy" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>TIME</eqn>
@@ -419,7 +419,7 @@ ELSE GF_tax_rate_on_newly_installed_bio_energy_capacity</eqn>
 				</gf>
 				<units>dmnl</units>
 			</aux>
-			<aux name="switch animal product\nefficiency policy" access="output">
+			<aux name="switch animal product\nefficiency policy" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
@@ -427,7 +427,7 @@ ELSE GF_tax_rate_on_newly_installed_bio_energy_capacity</eqn>
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="animal product\nefficiency policy" access="output">
+			<aux name="animal product\nefficiency policy" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>TIME</eqn>
@@ -438,7 +438,7 @@ ELSE GF_tax_rate_on_newly_installed_bio_energy_capacity</eqn>
 				</gf>
 				<units>dmnl</units>
 			</aux>
-			<aux name="switch irrigation fraction policy" access="output">
+			<aux name="switch irrigation fraction policy" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
@@ -446,7 +446,7 @@ ELSE GF_tax_rate_on_newly_installed_bio_energy_capacity</eqn>
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="GF irrigation fraction\npolicy">
+			<aux name="GF irrigation fraction\npolicy" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>TIME</eqn>
@@ -457,7 +457,7 @@ ELSE GF_tax_rate_on_newly_installed_bio_energy_capacity</eqn>
 				</gf>
 				<units>dmnl</units>
 			</aux>
-			<aux name="switch non agricultural\nwater use policy" access="output">
+			<aux name="switch non agricultural\nwater use policy" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
@@ -465,7 +465,7 @@ ELSE GF_tax_rate_on_newly_installed_bio_energy_capacity</eqn>
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="non agricultural\nwater use policy" access="output">
+			<aux name="non agricultural\nwater use policy" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>IF use_ILE_mode 
@@ -473,7 +473,7 @@ THEN ILE_non_agricultural_water_use_policy
 ELSE GF_non_agricultural_water_use_policy</eqn>
 				<units>m^3/Mp/year</units>
 			</aux>
-			<aux name="irrigation efficiency multiplier" access="output">
+			<aux name="irrigation efficiency multiplier" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>TIME</eqn>
@@ -484,7 +484,7 @@ ELSE GF_non_agricultural_water_use_policy</eqn>
 				</gf>
 				<units>dmnl</units>
 			</aux>
-			<aux name="minimum share of coal emissions stored" access="output" isee:autocreated="true">
+			<aux name="minimum share of coal emissions stored" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy}
 </doc>
 				<eqn>TIME</eqn>
@@ -495,7 +495,7 @@ ELSE GF_non_agricultural_water_use_policy</eqn>
 				</gf>
 				<units>dmnl</units>
 			</aux>
-			<aux name="minimum share of oil\nemissions stored" access="output" isee:autocreated="true">
+			<aux name="minimum share of oil\nemissions stored" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy}
 </doc>
 				<eqn>TIME</eqn>
@@ -506,7 +506,7 @@ ELSE GF_non_agricultural_water_use_policy</eqn>
 				</gf>
 				<units>dmnl</units>
 			</aux>
-			<aux name="minimum share of gas\nemissions stored" access="output" isee:autocreated="true">
+			<aux name="minimum share of gas\nemissions stored" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy}
 </doc>
 				<eqn>TIME</eqn>
@@ -517,7 +517,7 @@ ELSE GF_non_agricultural_water_use_policy</eqn>
 				</gf>
 				<units>dmnl</units>
 			</aux>
-			<aux name="minimum share of biofuel process\nemissions stored" access="output" isee:autocreated="true">
+			<aux name="minimum share of biofuel process\nemissions stored" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy}
 </doc>
 				<eqn>TIME</eqn>
@@ -528,19 +528,19 @@ ELSE GF_non_agricultural_water_use_policy</eqn>
 				</gf>
 				<units>dmnl</units>
 			</aux>
-			<aux name="biofuels CO2e emissions tax reduction share" access="output" isee:autocreated="true">
+			<aux name="biofuels CO2e emissions tax reduction share" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="biofuels SO2 emissions\ntax reduction share" access="output" isee:autocreated="true">
+			<aux name="biofuels SO2 emissions\ntax reduction share" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="inflation goal policy" access="output">
+			<aux name="inflation goal policy" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>0.02</eqn>
@@ -548,7 +548,7 @@ ELSE GF_non_agricultural_water_use_policy</eqn>
 				<range min="0" max="0.1"/>
 				<units>1/year</units>
 			</aux>
-			<aux name="unemployment goal policy" access="output">
+			<aux name="unemployment goal policy" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>0.05</eqn>
@@ -556,33 +556,33 @@ ELSE GF_non_agricultural_water_use_policy</eqn>
 				<range min="0" max="0.15"/>
 				<units>dmnl</units>
 			</aux>
-			<isee:placeholder name="fossil extraction\ncapacity placeholder" isee:derived_units="true">
+			<isee:placeholder name="fossil extraction\ncapacity placeholder" ai_state="B" isee:derived_units="true">
 				<eqn>Government_Regulations.tax_rate_on_newly_installed_coal_extraction_capacity{Coal} + Government_Regulations.tax_rate_on_newly_installed_oil_extraction_capacity{Oil} + Government_Regulations.tax_rate_on_newly_installed_gas_extraction_capacity{Gas}</eqn>
 				<units>c$/(kWh/Years)</units>
 			</isee:placeholder>
-			<isee:placeholder name="fossil production\ncapacity placeholder" isee:derived_units="true">
+			<isee:placeholder name="fossil production\ncapacity placeholder" ai_state="B" isee:derived_units="true">
 				<eqn>Government_Regulations.tax_rate_on_newly_installed_coal_energy_production_capacity{Coal} + Government_Regulations.tax_rate_on_newly_installed_oil_energy_production_capacity{Oil} + Government_Regulations.tax_rate_on_newly_installed_gas_energy_production_capacity{Gas}</eqn>
 				<units>c$/(kWh/Years)</units>
 			</isee:placeholder>
-			<isee:placeholder name="renewable capacity placeholder" isee:derived_units="true">
+			<isee:placeholder name="renewable capacity placeholder" ai_state="B" isee:derived_units="true">
 				<eqn>Government_Regulations.tax_rate_on_newly_installed_solar_energy_capacity{Solar} + Government_Regulations.tax_rate_on_newly_installed_wind_energy_capacity{Wind} + Government_Regulations.tax_rate_on_newly_installed_hydropower_capacity{Hydropower} + Government_Regulations.tax_rate_on_newly_installed_nuclear_energy_capacity{Nuclear} + Government_Regulations.tax_rate_on_newly_installed_bio_energy_capacity{Bio Energy}</eqn>
 				<units>c$/(kWh/Years)</units>
 			</isee:placeholder>
-			<isee:placeholder name="rate of decommissioning\nextraction capital" isee:derived_units="true">
+			<isee:placeholder name="rate of decommissioning\nextraction capital" ai_state="B" isee:derived_units="true">
 				<eqn>Government_Regulations.rate_of_decommissioning_coal_fossil_fuel_extraction_capital{Coal} + Government_Regulations.rate_of_decommissioning_oil_fossil_fuel_extraction_capital{Oil} + Government_Regulations.rate_of_decommissioning_gas_fossil_fuel_extraction_capital{Gas}</eqn>
 				<units>1/year</units>
 			</isee:placeholder>
-			<isee:placeholder name="share of emissions stored" isee:derived_units="true">
+			<isee:placeholder name="share of emissions stored" ai_state="B" isee:derived_units="true">
 				<eqn>Government_Regulations.minimum_share_of_coal_emissions_stored{Coal} + Government_Regulations.minimum_share_of_oil_emissions_stored{Oil} + Government_Regulations.minimum_share_of_gas_emissions_stored{Gas} + Government_Regulations.minimum_share_of_biofuel_process_emissions_stored{Biofuel}</eqn>
 				<units>dmnl</units>
 			</isee:placeholder>
-			<aux name="wage tax policy" access="output" isee:autocreated="true">
+			<aux name="wage tax policy" ai_state="B" access="output" isee:autocreated="true">
 				<eqn>wage_tax_policy_input/100</eqn>
 				<format precision="0.01"/>
 				<range min="0.05" max="0.5"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="switch wage tax policy" access="output" isee:autocreated="true">
+			<aux name="switch wage tax policy" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
@@ -590,20 +590,20 @@ ELSE GF_non_agricultural_water_use_policy</eqn>
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="profit tax policy" access="output" isee:autocreated="true">
+			<aux name="profit tax policy" ai_state="B" access="output" isee:autocreated="true">
 				<eqn>profit_tax_policy_input/100</eqn>
 				<format precision="0.01"/>
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="time to implement\nwage tax policy" access="output" isee:autocreated="true">
+			<aux name="time to implement\nwage tax policy" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy}
 </doc>
 				<eqn>5</eqn>
 				<range min="5" max="75"/>
 				<units>years</units>
 			</aux>
-			<aux name="wage tax policy\nstart year" access="output">
+			<aux name="wage tax policy\nstart year" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>2025</eqn>
@@ -611,7 +611,7 @@ ELSE GF_non_agricultural_water_use_policy</eqn>
 				<range min="2025" max="2100"/>
 				<units>Year</units>
 			</aux>
-			<aux name="Residential and Service\nbuildings longevity policy" access="output" isee:autocreated="true">
+			<aux name="Residential and Service\nbuildings longevity policy" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy}
 This policy lever simulates stricter/looser building standards for concrete structures. This can be used to explore scenarios where the service life of concrete structures is extended/reduced due to policy decisions.</doc>
 				<eqn>TIME</eqn>
@@ -623,7 +623,7 @@ This policy lever simulates stricter/looser building standards for concrete stru
 				</gf>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Infrastructure\nbuildings longevity policy" access="output" isee:autocreated="true">
+			<aux name="Infrastructure\nbuildings longevity policy" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy}
 This policy lever simulates stricter/looser building standards for concrete structures. This can be used to explore scenarios where the service life of concrete structures is extended/reduced due to policy decisions.</doc>
 				<eqn>TIME</eqn>
@@ -635,13 +635,13 @@ This policy lever simulates stricter/looser building standards for concrete stru
 				</gf>
 				<units>dmnl</units>
 			</aux>
-			<aux name="wealth tax policy" access="output" isee:autocreated="true">
+			<aux name="wealth tax policy" ai_state="B" access="output" isee:autocreated="true">
 				<eqn>wealth_tax_policy_input/100</eqn>
 				<format precision="0.001"/>
 				<range min="0" max="0.02"/>
 				<units>1/year</units>
 			</aux>
-			<aux name="government debt to\nGDP ratio target" access="output">
+			<aux name="government debt to\nGDP ratio target" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>1.2</eqn>
@@ -649,35 +649,35 @@ This policy lever simulates stricter/looser building standards for concrete stru
 				<range min="0.5" max="2"/>
 				<units>year</units>
 			</aux>
-			<aux name="minimum percentage of\ntaxes spent by government" access="output" isee:autocreated="true">
+			<aux name="minimum percentage of\ntaxes spent by government" ai_state="B" access="output" isee:autocreated="true">
 				<eqn>minimum_percentage_of_taxes_spent_by_government_policy/100</eqn>
 				<format precision="0.01"/>
 				<range min="0.5" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<isee:placeholder name="concrete policy" isee:derived_units="true">
+			<isee:placeholder name="concrete policy" ai_state="B" isee:derived_units="true">
 				<eqn>Government_Regulations.concrete_residential_and_service_maintenance_policy{Residential and Service Maintenance Fraction} + Government_Regulations.concrete_infrastructure_maintenance_policy{Infrastructure Maintenance Fraction} + Government_Regulations.Residential_and_Service_buildings_longevity_policy{Residential and Service Longevity Multiplier} + Government_Regulations.Infrastructure_buildings_longevity_policy{Infrastructure Longevity Multiplier}</eqn>
 				<units>dmnl</units>
 			</isee:placeholder>
-			<aux name="No SLR adaptation strategy" access="output" isee:autocreated="true">
+			<aux name="No SLR adaptation strategy" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy}
 </doc>
 				<eqn>1</eqn>
 				<units>1</units>
 			</aux>
-			<aux name="Protection as SLR\nadaptation strategy" access="output" isee:autocreated="true">
+			<aux name="Protection as SLR\nadaptation strategy" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
 				<units>1</units>
 			</aux>
-			<aux name="Retreat as SLR adaptation strategy" access="output" isee:autocreated="true">
+			<aux name="Retreat as SLR adaptation strategy" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
 				<units>1</units>
 			</aux>
-			<aux name="additional transfers policy" access="output" isee:autocreated="true">
+			<aux name="additional transfers policy" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy}
 </doc>
 				<eqn>TIME</eqn>
@@ -688,14 +688,14 @@ This policy lever simulates stricter/looser building standards for concrete stru
 				</gf>
 				<units>dmnl</units>
 			</aux>
-			<aux name="time for government\nto change\nthe debt to GDP ratio target">
+			<aux name="time for government\nto change\nthe debt to GDP ratio target" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>10</eqn>
 				<range min="5" max="50"/>
 				<units>years</units>
 			</aux>
-			<aux name="computed government debt to GDP ratio target" access="output" isee:autocreated="true">
+			<aux name="computed government debt to GDP ratio target" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -703,7 +703,7 @@ This policy lever simulates stricter/looser building standards for concrete stru
 RAMP((government_debt_to_GDP_ratio_target-calibration_period_government_debt_to_GDP_ratio_target)/time_for_government_to_change_the_debt_to_GDP_ratio_target, debt_to_gdp_level_start_year, debt_to_gdp_level_start_year+time_for_government_to_change_the_debt_to_GDP_ratio_target)</eqn>
 				<units>year</units>
 			</aux>
-			<aux name="calibration period\ngovernment debt to GDP ratio target">
+			<aux name="calibration period\ngovernment debt to GDP ratio target" ai_state="B">
 				<doc>${Assumption}
 </doc>
 				<dimensions>
@@ -713,7 +713,7 @@ RAMP((government_debt_to_GDP_ratio_target-calibration_period_government_debt_to_
 				<range min="1" max="1.5"/>
 				<units>year</units>
 			</aux>
-			<aux name="time to start\ncentral bank inflation\npolicy">
+			<aux name="time to start\ncentral bank inflation\npolicy" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>2025</eqn>
@@ -721,7 +721,7 @@ RAMP((government_debt_to_GDP_ratio_target-calibration_period_government_debt_to_
 				<range min="2025" max="2075"/>
 				<units>Year</units>
 			</aux>
-			<aux name="max change per year in inflation" access="output">
+			<aux name="max change per year in inflation" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>.001</eqn>
@@ -729,7 +729,7 @@ RAMP((government_debt_to_GDP_ratio_target-calibration_period_government_debt_to_
 				<range min="0.0001" max="0.02"/>
 				<units>1/year^2</units>
 			</aux>
-			<aux name="max change per year\nin unemployment" access="output">
+			<aux name="max change per year\nin unemployment" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>.001</eqn>
@@ -737,7 +737,7 @@ RAMP((government_debt_to_GDP_ratio_target-calibration_period_government_debt_to_
 				<range min="0.0001" max="0.02"/>
 				<units>1/year</units>
 			</aux>
-			<aux name="actual inflation goal" access="output">
+			<aux name="actual inflation goal" ai_state="B" access="output">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -754,7 +754,7 @@ RAMP((government_debt_to_GDP_ratio_target-calibration_period_government_debt_to_
 				<range min="0.01" max="0.04"/>
 				<units>1/year</units>
 			</aux>
-			<aux name="actual unemployment goal" access="output">
+			<aux name="actual unemployment goal" ai_state="B" access="output">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -771,7 +771,7 @@ RAMP((government_debt_to_GDP_ratio_target-calibration_period_government_debt_to_
 				<range min="0.02" max="0.08"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="tax rate on newly installed\nsolar energy capacity" access="output" isee:autocreated="true">
+			<aux name="tax rate on newly installed\nsolar energy capacity" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy}
 </doc>
 				<eqn>IF use_ILE_mode 
@@ -779,7 +779,7 @@ THEN ILE_tax_rate_on_newly_installed_solar_energy_capacity
 ELSE GF_tax_rate_on_newly_installed_solar_energy_capacity</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="tax rate on newly installed\nwind energy capacity" access="output" isee:autocreated="true">
+			<aux name="tax rate on newly installed\nwind energy capacity" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy}
 </doc>
 				<eqn>IF use_ILE_mode 
@@ -787,7 +787,7 @@ THEN ILE_tax_rate_on_newly_installed_wind_energy_capacity
 ELSE GF_tax_rate_on_newly_installed_wind_energy_capacity</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="SLR adaptation start year" access="output">
+			<aux name="SLR adaptation start year" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>2025</eqn>
@@ -795,7 +795,7 @@ ELSE GF_tax_rate_on_newly_installed_wind_energy_capacity</eqn>
 				<range min="2025" max="2100"/>
 				<units>Year</units>
 			</aux>
-			<aux name="time to start\ncentral bank\nunemployment policy">
+			<aux name="time to start\ncentral bank\nunemployment policy" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>2025</eqn>
@@ -803,7 +803,7 @@ ELSE GF_tax_rate_on_newly_installed_wind_energy_capacity</eqn>
 				<range min="2025" max="2075"/>
 				<units>Year</units>
 			</aux>
-			<aux name="debt to gdp level start year">
+			<aux name="debt to gdp level start year" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>2025</eqn>
@@ -811,7 +811,7 @@ ELSE GF_tax_rate_on_newly_installed_wind_energy_capacity</eqn>
 				<range min="2025" max="2100"/>
 				<units>Year</units>
 			</aux>
-			<aux name="switch profit tax policy" access="output" isee:autocreated="true">
+			<aux name="switch profit tax policy" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
@@ -819,14 +819,14 @@ ELSE GF_tax_rate_on_newly_installed_wind_energy_capacity</eqn>
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="time to implement\nprofit tax policy" access="output" isee:autocreated="true">
+			<aux name="time to implement\nprofit tax policy" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy}
 </doc>
 				<eqn>5</eqn>
 				<range min="5" max="75"/>
 				<units>years</units>
 			</aux>
-			<aux name="profit tax policy\nstart year" access="output">
+			<aux name="profit tax policy\nstart year" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>2025</eqn>
@@ -834,14 +834,14 @@ ELSE GF_tax_rate_on_newly_installed_wind_energy_capacity</eqn>
 				<range min="2025" max="2100"/>
 				<units>Year</units>
 			</aux>
-			<aux name="time to implement\nwealth tax policy" access="output" isee:autocreated="true">
+			<aux name="time to implement\nwealth tax policy" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy}
 </doc>
 				<eqn>5</eqn>
 				<range min="5" max="75"/>
 				<units>years</units>
 			</aux>
-			<aux name="wealth tax policy\nstart year" access="output">
+			<aux name="wealth tax policy\nstart year" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>2025</eqn>
@@ -849,14 +849,14 @@ ELSE GF_tax_rate_on_newly_installed_wind_energy_capacity</eqn>
 				<range min="2025" max="2100"/>
 				<units>Year</units>
 			</aux>
-			<aux name="Maximum investment into CCS as share of private investment" access="output" isee:autocreated="true">
+			<aux name="Maximum investment into CCS as share of private investment" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy,No Sensi}
 </doc>
 				<eqn>10</eqn>
 				<range min="0" max="0.2"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="sustainable farming\npolicy" access="output" isee:autocreated="true">
+			<aux name="sustainable farming\npolicy" ai_state="B" access="output" isee:autocreated="true">
 				<eqn>TIME</eqn>
 				<gf>
 					<xscale min="2020" max="2100"/>
@@ -865,7 +865,7 @@ ELSE GF_tax_rate_on_newly_installed_wind_energy_capacity</eqn>
 				</gf>
 				<units>dmnl</units>
 			</aux>
-			<aux name="switch sustainable farming policy" access="output">
+			<aux name="switch sustainable farming policy" ai_state="B" access="output">
 				<doc>${Policy}</doc>
 				<eqn>0</eqn>
 				<format precision="1"/>
@@ -878,13 +878,13 @@ THEN ILE_share_of_ccs_storage_costs_covered_by_the_government
 ELSE GF_share_of_ccs_storage_costs_covered_by_the_government</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="central bank led investment\npolicy start year" access="output" isee:autocreated="true">
+			<aux name="central bank led investment\npolicy start year" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy}
 </doc>
 				<eqn>3000</eqn>
 				<units>year</units>
 			</aux>
-			<group name="Climate-driven default\npublic investment policy" run="false">
+			<group name="Climate-driven default\npublic investment policy" ai_state="B" run="false">
 				<entity name="central_bank_led_investment_policy_start_year"/>
 				<entity name="fraction_of_public_investments_financed_by_taxation"/>
 				<entity name="government_run_investment_policy_start_year"/>
@@ -895,13 +895,13 @@ ELSE GF_share_of_ccs_storage_costs_covered_by_the_government</eqn>
 				<entity name="share_of_public_investments_financed_by_wealth_taxation"/>
 				<entity name="sum_of_public_investment_tax_share"/>
 			</group>
-			<aux name="government run investment\npolicy start year" access="output" isee:autocreated="true">
+			<aux name="government run investment\npolicy start year" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy}
 </doc>
 				<eqn>3000</eqn>
 				<units>year</units>
 			</aux>
-			<aux name="fraction of public investments\nfinanced by taxation" access="output" isee:autocreated="true">
+			<aux name="fraction of public investments\nfinanced by taxation" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy}
 This variable is to address what share of gov run public investment is paid by taxes.</doc>
 				<eqn>0.8</eqn>
@@ -909,7 +909,7 @@ This variable is to address what share of gov run public investment is paid by t
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="share of public investments\nfinanced by wage taxation" access="output" isee:autocreated="true">
+			<aux name="share of public investments\nfinanced by wage taxation" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy}
 The purpose is to understand how government split the burden of different tax to fund the public investment, especially how much % of policy carried by wage taxation </doc>
 				<eqn>0.25</eqn>
@@ -917,7 +917,7 @@ The purpose is to understand how government split the burden of different tax to
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="share of public investments\nfinanced by profit taxation" access="output" isee:autocreated="true">
+			<aux name="share of public investments\nfinanced by profit taxation" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy}
 The purpose is to understand how government split the burden of different tax to fund the public investment, especially how much % of policy carried by profit taxation </doc>
 				<eqn>0.25</eqn>
@@ -925,7 +925,7 @@ The purpose is to understand how government split the burden of different tax to
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="share of public investments\nfinanced by rent taxation" access="output" isee:autocreated="true">
+			<aux name="share of public investments\nfinanced by rent taxation" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy}
 The purpose is to understand how government split the burden of different tax to fund the public investment, especially how much % of policy carried by rent taxation </doc>
 				<eqn>0.25</eqn>
@@ -933,7 +933,7 @@ The purpose is to understand how government split the burden of different tax to
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="share of public investments\nfinanced by wealth taxation" access="output" isee:autocreated="true">
+			<aux name="share of public investments\nfinanced by wealth taxation" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy}
 The purpose is to understand how government split the burden of different tax to fund the public investment, especially how much % of policy carried by wealth taxation </doc>
 				<eqn>0.25</eqn>
@@ -941,7 +941,7 @@ The purpose is to understand how government split the burden of different tax to
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="sum of public\ninvestment tax share">
+			<aux name="sum of public\ninvestment tax share" ai_state="B">
 				<eqn>share_of_public_investments_financed_by_rent_taxation+
 share_of_public_investments_financed_by_profit_taxation+
 share_of_public_investments_financed_by_wage_taxation+
@@ -958,7 +958,7 @@ share_of_public_investments_financed_by_wealth_taxation</eqn>
 					</threshold>
 				</event_poster>
 			</aux>
-			<aux name="growth rate target for\ngovernment public investments" access="output" isee:autocreated="true">
+			<aux name="growth rate target for\ngovernment public investments" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy}
 This is the desired annual real GDP growth rate the policy tries to support.</doc>
 				<eqn>0.04</eqn>
@@ -966,7 +966,7 @@ This is the desired annual real GDP growth rate the policy tries to support.</do
 				<range min="0" max="0.1"/>
 				<units>1/year</units>
 			</aux>
-			<aux name="share of excess atmospheric\nCO2 stored" access="output">
+			<aux name="share of excess atmospheric\nCO2 stored" ai_state="B" access="output">
 				<eqn>TIME</eqn>
 				<gf>
 					<xscale min="2020" max="2100"/>
@@ -975,7 +975,7 @@ This is the desired annual real GDP growth rate the policy tries to support.</do
 				</gf>
 				<units>dmnl/year</units>
 			</aux>
-			<group name="Climate-driven default\ninsurance policy" run="false">
+			<group name="Climate-driven default\ninsurance policy" ai_state="B" run="false">
 				<entity name="base_fraction_of_loans_insured"/>
 				<entity name="decision_fraction_of_default_covered_by_central_bank_insurance"/>
 				<entity name="decision_fraction_of_default_covered_by_government_insurance"/>
@@ -993,21 +993,21 @@ This is the desired annual real GDP growth rate the policy tries to support.</do
 				<eqn>IF use_ILE_mode = 1 THEN ILE_fraction_of_loans_insured ELSE base_fraction_of_loans_insured</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="insurance coverage time\nto implement">
+			<aux name="insurance coverage time\nto implement" ai_state="B">
 				<doc>${Policy}
 A policy parameter sets how long (duration) it takes to ramp from 0 to first-level coverage</doc>
 				<eqn>1</eqn>
 				<format precision="0.01"/>
 				<units>Year</units>
 			</aux>
-			<aux name="insurance coverage\nstart year">
+			<aux name="insurance coverage\nstart year" ai_state="B">
 				<doc>${Policy}
 A policy parameter sets the year the insurance policy starts.</doc>
 				<eqn>2030</eqn>
 				<format precision="1"/>
 				<units>Year</units>
 			</aux>
-			<aux name="insurance coverage level">
+			<aux name="insurance coverage level" ai_state="B">
 				<doc>${Policy}
 A policy parameter sets how much the first target coverage level, in percent</doc>
 				<eqn>70</eqn>
@@ -1015,7 +1015,7 @@ A policy parameter sets how much the first target coverage level, in percent</do
 				<range min="0" max="100"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="decision fraction of default\ncovered by government insurance">
+			<aux name="decision fraction of default\ncovered by government insurance" ai_state="B">
 				<doc>${Policy}
 A policy parameter sets how much of climate-caused risky defaults  absorbed or funded by government  insurance absorbs.</doc>
 				<eqn>0</eqn>
@@ -1023,7 +1023,7 @@ A policy parameter sets how much of climate-caused risky defaults  absorbed or f
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="decision fraction of default\ncovered by central\nbank insurance">
+			<aux name="decision fraction of default\ncovered by central\nbank insurance" ai_state="B">
 				<doc>${Policy}
 A policy parameter sets how much of climate-caused risky defaults  absorbed or funded by central bank insurance.</doc>
 				<eqn>0</eqn>
@@ -1044,13 +1044,13 @@ A policy parameter sets how much of climate-caused risky defaults absorbed or fu
 				<eqn>IF use_ILE_mode = 1 THEN 1 ELSE decision_fraction_of_default_covered_by_private_insurance</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="total insurance coverage">
+			<aux name="total insurance coverage" ai_state="B">
 				<doc>This variable is the total of funding-share decisions.
 </doc>
 				<eqn>effective_decision_fraction_of_default_covered_by_private_insurance + decision_fraction_of_default_covered_by_central_bank_insurance + decision_fraction_of_default_covered_by_government_insurance</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="fraction of default\ncovered by private insurance" access="output" isee:autocreated="true">
+			<aux name="fraction of default\ncovered by private insurance" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy}
 A policy parameter sets how much of climate-caused risky defaults private insurance absorbs.</doc>
 				<eqn>effective_decision_fraction_of_default_covered_by_private_insurance//total_insurance_coverage*fraction_of_loans_insured</eqn>
@@ -1058,7 +1058,7 @@ A policy parameter sets how much of climate-caused risky defaults private insura
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="fraction of default covered\nby central bank insurance" access="output" isee:autocreated="true">
+			<aux name="fraction of default covered\nby central bank insurance" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy}
 This parameter specifies the share of climate-caused risky defaults that the central bank agrees to cover through its insurance intervention.</doc>
 				<eqn>decision_fraction_of_default_covered_by_central_bank_insurance//total_insurance_coverage*fraction_of_loans_insured</eqn>
@@ -1066,7 +1066,7 @@ This parameter specifies the share of climate-caused risky defaults that the cen
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="fraction of default covered\nby government insurance" access="output" isee:autocreated="true">
+			<aux name="fraction of default covered\nby government insurance" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy}
 This parameter determines the share of climate-caused risky defaults that the government agrees to absorb.</doc>
 				<eqn>decision_fraction_of_default_covered_by_government_insurance//total_insurance_coverage*fraction_of_loans_insured</eqn>
@@ -1074,7 +1074,7 @@ This parameter determines the share of climate-caused risky defaults that the go
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<group name="Energy Policy" run="false">
+			<group name="Energy Policy" ai_state="B" run="false">
 				<entity name="actual_tax_on_CO2e_emissions"/>
 				<entity name="biofuels_CO2e_emissions_tax_reduction_share"/>
 				<entity name="biofuels_SO2_emissions_tax_reduction_share"/>
@@ -1135,14 +1135,14 @@ This parameter determines the share of climate-caused risky defaults that the go
 				<entity name="tax_rate_on_newly_installed_solar_energy_capacity"/>
 				<entity name="tax_rate_on_newly_installed_wind_energy_capacity"/>
 			</group>
-			<group name="Concrete Policy Sector" run="false">
+			<group name="Concrete Policy Sector" ai_state="B" run="false">
 				<entity name="concrete_infrastructure_maintenance_policy"/>
 				<entity name="concrete_policy"/>
 				<entity name="concrete_residential_and_service_maintenance_policy"/>
 				<entity name="Infrastructure_buildings_longevity_policy"/>
 				<entity name="Residential_and_Service_buildings_longevity_policy"/>
 			</group>
-			<group name="Econ Policy Sector" run="false">
+			<group name="Econ Policy Sector" ai_state="B" run="false">
 				<entity name='"three_parm_-_Implementation_time"'/>
 				<entity name='"three_parm_-_Start_Year"'/>
 				<entity name="actual_inflation_goal"/>
@@ -1176,13 +1176,13 @@ This parameter determines the share of climate-caused risky defaults that the go
 				<entity name="wealth_tax_policy"/>
 				<entity name="wealth_tax_policy_start_year"/>
 			</group>
-			<group name="Sea level rise adaptation Policy Sector" run="false">
+			<group name="Sea level rise adaptation Policy Sector" ai_state="B" run="false">
 				<entity name="No_SLR_adaptation_strategy"/>
 				<entity name="Protection_as_SLR_adaptation_strategy"/>
 				<entity name="Retreat_as_SLR_adaptation_strategy"/>
 				<entity name="SLR_adaptation_start_year"/>
 			</group>
-			<group name="Land Use Policy Sector" run="false">
+			<group name="Land Use Policy Sector" ai_state="B" run="false">
 				<entity name="animal_product_efficiency_policy"/>
 				<entity name="forestation_policy"/>
 				<entity name="GF_forestation_policy"/>
@@ -1198,84 +1198,84 @@ This parameter determines the share of climate-caused risky defaults that the go
 				<entity name="switch_non_agricultural_water_use_policy"/>
 				<entity name="switch_sustainable_farming_policy"/>
 			</group>
-			<aux name="Max Share of GDP expended for Coal Extraction Subsidies" access="output" isee:autocreated="true">
+			<aux name="Max Share of GDP expended for Coal Extraction Subsidies" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy}
 </doc>
 				<eqn>0.01</eqn>
 				<range min="0.00001" max="0.1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Max Share of GDP expended for\nOil Extraction Subsidies" access="output">
+			<aux name="Max Share of GDP expended for\nOil Extraction Subsidies" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>0.01</eqn>
 				<range min="0.00001" max="0.1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Max Share of GDP expended for\nGas Extraction Subsidies" access="output">
+			<aux name="Max Share of GDP expended for\nGas Extraction Subsidies" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>0.01</eqn>
 				<range min="0.00001" max="0.1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Max Share of GDP expended for\nCoal Energy Conversion Capital" access="output" isee:autocreated="true">
+			<aux name="Max Share of GDP expended for\nCoal Energy Conversion Capital" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy}
 </doc>
 				<eqn>0.01</eqn>
 				<range min="0.00001" max="0.1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Max Share of GDP expended for\nOil Energy Conversion Capital" access="output">
+			<aux name="Max Share of GDP expended for\nOil Energy Conversion Capital" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>0.01</eqn>
 				<range min="0.00001" max="0.1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Max Share of GDP expended for\nGas Energy Conversion Capital" access="output">
+			<aux name="Max Share of GDP expended for\nGas Energy Conversion Capital" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>0.01</eqn>
 				<range min="0.00001" max="0.1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Max Share of GDP expended for\nSolar Energy Subsidies" access="output">
+			<aux name="Max Share of GDP expended for\nSolar Energy Subsidies" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>0.01</eqn>
 				<range min="0.00001" max="0.1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Max Share of GDP expended for\nWind Energy Subsidies" access="output">
+			<aux name="Max Share of GDP expended for\nWind Energy Subsidies" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>0.01</eqn>
 				<range min="0.00001" max="0.1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Max Share of GDP expended for\nHydro Energy Subsidies" access="output">
+			<aux name="Max Share of GDP expended for\nHydro Energy Subsidies" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>0.01</eqn>
 				<range min="0.00001" max="0.1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Max Share of GDP expended for\nBio Energy Subsidies" access="output">
+			<aux name="Max Share of GDP expended for\nBio Energy Subsidies" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>0.01</eqn>
 				<range min="0.00001" max="0.1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="Max Share of GDP expended for\nNuclear Energy Subsidies" access="output">
+			<aux name="Max Share of GDP expended for\nNuclear Energy Subsidies" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>0.01</eqn>
 				<range min="0.00001" max="0.1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="SWITCH Use Endogenous\nStorage Choice" access="output" isee:autocreated="true">
+			<aux name="SWITCH Use Endogenous\nStorage Choice" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy}
 </doc>
 				<eqn>1</eqn>
@@ -1283,22 +1283,22 @@ This parameter determines the share of climate-caused risky defaults that the go
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="actual tax on CO2e emissions">
+			<aux name="actual tax on CO2e emissions" ai_state="B">
 				<eqn>IF TIME &gt;= start_year THEN tax_on_CO2e_emissions ELSE 0</eqn>
 				<units>c$/(tCO2e/year)</units>
 			</aux>
-			<aux name="use ILE mode" access="output">
+			<aux name="use ILE mode" ai_state="B" access="output">
 				<eqn>0</eqn>
 				<format precision="1"/>
 				<scale min="0" max="1"/>
 				<range min="0" max="1"/>
 				<units>Dimensionless</units>
 			</aux>
-			<aux name="ILE tax on CO2e emissions">
+			<aux name="ILE tax on CO2e emissions" ai_state="B">
 				<eqn>SIXPARM(tax_on_CO2e_emissions_first_level, tax_on_CO2e_emissions_start_year_first_level, tax_on_CO2e_emissions_time_to_implement_first_level, tax_on_CO2e_emissions_second_level, tax_on_CO2e_emissions_time_to_start_second_level, tax_on_CO2e_emissions_time_to_implement_second_level)</eqn>
 				<units>c$/(tCO2e/year)</units>
 			</aux>
-			<aux name="tax on\nCO2e emissions\nstart year first level">
+			<aux name="tax on\nCO2e emissions\nstart year first level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>2025</eqn>
@@ -1306,7 +1306,7 @@ This parameter determines the share of climate-caused risky defaults that the go
 				<range min="2025" max="2100"/>
 				<units>year</units>
 			</aux>
-			<aux name="tax on\nCO2e emissions\ntime to implement first level">
+			<aux name="tax on\nCO2e emissions\ntime to implement first level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>10</eqn>
@@ -1314,7 +1314,7 @@ This parameter determines the share of climate-caused risky defaults that the go
 				<range min="5" max="50"/>
 				<units>Year</units>
 			</aux>
-			<aux name="tax on\nCO2e emissions\nfirst level">
+			<aux name="tax on\nCO2e emissions\nfirst level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
@@ -1322,7 +1322,7 @@ This parameter determines the share of climate-caused risky defaults that the go
 				<range min="0" max="300"/>
 				<units>c$/(tCO2e/year)</units>
 			</aux>
-			<aux name="tax on\nCO2e emissions\ntime to start second level">
+			<aux name="tax on\nCO2e emissions\ntime to start second level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>125</eqn>
@@ -1330,7 +1330,7 @@ This parameter determines the share of climate-caused risky defaults that the go
 				<range min="5" max="125"/>
 				<units>year</units>
 			</aux>
-			<aux name="tax on\nCO2e emissions\ntime to implement second level">
+			<aux name="tax on\nCO2e emissions\ntime to implement second level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>10</eqn>
@@ -1338,7 +1338,7 @@ This parameter determines the share of climate-caused risky defaults that the go
 				<range min="5" max="50"/>
 				<units>Year</units>
 			</aux>
-			<aux name="tax on\nCO2e emissions\nsecond level">
+			<aux name="tax on\nCO2e emissions\nsecond level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
@@ -1346,7 +1346,7 @@ This parameter determines the share of climate-caused risky defaults that the go
 				<range min="0" max="300"/>
 				<units>c$/(tCO2e/year)</units>
 			</aux>
-			<aux name="GF tax on CO2e emissions">
+			<aux name="GF tax on CO2e emissions" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>TIME</eqn>
@@ -1357,11 +1357,11 @@ This parameter determines the share of climate-caused risky defaults that the go
 				</gf>
 				<units>c$/(tCO2e/year)</units>
 			</aux>
-			<aux name="ILE tax rate on newly installed\ncoal extraction capacity">
+			<aux name="ILE tax rate on newly installed\ncoal extraction capacity" ai_state="B">
 				<eqn>SIXPARM(tax_rate_on_newly_installed_coal_extraction_capacity_first_level, tax_rate_on_newly_installed_coal_extraction_capacity_start_year_first_level, tax_rate_on_newly_installed_coal_extraction_capacity_time_to_implement_first_level, tax_rate_on_newly_installed_coal_extraction_capacity_second_level, tax_rate_on_newly_installed_coal_extraction_capacity_time_to_start_second_level, tax_rate_on_newly_installed_coal_extraction_capacity_time_to_implement_second_level)/100</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed coal extraction capacity\nstart year first level">
+			<aux name="tax rate on\nnewly installed coal extraction capacity\nstart year first level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>2025</eqn>
@@ -1369,7 +1369,7 @@ This parameter determines the share of climate-caused risky defaults that the go
 				<range min="2025" max="2100"/>
 				<units>year</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed coal extraction capacity\ntime to implement first level">
+			<aux name="tax rate on\nnewly installed coal extraction capacity\ntime to implement first level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>10</eqn>
@@ -1377,7 +1377,7 @@ This parameter determines the share of climate-caused risky defaults that the go
 				<range min="5" max="50"/>
 				<units>Year</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed coal extraction capacity\nfirst level">
+			<aux name="tax rate on\nnewly installed coal extraction capacity\nfirst level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
@@ -1385,7 +1385,7 @@ This parameter determines the share of climate-caused risky defaults that the go
 				<range min="-75" max="100"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed coal extraction capacity\ntime to start second level">
+			<aux name="tax rate on\nnewly installed coal extraction capacity\ntime to start second level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>125</eqn>
@@ -1393,7 +1393,7 @@ This parameter determines the share of climate-caused risky defaults that the go
 				<range min="5" max="125"/>
 				<units>year</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed coal extraction capacity\ntime to implement second level">
+			<aux name="tax rate on\nnewly installed coal extraction capacity\ntime to implement second level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>10</eqn>
@@ -1401,7 +1401,7 @@ This parameter determines the share of climate-caused risky defaults that the go
 				<range min="5" max="50"/>
 				<units>Year</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed coal extraction capacity\nsecond level">
+			<aux name="tax rate on\nnewly installed coal extraction capacity\nsecond level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
@@ -1409,7 +1409,7 @@ This parameter determines the share of climate-caused risky defaults that the go
 				<range min="-75" max="100"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="GF tax rate on newly installed\ncoal extraction capacity">
+			<aux name="GF tax rate on newly installed\ncoal extraction capacity" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>TIME</eqn>
@@ -1420,7 +1420,7 @@ This parameter determines the share of climate-caused risky defaults that the go
 				</gf>
 				<units>dmnl</units>
 			</aux>
-			<aux name="ILE tax rate on newly installed\noil extraction capacity">
+			<aux name="ILE tax rate on newly installed\noil extraction capacity" ai_state="B">
 				<eqn>SIXPARM(tax_rate_on_newly_installed_oil_extraction_capacity_first_level, 
 tax_rate_on_newly_installed_oil_extraction_capacity_start_year_first_level, 
 tax_rate_on_newly_installed_oil_extraction_capacity_time_to_implement_first_level, 
@@ -1429,7 +1429,7 @@ tax_rate_on_newly_installed_oil_extraction_capacity_time_to_start_second_level,
 tax_rate_on_newly_installed_oil_extraction_capacity_time_to_implement_second_level)/100</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed oil extraction capacity\nstart year first level">
+			<aux name="tax rate on\nnewly installed oil extraction capacity\nstart year first level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>2025</eqn>
@@ -1437,7 +1437,7 @@ tax_rate_on_newly_installed_oil_extraction_capacity_time_to_implement_second_lev
 				<range min="2025" max="2100"/>
 				<units>year</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed oil extraction capacity\ntime to implement first level">
+			<aux name="tax rate on\nnewly installed oil extraction capacity\ntime to implement first level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>10</eqn>
@@ -1445,7 +1445,7 @@ tax_rate_on_newly_installed_oil_extraction_capacity_time_to_implement_second_lev
 				<range min="5" max="50"/>
 				<units>Year</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed oil extraction capacity\nfirst level">
+			<aux name="tax rate on\nnewly installed oil extraction capacity\nfirst level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
@@ -1453,7 +1453,7 @@ tax_rate_on_newly_installed_oil_extraction_capacity_time_to_implement_second_lev
 				<range min="-75" max="100"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed oil extraction capacity\ntime to start second level">
+			<aux name="tax rate on\nnewly installed oil extraction capacity\ntime to start second level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>125</eqn>
@@ -1461,7 +1461,7 @@ tax_rate_on_newly_installed_oil_extraction_capacity_time_to_implement_second_lev
 				<range min="5" max="125"/>
 				<units>year</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed oil extraction capacity\ntime to implement second level">
+			<aux name="tax rate on\nnewly installed oil extraction capacity\ntime to implement second level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>10</eqn>
@@ -1469,7 +1469,7 @@ tax_rate_on_newly_installed_oil_extraction_capacity_time_to_implement_second_lev
 				<range min="5" max="50"/>
 				<units>Year</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed oil extraction capacity\nsecond level">
+			<aux name="tax rate on\nnewly installed oil extraction capacity\nsecond level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
@@ -1477,7 +1477,7 @@ tax_rate_on_newly_installed_oil_extraction_capacity_time_to_implement_second_lev
 				<range min="-75" max="100"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="GF tax rate on newly installed\noil extraction capacity">
+			<aux name="GF tax rate on newly installed\noil extraction capacity" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>TIME</eqn>
@@ -1488,7 +1488,7 @@ tax_rate_on_newly_installed_oil_extraction_capacity_time_to_implement_second_lev
 				</gf>
 				<units>dmnl</units>
 			</aux>
-			<aux name="ILE tax rate on newly installed\ngas extraction capacity">
+			<aux name="ILE tax rate on newly installed\ngas extraction capacity" ai_state="B">
 				<eqn>SIXPARM(tax_rate_on_newly_installed_gas_extraction_capacity_first_level, 
 tax_rate_on_newly_installed_gas_extraction_capacity_start_year_first_level, 
 tax_rate_on_newly_installed_gas_extraction_capacity_time_to_implement_first_level, 
@@ -1497,7 +1497,7 @@ tax_rate_on_newly_installed_gas_extraction_capacity_time_to_start_second_level,
 tax_rate_on_newly_installed_gas_extraction_capacity_time_to_implement_second_level)/100</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed gas extraction capacity\nstart year first level">
+			<aux name="tax rate on\nnewly installed gas extraction capacity\nstart year first level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>2025</eqn>
@@ -1505,7 +1505,7 @@ tax_rate_on_newly_installed_gas_extraction_capacity_time_to_implement_second_lev
 				<range min="2025" max="2100"/>
 				<units>year</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed gas extraction capacity\ntime to implement first level">
+			<aux name="tax rate on\nnewly installed gas extraction capacity\ntime to implement first level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>10</eqn>
@@ -1513,7 +1513,7 @@ tax_rate_on_newly_installed_gas_extraction_capacity_time_to_implement_second_lev
 				<range min="5" max="50"/>
 				<units>Year</units>
 			</aux>
-			<aux name="tax rate on newly installed\ngas extraction capacity\nfirst level">
+			<aux name="tax rate on newly installed\ngas extraction capacity\nfirst level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
@@ -1521,7 +1521,7 @@ tax_rate_on_newly_installed_gas_extraction_capacity_time_to_implement_second_lev
 				<range min="-75" max="100"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed gas extraction capacity\ntime to start second level">
+			<aux name="tax rate on\nnewly installed gas extraction capacity\ntime to start second level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>125</eqn>
@@ -1529,7 +1529,7 @@ tax_rate_on_newly_installed_gas_extraction_capacity_time_to_implement_second_lev
 				<range min="5" max="125"/>
 				<units>year</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed gas extraction capacity\ntime to implement second level">
+			<aux name="tax rate on\nnewly installed gas extraction capacity\ntime to implement second level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>10</eqn>
@@ -1537,7 +1537,7 @@ tax_rate_on_newly_installed_gas_extraction_capacity_time_to_implement_second_lev
 				<range min="5" max="50"/>
 				<units>Year</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed gas extraction capacity\nsecond level">
+			<aux name="tax rate on\nnewly installed gas extraction capacity\nsecond level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
@@ -1545,7 +1545,7 @@ tax_rate_on_newly_installed_gas_extraction_capacity_time_to_implement_second_lev
 				<range min="-75" max="100"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="GF tax rate on newly installed\ngas extraction capacity">
+			<aux name="GF tax rate on newly installed\ngas extraction capacity" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>TIME</eqn>
@@ -1556,7 +1556,7 @@ tax_rate_on_newly_installed_gas_extraction_capacity_time_to_implement_second_lev
 				</gf>
 				<units>dmnl</units>
 			</aux>
-			<aux name="ILE tax rate on newly installed\ncoal energy production capacity">
+			<aux name="ILE tax rate on newly installed\ncoal energy production capacity" ai_state="B">
 				<eqn>SIXPARM(tax_rate_on_newly_installed_coal_energy_production_capacity_first_level, 
 tax_rate_on_newly_installed_coal_energy_production_capacity_start_year_first_level, 
 tax_rate_on_newly_installed_coal_energy_production_capacity_time_to_implement_first_level, 
@@ -1565,7 +1565,7 @@ tax_rate_on_newly_installed_coal_energy_production_capacity_time_to_start_second
 tax_rate_on_newly_installed_coal_energy_production_capacity_time_to_implement_second_level)/100</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed coal energy production capacity\nstart year first level">
+			<aux name="tax rate on\nnewly installed coal energy production capacity\nstart year first level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>2025</eqn>
@@ -1573,7 +1573,7 @@ tax_rate_on_newly_installed_coal_energy_production_capacity_time_to_implement_se
 				<range min="2025" max="2100"/>
 				<units>year</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed coal energy production capacity\ntime to implement first level">
+			<aux name="tax rate on\nnewly installed coal energy production capacity\ntime to implement first level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>10</eqn>
@@ -1581,7 +1581,7 @@ tax_rate_on_newly_installed_coal_energy_production_capacity_time_to_implement_se
 				<range min="5" max="50"/>
 				<units>Year</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed coal energy production capacity\nfirst level">
+			<aux name="tax rate on\nnewly installed coal energy production capacity\nfirst level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
@@ -1589,7 +1589,7 @@ tax_rate_on_newly_installed_coal_energy_production_capacity_time_to_implement_se
 				<range min="-75" max="100"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed coal energy production capacity\ntime to start second level">
+			<aux name="tax rate on\nnewly installed coal energy production capacity\ntime to start second level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>125</eqn>
@@ -1597,7 +1597,7 @@ tax_rate_on_newly_installed_coal_energy_production_capacity_time_to_implement_se
 				<range min="5" max="125"/>
 				<units>year</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed coal energy production capacity\ntime to implement second level">
+			<aux name="tax rate on\nnewly installed coal energy production capacity\ntime to implement second level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>10</eqn>
@@ -1605,7 +1605,7 @@ tax_rate_on_newly_installed_coal_energy_production_capacity_time_to_implement_se
 				<range min="5" max="50"/>
 				<units>Year</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed coal energy production capacity\nsecond level">
+			<aux name="tax rate on\nnewly installed coal energy production capacity\nsecond level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
@@ -1613,7 +1613,7 @@ tax_rate_on_newly_installed_coal_energy_production_capacity_time_to_implement_se
 				<range min="-75" max="100"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="GF tax rate on newly installed\ncoal energy production capacity">
+			<aux name="GF tax rate on newly installed\ncoal energy production capacity" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>TIME</eqn>
@@ -1624,7 +1624,7 @@ tax_rate_on_newly_installed_coal_energy_production_capacity_time_to_implement_se
 				</gf>
 				<units>dmnl</units>
 			</aux>
-			<aux name="ILE tax rate on newly installed\noil energy production capacity">
+			<aux name="ILE tax rate on newly installed\noil energy production capacity" ai_state="B">
 				<eqn>SIXPARM(tax_rate_on_newly_installed_oil_energy_production_capacity_first_level, 
 tax_rate_on_newly_installed_oil_energy_production_capacity_start_year_first_level, 
 tax_rate_on_newly_installed_oil_energy_production_capacity_time_to_implement_first_level, 
@@ -1633,7 +1633,7 @@ tax_rate_on_newly_installed_oil_energy_production_capacity_time_to_start_second_
 tax_rate_on_newly_installed_oil_energy_production_capacity_time_to_implement_second_level)/100</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed oil energy production capacity\nstart year first level">
+			<aux name="tax rate on\nnewly installed oil energy production capacity\nstart year first level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>2025</eqn>
@@ -1641,7 +1641,7 @@ tax_rate_on_newly_installed_oil_energy_production_capacity_time_to_implement_sec
 				<range min="2025" max="2100"/>
 				<units>year</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed oil energy production capacity\ntime to implement first level">
+			<aux name="tax rate on\nnewly installed oil energy production capacity\ntime to implement first level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>10</eqn>
@@ -1649,7 +1649,7 @@ tax_rate_on_newly_installed_oil_energy_production_capacity_time_to_implement_sec
 				<range min="5" max="50"/>
 				<units>Year</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed oil energy production capacity\nfirst level">
+			<aux name="tax rate on\nnewly installed oil energy production capacity\nfirst level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
@@ -1657,7 +1657,7 @@ tax_rate_on_newly_installed_oil_energy_production_capacity_time_to_implement_sec
 				<range min="-75" max="100"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed oil energy production capacity\ntime to start second level">
+			<aux name="tax rate on\nnewly installed oil energy production capacity\ntime to start second level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>125</eqn>
@@ -1665,7 +1665,7 @@ tax_rate_on_newly_installed_oil_energy_production_capacity_time_to_implement_sec
 				<range min="5" max="125"/>
 				<units>year</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed oil energy production capacity\ntime to implement second level">
+			<aux name="tax rate on\nnewly installed oil energy production capacity\ntime to implement second level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>10</eqn>
@@ -1673,7 +1673,7 @@ tax_rate_on_newly_installed_oil_energy_production_capacity_time_to_implement_sec
 				<range min="5" max="50"/>
 				<units>Year</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed oil energy production capacity\nsecond level">
+			<aux name="tax rate on\nnewly installed oil energy production capacity\nsecond level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
@@ -1681,7 +1681,7 @@ tax_rate_on_newly_installed_oil_energy_production_capacity_time_to_implement_sec
 				<range min="-75" max="100"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="GF tax rate on newly installed\noil energy production capacity">
+			<aux name="GF tax rate on newly installed\noil energy production capacity" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>TIME</eqn>
@@ -1692,7 +1692,7 @@ tax_rate_on_newly_installed_oil_energy_production_capacity_time_to_implement_sec
 				</gf>
 				<units>dmnl</units>
 			</aux>
-			<aux name="ILE tax rate on newly installed\ngas energy production capacity">
+			<aux name="ILE tax rate on newly installed\ngas energy production capacity" ai_state="B">
 				<eqn>SIXPARM(tax_rate_on_newly_installed_gas_energy_production_capacity_first_level, 
 tax_rate_on_newly_installed_gas_energy_production_capacity_start_year_first_level, 
 tax_rate_on_newly_installed_gas_energy_production_capacity_time_to_implement_first_level, 
@@ -1701,7 +1701,7 @@ tax_rate_on_newly_installed_gas_energy_production_capacity_time_to_start_second_
 tax_rate_on_newly_installed_gas_energy_production_capacity_time_to_implement_second_level)/100</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed gas energy production capacity\nstart year first level">
+			<aux name="tax rate on\nnewly installed gas energy production capacity\nstart year first level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>2025</eqn>
@@ -1709,7 +1709,7 @@ tax_rate_on_newly_installed_gas_energy_production_capacity_time_to_implement_sec
 				<range min="2025" max="2100"/>
 				<units>year</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed gas energy production capacity\ntime to implement first level">
+			<aux name="tax rate on\nnewly installed gas energy production capacity\ntime to implement first level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>10</eqn>
@@ -1717,7 +1717,7 @@ tax_rate_on_newly_installed_gas_energy_production_capacity_time_to_implement_sec
 				<range min="5" max="50"/>
 				<units>Year</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed gas energy production capacity\nfirst level">
+			<aux name="tax rate on\nnewly installed gas energy production capacity\nfirst level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
@@ -1725,7 +1725,7 @@ tax_rate_on_newly_installed_gas_energy_production_capacity_time_to_implement_sec
 				<range min="-75" max="100"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed gas energy production capacity\ntime to start second level">
+			<aux name="tax rate on\nnewly installed gas energy production capacity\ntime to start second level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>125</eqn>
@@ -1733,7 +1733,7 @@ tax_rate_on_newly_installed_gas_energy_production_capacity_time_to_implement_sec
 				<range min="5" max="125"/>
 				<units>year</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed gas energy production capacity\ntime to implement second level">
+			<aux name="tax rate on\nnewly installed gas energy production capacity\ntime to implement second level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>10</eqn>
@@ -1741,7 +1741,7 @@ tax_rate_on_newly_installed_gas_energy_production_capacity_time_to_implement_sec
 				<range min="5" max="50"/>
 				<units>Year</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed gas energy production capacity\nsecond level">
+			<aux name="tax rate on\nnewly installed gas energy production capacity\nsecond level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
@@ -1749,7 +1749,7 @@ tax_rate_on_newly_installed_gas_energy_production_capacity_time_to_implement_sec
 				<range min="-75" max="100"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="GF tax rate on newly installed\ngas energy production capacity">
+			<aux name="GF tax rate on newly installed\ngas energy production capacity" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>TIME</eqn>
@@ -1760,7 +1760,7 @@ tax_rate_on_newly_installed_gas_energy_production_capacity_time_to_implement_sec
 				</gf>
 				<units>dmnl</units>
 			</aux>
-			<aux name="ILE tax rate on newly installed\nhydropower capacity">
+			<aux name="ILE tax rate on newly installed\nhydropower capacity" ai_state="B">
 				<eqn>SIXPARM(tax_rate_on_newly_installed_hydropower_capacity_first_level, 
 tax_rate_on_newly_installed_hydropower_capacity_start_year_first_level, 
 tax_rate_on_newly_installed_hydropower_capacity_time_to_implement_first_level, 
@@ -1769,7 +1769,7 @@ tax_rate_on_newly_installed_hydropower_capacity_time_to_start_second_level,
 tax_rate_on_newly_installed_hydropower_capacity_time_to_implement_second_level)/100</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed hydropower capacity\nstart year first level">
+			<aux name="tax rate on\nnewly installed hydropower capacity\nstart year first level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>2025</eqn>
@@ -1777,7 +1777,7 @@ tax_rate_on_newly_installed_hydropower_capacity_time_to_implement_second_level)/
 				<range min="2025" max="2100"/>
 				<units>year</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed hydropower capacity\ntime to implement first level">
+			<aux name="tax rate on\nnewly installed hydropower capacity\ntime to implement first level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>10</eqn>
@@ -1785,7 +1785,7 @@ tax_rate_on_newly_installed_hydropower_capacity_time_to_implement_second_level)/
 				<range min="5" max="50"/>
 				<units>Year</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed hydropower capacity\nfirst level">
+			<aux name="tax rate on\nnewly installed hydropower capacity\nfirst level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
@@ -1793,7 +1793,7 @@ tax_rate_on_newly_installed_hydropower_capacity_time_to_implement_second_level)/
 				<range min="-75" max="100"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed hydropower capacity\ntime to start second level">
+			<aux name="tax rate on\nnewly installed hydropower capacity\ntime to start second level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>125</eqn>
@@ -1801,7 +1801,7 @@ tax_rate_on_newly_installed_hydropower_capacity_time_to_implement_second_level)/
 				<range min="5" max="125"/>
 				<units>year</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed hydropower capacity\ntime to implement second level">
+			<aux name="tax rate on\nnewly installed hydropower capacity\ntime to implement second level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>10</eqn>
@@ -1809,7 +1809,7 @@ tax_rate_on_newly_installed_hydropower_capacity_time_to_implement_second_level)/
 				<range min="5" max="50"/>
 				<units>Year</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed hydropower capacity\nsecond level">
+			<aux name="tax rate on\nnewly installed hydropower capacity\nsecond level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
@@ -1817,7 +1817,7 @@ tax_rate_on_newly_installed_hydropower_capacity_time_to_implement_second_level)/
 				<range min="-75" max="100"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="GF tax rate on newly installed\nhydropower capacity">
+			<aux name="GF tax rate on newly installed\nhydropower capacity" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>TIME</eqn>
@@ -1828,7 +1828,7 @@ tax_rate_on_newly_installed_hydropower_capacity_time_to_implement_second_level)/
 				</gf>
 				<units>dmnl</units>
 			</aux>
-			<aux name="ILE tax rate on newly installed\nnuclear energy capacity">
+			<aux name="ILE tax rate on newly installed\nnuclear energy capacity" ai_state="B">
 				<eqn>SIXPARM(tax_rate_on_newly_installed_nuclear_capacity_first_level, 
 tax_rate_on_newly_installed_nuclear_capacity_start_year_first_level, 
 tax_rate_on_newly_installed_nuclear_capacity_time_to_implement_first_level, 
@@ -1837,7 +1837,7 @@ tax_rate_on_newly_installed_nuclear_capacity_time_to_start_second_level,
 tax_rate_on_newly_installed_nuclear_capacity_time_to_implement_second_level)/100</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="ILE tax rate on newly installed\nbio energy capacity">
+			<aux name="ILE tax rate on newly installed\nbio energy capacity" ai_state="B">
 				<eqn>SIXPARM(tax_rate_on_newly_installed_bio_energy_capacity_first_level, 
 tax_rate_on_newly_installed_bio_energy_capacity_start_year_first_level, 
 tax_rate_on_newly_installed_bio_energy_capacity_time_to_implement_first_level, 
@@ -1846,7 +1846,7 @@ tax_rate_on_newly_installed_bio_energy_capacity_time_to_start_second_level,
 tax_rate_on_newly_installed_bio_energy_capacity_time_to_implement_second_level)/100</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="ILE tax rate on newly installed\nsolar energy capacity">
+			<aux name="ILE tax rate on newly installed\nsolar energy capacity" ai_state="B">
 				<eqn>SIXPARM(tax_rate_on_newly_installed_solar_energy_capacity_first_level, 
 tax_rate_on_newly_installed_solar_energy_capacity_start_year_first_level, 
 tax_rate_on_newly_installed_solar_energy_capacity_time_to_implement_first_level, 
@@ -1855,7 +1855,7 @@ tax_rate_on_newly_installed_solar_energy_capacity_time_to_start_second_level,
 tax_rate_on_newly_installed_solar_energy_capacity_time_to_implement_second_level)/100</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="ILE tax rate on newly installed\nwind energy capacity">
+			<aux name="ILE tax rate on newly installed\nwind energy capacity" ai_state="B">
 				<eqn>SIXPARM(tax_rate_on_newly_installed_wind_energy_capacity_first_level, 
 tax_rate_on_newly_installed_wind_energy_capacity_start_year_first_level, 
 tax_rate_on_newly_installed_wind_energy_capacity_time_to_implement_first_level, 
@@ -1864,7 +1864,7 @@ tax_rate_on_newly_installed_wind_energy_capacity_time_to_start_second_level,
 tax_rate_on_newly_installed_wind_energy_capacity_time_to_implement_second_level)/100</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed bio energy capacity\nstart year first level">
+			<aux name="tax rate on\nnewly installed bio energy capacity\nstart year first level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>2025</eqn>
@@ -1872,7 +1872,7 @@ tax_rate_on_newly_installed_wind_energy_capacity_time_to_implement_second_level)
 				<range min="2025" max="2100"/>
 				<units>year</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed bio energy capacity\ntime to implement first level">
+			<aux name="tax rate on\nnewly installed bio energy capacity\ntime to implement first level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>10</eqn>
@@ -1880,7 +1880,7 @@ tax_rate_on_newly_installed_wind_energy_capacity_time_to_implement_second_level)
 				<range min="5" max="50"/>
 				<units>Year</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed bio energy capacity\nfirst level">
+			<aux name="tax rate on\nnewly installed bio energy capacity\nfirst level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
@@ -1888,7 +1888,7 @@ tax_rate_on_newly_installed_wind_energy_capacity_time_to_implement_second_level)
 				<range min="-75" max="100"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed bio energy capacity\ntime to start second level">
+			<aux name="tax rate on\nnewly installed bio energy capacity\ntime to start second level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>125</eqn>
@@ -1896,7 +1896,7 @@ tax_rate_on_newly_installed_wind_energy_capacity_time_to_implement_second_level)
 				<range min="5" max="125"/>
 				<units>year</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed bio energy capacity\ntime to implement second level">
+			<aux name="tax rate on\nnewly installed bio energy capacity\ntime to implement second level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>10</eqn>
@@ -1904,7 +1904,7 @@ tax_rate_on_newly_installed_wind_energy_capacity_time_to_implement_second_level)
 				<range min="5" max="50"/>
 				<units>Year</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed bio energy capacity\nsecond level">
+			<aux name="tax rate on\nnewly installed bio energy capacity\nsecond level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
@@ -1912,7 +1912,7 @@ tax_rate_on_newly_installed_wind_energy_capacity_time_to_implement_second_level)
 				<range min="-75" max="100"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed nuclear capacity\nstart year first level">
+			<aux name="tax rate on\nnewly installed nuclear capacity\nstart year first level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>2025</eqn>
@@ -1920,7 +1920,7 @@ tax_rate_on_newly_installed_wind_energy_capacity_time_to_implement_second_level)
 				<range min="2025" max="2100"/>
 				<units>year</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed nuclear capacity\ntime to implement first level">
+			<aux name="tax rate on\nnewly installed nuclear capacity\ntime to implement first level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>10</eqn>
@@ -1928,7 +1928,7 @@ tax_rate_on_newly_installed_wind_energy_capacity_time_to_implement_second_level)
 				<range min="5" max="50"/>
 				<units>Year</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed nuclear capacity\nfirst level">
+			<aux name="tax rate on\nnewly installed nuclear capacity\nfirst level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
@@ -1936,7 +1936,7 @@ tax_rate_on_newly_installed_wind_energy_capacity_time_to_implement_second_level)
 				<range min="-75" max="100"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed nuclear capacity\ntime to start second level">
+			<aux name="tax rate on\nnewly installed nuclear capacity\ntime to start second level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>125</eqn>
@@ -1944,7 +1944,7 @@ tax_rate_on_newly_installed_wind_energy_capacity_time_to_implement_second_level)
 				<range min="5" max="125"/>
 				<units>year</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed nuclear capacity\ntime to implement second level">
+			<aux name="tax rate on\nnewly installed nuclear capacity\ntime to implement second level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>10</eqn>
@@ -1952,7 +1952,7 @@ tax_rate_on_newly_installed_wind_energy_capacity_time_to_implement_second_level)
 				<range min="5" max="50"/>
 				<units>Year</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed nuclear capacity\nsecond level">
+			<aux name="tax rate on\nnewly installed nuclear capacity\nsecond level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
@@ -1960,7 +1960,7 @@ tax_rate_on_newly_installed_wind_energy_capacity_time_to_implement_second_level)
 				<range min="-75" max="100"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed solar energy capacity\nstart year first level">
+			<aux name="tax rate on\nnewly installed solar energy capacity\nstart year first level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>2025</eqn>
@@ -1968,7 +1968,7 @@ tax_rate_on_newly_installed_wind_energy_capacity_time_to_implement_second_level)
 				<range min="2025" max="2100"/>
 				<units>year</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed solar energy capacity\ntime to implement first level">
+			<aux name="tax rate on\nnewly installed solar energy capacity\ntime to implement first level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>10</eqn>
@@ -1976,7 +1976,7 @@ tax_rate_on_newly_installed_wind_energy_capacity_time_to_implement_second_level)
 				<range min="5" max="50"/>
 				<units>Year</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed solar energy capacity\nfirst level">
+			<aux name="tax rate on\nnewly installed solar energy capacity\nfirst level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
@@ -1984,7 +1984,7 @@ tax_rate_on_newly_installed_wind_energy_capacity_time_to_implement_second_level)
 				<range min="-75" max="100"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed solar energy capacity\ntime to start second level">
+			<aux name="tax rate on\nnewly installed solar energy capacity\ntime to start second level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>125</eqn>
@@ -1992,7 +1992,7 @@ tax_rate_on_newly_installed_wind_energy_capacity_time_to_implement_second_level)
 				<range min="5" max="125"/>
 				<units>year</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed solar energy capacity\ntime to implement second level">
+			<aux name="tax rate on\nnewly installed solar energy capacity\ntime to implement second level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>10</eqn>
@@ -2000,7 +2000,7 @@ tax_rate_on_newly_installed_wind_energy_capacity_time_to_implement_second_level)
 				<range min="5" max="50"/>
 				<units>Year</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed solar energy capacity\nsecond level">
+			<aux name="tax rate on\nnewly installed solar energy capacity\nsecond level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
@@ -2008,7 +2008,7 @@ tax_rate_on_newly_installed_wind_energy_capacity_time_to_implement_second_level)
 				<range min="-75" max="100"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed wind energy capacity\nstart year first level">
+			<aux name="tax rate on\nnewly installed wind energy capacity\nstart year first level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>2025</eqn>
@@ -2016,7 +2016,7 @@ tax_rate_on_newly_installed_wind_energy_capacity_time_to_implement_second_level)
 				<range min="2025" max="2100"/>
 				<units>year</units>
 			</aux>
-			<aux name="tax rate on\nnewly installed wind energy capacity\ntime to implement first level">
+			<aux name="tax rate on\nnewly installed wind energy capacity\ntime to implement first level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>10</eqn>
@@ -2024,7 +2024,7 @@ tax_rate_on_newly_installed_wind_energy_capacity_time_to_implement_second_level)
 				<range min="5" max="50"/>
 				<units>Year</units>
 			</aux>
-			<aux name="tax rate on newly installed\nwind energy capacity\nfirst level">
+			<aux name="tax rate on newly installed\nwind energy capacity\nfirst level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
@@ -2032,7 +2032,7 @@ tax_rate_on_newly_installed_wind_energy_capacity_time_to_implement_second_level)
 				<range min="-75" max="100"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="tax rate on newly installed wind energy capacity\ntime to start second level">
+			<aux name="tax rate on newly installed wind energy capacity\ntime to start second level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>125</eqn>
@@ -2040,7 +2040,7 @@ tax_rate_on_newly_installed_wind_energy_capacity_time_to_implement_second_level)
 				<range min="5" max="125"/>
 				<units>year</units>
 			</aux>
-			<aux name="tax rate on newly installed wind energy capacity\ntime to implement second level">
+			<aux name="tax rate on newly installed wind energy capacity\ntime to implement second level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>10</eqn>
@@ -2048,7 +2048,7 @@ tax_rate_on_newly_installed_wind_energy_capacity_time_to_implement_second_level)
 				<range min="5" max="50"/>
 				<units>Year</units>
 			</aux>
-			<aux name="tax rate on newly installed\nwind energy capacity\nsecond level">
+			<aux name="tax rate on newly installed\nwind energy capacity\nsecond level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
@@ -2056,7 +2056,7 @@ tax_rate_on_newly_installed_wind_energy_capacity_time_to_implement_second_level)
 				<range min="-75" max="100"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="ILE forestation policy">
+			<aux name="ILE forestation policy" ai_state="B">
 				<doc>To determine the maximum afforestation rate per year, the distribution of all scenarios described in the AR6 report for the variable Land Cover|Forest|Afforestation and Reforestation was used as a basis 
 Based on this distribution, the median values ​​within the 90% quantile range were calculated for each year
 Since the afforestation value is cumulative over time, the maximum afforestation per year was computed as the average annual rate, using 2010 and 2100 as the starting and ending years, respectively. This calculation resulted in a value of 9 Mha/year.
@@ -2074,7 +2074,7 @@ forestation_time_to_start_second_level,
 forestation_time_to_implement_second_level)</eqn>
 				<units>Mha/year</units>
 			</aux>
-			<aux name="forestation\nstart year first level">
+			<aux name="forestation\nstart year first level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>2025</eqn>
@@ -2082,7 +2082,7 @@ forestation_time_to_implement_second_level)</eqn>
 				<range min="2025" max="2100"/>
 				<units>year</units>
 			</aux>
-			<aux name="forestation\ntime to implement first level">
+			<aux name="forestation\ntime to implement first level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>10</eqn>
@@ -2090,7 +2090,7 @@ forestation_time_to_implement_second_level)</eqn>
 				<range min="5" max="50"/>
 				<units>Year</units>
 			</aux>
-			<aux name="forestation\nfirst level">
+			<aux name="forestation\nfirst level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
@@ -2098,7 +2098,7 @@ forestation_time_to_implement_second_level)</eqn>
 				<range min="0" max="9"/>
 				<units>Mha/year</units>
 			</aux>
-			<aux name="forestation\ntime to start second level">
+			<aux name="forestation\ntime to start second level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>125</eqn>
@@ -2106,7 +2106,7 @@ forestation_time_to_implement_second_level)</eqn>
 				<range min="5" max="125"/>
 				<units>year</units>
 			</aux>
-			<aux name="forestation\ntime to implement second level">
+			<aux name="forestation\ntime to implement second level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>10</eqn>
@@ -2114,7 +2114,7 @@ forestation_time_to_implement_second_level)</eqn>
 				<range min="5" max="50"/>
 				<units>Year</units>
 			</aux>
-			<aux name="forestation\nsecond level">
+			<aux name="forestation\nsecond level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
@@ -2122,7 +2122,7 @@ forestation_time_to_implement_second_level)</eqn>
 				<range min="0" max="9"/>
 				<units>Mha/year</units>
 			</aux>
-			<aux name="GF tax rate on newly installed\nbio energy capacity">
+			<aux name="GF tax rate on newly installed\nbio energy capacity" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>TIME</eqn>
@@ -2133,7 +2133,7 @@ forestation_time_to_implement_second_level)</eqn>
 				</gf>
 				<units>dmnl</units>
 			</aux>
-			<aux name="GF tax rate on newly installed\nnuclear energy capacity">
+			<aux name="GF tax rate on newly installed\nnuclear energy capacity" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>TIME</eqn>
@@ -2144,7 +2144,7 @@ forestation_time_to_implement_second_level)</eqn>
 				</gf>
 				<units>dmnl</units>
 			</aux>
-			<aux name="GF tax rate on newly installed\nsolar energy capacity">
+			<aux name="GF tax rate on newly installed\nsolar energy capacity" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>TIME</eqn>
@@ -2155,7 +2155,7 @@ forestation_time_to_implement_second_level)</eqn>
 				</gf>
 				<units>dmnl</units>
 			</aux>
-			<aux name="GF tax rate on newly installed\nwind\nenergy capacity">
+			<aux name="GF tax rate on newly installed\nwind\nenergy capacity" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>TIME</eqn>
@@ -2166,7 +2166,7 @@ forestation_time_to_implement_second_level)</eqn>
 				</gf>
 				<units>dmnl</units>
 			</aux>
-			<aux name="GF forestation policy">
+			<aux name="GF forestation policy" ai_state="B">
 				<doc>${Policy}
 To determine the maximum afforestation rate per year, the distribution of all scenarios described in the AR6 report for the variable Land Cover|Forest|Afforestation and Reforestation was used as a basis 
 Based on this distribution, the median values ​​within the 90% quantile range were calculated for each year
@@ -2185,7 +2185,7 @@ https://www.nature.com/articles/s41586-024-08106-4
 				</gf>
 				<units>Mha/year</units>
 			</aux>
-			<aux name="switch forestation policy" access="output">
+			<aux name="switch forestation policy" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
@@ -2193,14 +2193,14 @@ https://www.nature.com/articles/s41586-024-08106-4
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="ILE irrigation\nfraction policy">
+			<aux name="ILE irrigation\nfraction policy" ai_state="B">
 				<eqn>(irrigation_fraction_historical_level+
 THREEPARM((irrigation_fraction_first_level-irrigation_fraction_historical_level), 
 irrigation_fraction_start_year_first_level, irrigation_fraction_time_to_implement_first_level))/100</eqn>
 				<format precision="1" display_as="percent"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="irrigation fraction start\nyear first level">
+			<aux name="irrigation fraction start\nyear first level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>2025</eqn>
@@ -2208,7 +2208,7 @@ irrigation_fraction_start_year_first_level, irrigation_fraction_time_to_implemen
 				<range min="2025" max="2100"/>
 				<units>year</units>
 			</aux>
-			<aux name="irrigation fraction\ntime to implement first level">
+			<aux name="irrigation fraction\ntime to implement first level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>10</eqn>
@@ -2216,7 +2216,7 @@ irrigation_fraction_start_year_first_level, irrigation_fraction_time_to_implemen
 				<range min="5" max="50"/>
 				<units>Year</units>
 			</aux>
-			<aux name="irrigation fraction first level">
+			<aux name="irrigation fraction first level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>23.9</eqn>
@@ -2224,13 +2224,13 @@ irrigation_fraction_start_year_first_level, irrigation_fraction_time_to_implemen
 				<range min="15" max="100"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="irrigation fraction\nhistorical level">
+			<aux name="irrigation fraction\nhistorical level" ai_state="B">
 				<eqn>23.9</eqn>
 				<format precision="1" display_as="percent"/>
 				<range min="15" max="100"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="irrigation fraction\npolicy" access="output">
+			<aux name="irrigation fraction\npolicy" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>IF use_ILE_mode 
@@ -2238,12 +2238,12 @@ THEN ILE_irrigation_fraction_policy
 ELSE GF_irrigation_fraction_policy</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="ILE non agricultural\nwater use policy">
+			<aux name="ILE non agricultural\nwater use policy" ai_state="B">
 				<eqn>non_agricultural_water_use_historical_level + THREEPARM(non_agricultural_water_use_first_level-non_agricultural_water_use_historical_level, 
 non_agricultural_water_use_start_year_first_level, non_agricultural_water_use_time_to_implement_first_level)</eqn>
 				<units>m^3/Mp/year</units>
 			</aux>
-			<aux name="non agricultural water use start\nyear first level">
+			<aux name="non agricultural water use start\nyear first level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>2025</eqn>
@@ -2251,7 +2251,7 @@ non_agricultural_water_use_start_year_first_level, non_agricultural_water_use_ti
 				<range min="2025" max="2100"/>
 				<units>year</units>
 			</aux>
-			<aux name="non agricultural water use\ntime to implement first level">
+			<aux name="non agricultural water use\ntime to implement first level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>10</eqn>
@@ -2259,7 +2259,7 @@ non_agricultural_water_use_start_year_first_level, non_agricultural_water_use_ti
 				<range min="5" max="50"/>
 				<units>Year</units>
 			</aux>
-			<aux name="non agricultural water use first level">
+			<aux name="non agricultural water use first level" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>173500000</eqn>
@@ -2267,13 +2267,13 @@ non_agricultural_water_use_start_year_first_level, non_agricultural_water_use_ti
 				<range min="150000000" max="173500000"/>
 				<units>m^3/Mp/year</units>
 			</aux>
-			<aux name="non agricultural water\nuse historical level">
+			<aux name="non agricultural water\nuse historical level" ai_state="B">
 				<eqn>173500000</eqn>
 				<format precision="1"/>
 				<range min="150000000" max="173500000"/>
 				<units>m^3/Mp/year</units>
 			</aux>
-			<aux name="GF non agricultural\nwater use policy">
+			<aux name="GF non agricultural\nwater use policy" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>TIME</eqn>
@@ -2284,7 +2284,7 @@ non_agricultural_water_use_start_year_first_level, non_agricultural_water_use_ti
 				</gf>
 				<units>m^3/Mp/year</units>
 			</aux>
-			<aux name="switch wealth tax policy" access="output" isee:autocreated="true">
+			<aux name="switch wealth tax policy" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
@@ -2292,7 +2292,7 @@ non_agricultural_water_use_start_year_first_level, non_agricultural_water_use_ti
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="switch government\ndebt to GDP ratio" access="output" isee:autocreated="true">
+			<aux name="switch government\ndebt to GDP ratio" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
@@ -2300,36 +2300,36 @@ non_agricultural_water_use_start_year_first_level, non_agricultural_water_use_ti
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<isee:placeholder name="three parm -\nImplementation time" isee:derived_units="true">
+			<isee:placeholder name="three parm -\nImplementation time" ai_state="B" isee:derived_units="true">
 				<eqn>Government_Regulations.time_for_government_to_change_the_debt_to_GDP_ratio_target + Government_Regulations.time_to_implement_wage_tax_policy + Government_Regulations.time_to_implement_wealth_tax_policy + Government_Regulations.time_to_implement_profit_tax_policy</eqn>
 				<units>years</units>
 			</isee:placeholder>
-			<isee:placeholder name="three parm -\nStart Year" isee:derived_units="true">
+			<isee:placeholder name="three parm -\nStart Year" ai_state="B" isee:derived_units="true">
 				<eqn>Government_Regulations.debt_to_gdp_level_start_year + Government_Regulations.wage_tax_policy_start_year + Government_Regulations.wealth_tax_policy_start_year + Government_Regulations.profit_tax_policy_start_year</eqn>
 				<units>years</units>
 			</isee:placeholder>
 			<isee:placeholder name="three parm -\nRate">
 				<eqn>Government_Regulations.government_debt_to_GDP_ratio_target + Government_Regulations.wage_tax_policy_input + Government_Regulations.profit_tax_policy_input + Government_Regulations.wealth_tax_policy_input</eqn>
 			</isee:placeholder>
-			<isee:placeholder name="First Level Placeholder">
+			<isee:placeholder name="First Level Placeholder" ai_state="B">
 				<eqn>Government_Regulations.tax_rate_on_newly_installed_coal_extraction_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_coal_energy_production_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_oil_extraction_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_oil_energy_production_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_gas_extraction_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_gas_energy_production_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_hydropower_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_bio_energy_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_nuclear_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_solar_energy_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_wind_energy_capacity_first_level + Government_Regulations.tax_on_CO2e_emissions_first_level + Government_Regulations.forestation_first_level + Government_Regulations.share_of_ccs_capture_costs_covered_by_the_government_first_level + Government_Regulations.share_of_ccs_storage_costs_covered_by_the_government_first_level + Government_Regulations.insurance_coverage_first_level</eqn>
 			</isee:placeholder>
-			<isee:placeholder name="Start Year First Level\nPlaceholder" isee:derived_units="true">
+			<isee:placeholder name="Start Year First Level\nPlaceholder" ai_state="B" isee:derived_units="true">
 				<eqn>Government_Regulations.tax_rate_on_newly_installed_coal_extraction_capacity_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_coal_energy_production_capacity_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_oil_extraction_capacity_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_oil_energy_production_capacity_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_gas_extraction_capacity_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_gas_energy_production_capacity_start_year_first_level + Government_Regulations.tax_on_CO2e_emissions_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_hydropower_capacity_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_bio_energy_capacity_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_nuclear_capacity_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_solar_energy_capacity_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_wind_energy_capacity_start_year_first_level + Government_Regulations.forestation_start_year_first_level + Government_Regulations.share_of_ccs_capture_costs_covered_by_the_government_start_year_first_level + Government_Regulations.share_of_ccs_storage_costs_covered_by_the_government_start_year_first_level + Government_Regulations.insurance_coverage_start_year_first_level</eqn>
 				<units>years</units>
 			</isee:placeholder>
-			<isee:placeholder name="Time to implement first level placeholder">
+			<isee:placeholder name="Time to implement first level placeholder" ai_state="B">
 				<eqn>Government_Regulations.tax_rate_on_newly_installed_coal_extraction_capacity_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_coal_energy_production_capacity_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_oil_extraction_capacity_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_oil_energy_production_capacity_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_gas_extraction_capacity_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_gas_energy_production_capacity_time_to_implement_first_level + Government_Regulations.tax_on_CO2e_emissions_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_hydropower_capacity_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_bio_energy_capacity_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_nuclear_capacity_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_solar_energy_capacity_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_wind_energy_capacity_time_to_implement_first_level + Government_Regulations.forestation_time_to_implement_first_level + Government_Regulations.share_of_ccs_capture_costs_covered_by_the_government_time_to_implement_first_level + Government_Regulations.share_of_ccs_storage_costs_covered_by_the_government_time_to_implement_first_level + Government_Regulations.insurance_coverage_time_to_implement_first_level</eqn>
 			</isee:placeholder>
-			<isee:placeholder name="Second Level Placeholder" isee:derived_units="true">
+			<isee:placeholder name="Second Level Placeholder" ai_state="B" isee:derived_units="true">
 				<eqn>Government_Regulations.tax_rate_on_newly_installed_coal_extraction_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_coal_energy_production_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_oil_extraction_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_oil_energy_production_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_gas_extraction_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_gas_energy_production_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_hydropower_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_bio_energy_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_nuclear_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_solar_energy_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_wind_energy_capacity_second_level + Government_Regulations.tax_on_CO2e_emissions_second_level + Government_Regulations.forestation_second_level + Government_Regulations.share_of_ccs_capture_costs_covered_by_the_government_second_level + Government_Regulations.share_of_ccs_storage_costs_covered_by_the_government_second_level + Government_Regulations.insurance_coverage_second_level</eqn>
 				<units>dmnl</units>
 			</isee:placeholder>
-			<isee:placeholder name="Start Year Second Level\nPlaceholder" isee:derived_units="true">
+			<isee:placeholder name="Start Year Second Level\nPlaceholder" ai_state="B" isee:derived_units="true">
 				<eqn>Government_Regulations.tax_rate_on_newly_installed_coal_extraction_capacity_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_coal_energy_production_capacity_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_oil_extraction_capacity_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_oil_energy_production_capacity_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_gas_extraction_capacity_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_gas_energy_production_capacity_time_to_start_second_level + Government_Regulations.tax_on_CO2e_emissions_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_hydropower_capacity_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_bio_energy_capacity_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_nuclear_capacity_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_solar_energy_capacity_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_wind_energy_capacity_time_to_start_second_level + Government_Regulations.forestation_time_to_start_second_level + Government_Regulations.share_of_ccs_capture_costs_covered_by_the_government_time_to_start_second_level + Government_Regulations.share_of_ccs_storage_costs_covered_by_the_government_time_to_start_second_level + Government_Regulations.insurance_coverage_time_to_start_second_level</eqn>
 				<units>years</units>
 			</isee:placeholder>
-			<isee:placeholder name="Time to implement second\nlevel placeholder">
+			<isee:placeholder name="Time to implement second\nlevel placeholder" ai_state="B">
 				<eqn>Government_Regulations.tax_rate_on_newly_installed_coal_extraction_capacity_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_coal_energy_production_capacity_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_oil_extraction_capacity_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_oil_energy_production_capacity_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_gas_extraction_capacity_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_gas_energy_production_capacity_time_to_implement_second_level + Government_Regulations.tax_on_CO2e_emissions_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_hydropower_capacity_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_bio_energy_capacity_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_nuclear_capacity_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_solar_energy_capacity_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_wind_energy_capacity_time_to_implement_second_level + Government_Regulations.forestation_time_to_implement_second_level + Government_Regulations.share_of_ccs_capture_costs_covered_by_the_government_time_to_implement_second_level + Government_Regulations.share_of_ccs_storage_costs_covered_by_the_government_time_to_implement_second_level + Government_Regulations.insurance_coverage_time_to_implement_second_level</eqn>
 			</isee:placeholder>
 			<aux name="GF share of ccs storage costs\ncovered by the government" ai_state="F">
@@ -2571,7 +2571,7 @@ insurance_coverage_start_year + insurance_coverage_time_to_implement)
 				<isee:chat_bot_widget background="white" font_size="10pt"/>
 				<gauge num_minor_ticks="11"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="1122" page_height="793" isee:page_cols="6" isee:page_rows="9" isee:scroll_y="73.3333" zoom="60" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="768" page_height="588" isee:page_cols="6" isee:page_rows="9" isee:scroll_x="2091" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style>
 					<graph>
 						<isee:series_styles>

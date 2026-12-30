@@ -247,7 +247,7 @@
 	</model_units>
 	<model name="Ocean">
 		<variables>
-			<stock name="Warm surface ocean\ncarbon reservoir">
+			<stock name="Warm surface ocean\ncarbon reservoir" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -258,7 +258,7 @@
 				<outflow>Biological_carbon_pump_C_export_from_warm_surface_to_intermediate_ocean</outflow>
 				<units>GtC</units>
 			</stock>
-			<aux name="Initial Warm surface\nocean carbon reservoir">
+			<aux name="Initial Warm surface\nocean carbon reservoir" ai_state="B">
 				<doc>${No Sensi,External Parameter}
 </doc>
 				<dimensions>
@@ -567,7 +567,7 @@
 				<format precision="full"/>
 				<units>GtC</units>
 			</aux>
-			<aux name="Initial Cold surface ocean carbon reservoir">
+			<aux name="Initial Cold surface ocean carbon reservoir" ai_state="B">
 				<doc>${No Sensi,External Parameter}
 </doc>
 				<dimensions>
@@ -876,7 +876,7 @@
 				<format precision="full"/>
 				<units>GtC</units>
 			</aux>
-			<stock name="Cold surface ocean\ncarbon reservoir">
+			<stock name="Cold surface ocean\ncarbon reservoir" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -890,7 +890,7 @@
 				<outflow>Biological_carbon_pump_C_export_from_cold_surface_to_intermediate_ocean</outflow>
 				<units>GtC</units>
 			</stock>
-			<flow name="Poleward transport of carbon\nvia the overturning circulation">
+			<flow name="Poleward transport of carbon\nvia the overturning circulation" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -898,7 +898,7 @@
 				<format precision="full"/>
 				<units>GtC/Year</units>
 			</flow>
-			<stock name="Intermediate depth\nocean carbon reservoir">
+			<stock name="Intermediate depth\nocean carbon reservoir" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -911,7 +911,7 @@
 				<outflow>Mixing_of_carbon_from_intermediate_depth_to_the_warm_surface_ocean</outflow>
 				<units>GtC</units>
 			</stock>
-			<aux name="Initial Intermediate depth ocean carbon reservoir">
+			<aux name="Initial Intermediate depth ocean carbon reservoir" ai_state="B">
 				<doc>${No Sensi,External Parameter}
 </doc>
 				<dimensions>
@@ -1220,7 +1220,7 @@
 				<format precision="full"/>
 				<units>GtC</units>
 			</aux>
-			<aux name="Initial Deep ocean ocean carbon reservoir">
+			<aux name="Initial Deep ocean ocean carbon reservoir" ai_state="B">
 				<doc>${No Sensi,External Parameter}
 </doc>
 				<dimensions>
@@ -1529,7 +1529,7 @@
 				<format precision="full"/>
 				<units>GtC</units>
 			</aux>
-			<stock name="Deep ocean\nocean carbon reservoir">
+			<stock name="Deep ocean\nocean carbon reservoir" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -1541,7 +1541,7 @@
 				<outflow>Upward_transport_of_carbon_from_the_deep_ocean_via_the_overturning_circulation</outflow>
 				<units>GtC</units>
 			</stock>
-			<flow name="Downward transport of carbon via the overturning circulation">
+			<flow name="Downward transport of carbon via the overturning circulation" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -1549,7 +1549,7 @@
 				<format precision="full"/>
 				<units>GtC/Year</units>
 			</flow>
-			<flow name="Convective mixing of carbon between polar surface ocean and deep ocean">
+			<flow name="Convective mixing of carbon between polar surface ocean and deep ocean" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -1557,7 +1557,7 @@
 				<format precision="full"/>
 				<units>GtC/Year</units>
 			</flow>
-			<flow name="Low latitude ocean air\nsea carbon uptake">
+			<flow name="Low latitude ocean air\nsea carbon uptake" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -1565,7 +1565,7 @@
 				<format precision="full"/>
 				<units>GtC/Year</units>
 			</flow>
-			<flow name="High latitude ocean air\nsea carbon uptake">
+			<flow name="High latitude ocean air\nsea carbon uptake" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -1573,7 +1573,7 @@
 				<format precision="full"/>
 				<units>GtC/Year</units>
 			</flow>
-			<flow name="Upward transport of carbon from the deep ocean via the overturning circulation">
+			<flow name="Upward transport of carbon from the deep ocean via the overturning circulation" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -1581,7 +1581,7 @@
 				<format precision="full"/>
 				<units>GtC/Year</units>
 			</flow>
-			<flow name="Mixing of carbon from intermediate\ndepth to the warm surface ocean">
+			<flow name="Mixing of carbon from intermediate\ndepth to the warm surface ocean" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -1589,7 +1589,7 @@
 				<format precision="full"/>
 				<units>GtC/Year</units>
 			</flow>
-			<aux name="Reference overturning strength in Sv">
+			<aux name="Reference overturning strength in Sv" ai_state="B">
 				<doc>${No Sensi,External Parameter}
 </doc>
 				<dimensions>
@@ -1897,7 +1897,7 @@
 				</element>
 				<units>Sv</units>
 			</aux>
-			<aux name="Ocean overturning strength">
+			<aux name="Ocean overturning strength" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -1905,11 +1905,11 @@
 				<format precision="full"/>
 				<units>metre^3/year</units>
 			</aux>
-			<aux name="from Sv to\ncubic metre per year">
+			<aux name="from Sv to\ncubic metre per year" ai_state="B">
 				<eqn>UNIT_Sv_to_Cubic_metre*UNIT_Seconds_per_year_1</eqn>
 				<units>metre^3/year/Sv</units>
 			</aux>
-			<aux name="Intermediate to warm surface ocean mixing strength">
+			<aux name="Intermediate to warm surface ocean mixing strength" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -1917,7 +1917,7 @@
 				<format precision="full"/>
 				<units>metre^3/year</units>
 			</aux>
-			<aux name="Cold surface to deep\nocean mixing strength">
+			<aux name="Cold surface to deep\nocean mixing strength" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -1925,7 +1925,7 @@
 				<format precision="full"/>
 				<units>metre^3/year</units>
 			</aux>
-			<aux name="Reference intermediate to warm surface ocean mixing strength">
+			<aux name="Reference intermediate to warm surface ocean mixing strength" ai_state="B">
 				<doc>${No Sensi,External Parameter}
 </doc>
 				<dimensions>
@@ -2233,7 +2233,7 @@
 				</element>
 				<units>Sv</units>
 			</aux>
-			<aux name="Reference cold surface to deep ocean mixing strength">
+			<aux name="Reference cold surface to deep ocean mixing strength" ai_state="B">
 				<doc>${No Sensi,External Parameter}
 </doc>
 				<dimensions>
@@ -2541,14 +2541,14 @@
 				</element>
 				<units>Sv</units>
 			</aux>
-			<aux name="Warm surface ocean area fraction">
+			<aux name="Warm surface ocean area fraction" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>0.85</eqn>
 				<format precision="full"/>
 				<units>1</units>
 			</aux>
-			<aux name="Depth of warm surface ocean layer">
+			<aux name="Depth of warm surface ocean layer" ai_state="B">
 				<doc>${No Sensi,External Parameter}
 </doc>
 				<dimensions>
@@ -2856,7 +2856,7 @@
 				</element>
 				<units>metre</units>
 			</aux>
-			<aux name="Depth of cold\nsurface ocean layer">
+			<aux name="Depth of cold\nsurface ocean layer" ai_state="B">
 				<doc>${No Sensi,External Parameter}
 </doc>
 				<dimensions>
@@ -3164,7 +3164,7 @@
 				</element>
 				<units>metre</units>
 			</aux>
-			<aux name="Thickness of\nintermediate ocean layer">
+			<aux name="Thickness of\nintermediate ocean layer" ai_state="B">
 				<doc>${No Sensi,External Parameter}
 </doc>
 				<dimensions>
@@ -3472,19 +3472,19 @@
 				</element>
 				<units>metre</units>
 			</aux>
-			<aux name="Ocean surface area">
+			<aux name="Ocean surface area" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>360000000000000</eqn>
 				<units>metre^2</units>
 			</aux>
-			<aux name="Ocean volume">
+			<aux name="Ocean volume" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>1360000000000000000</eqn>
 				<units>metre^3</units>
 			</aux>
-			<aux name="Volume of warm surface ocean reservoir">
+			<aux name="Volume of warm surface ocean reservoir" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -3492,7 +3492,7 @@
 				<format precision="full"/>
 				<units>metre^3</units>
 			</aux>
-			<aux name="Volume of cold surface\nocean reservoir">
+			<aux name="Volume of cold surface\nocean reservoir" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -3500,7 +3500,7 @@
 				<format precision="full"/>
 				<units>metre^3</units>
 			</aux>
-			<aux name="Volume of intermediate\nocean reservoir">
+			<aux name="Volume of intermediate\nocean reservoir" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -3508,7 +3508,7 @@
 				<format precision="full"/>
 				<units>metre^3</units>
 			</aux>
-			<aux name="Volume of deep ocean reservoir">
+			<aux name="Volume of deep ocean reservoir" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -3516,14 +3516,14 @@
 				<format precision="full"/>
 				<units>metre^3</units>
 			</aux>
-			<aux name="Atmospheric CO2 Concentration" access="input">
+			<aux name="Atmospheric CO2 Concentration" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>ppm</units>
 			</aux>
-			<aux name="Warm surface\nocean pCO2">
+			<aux name="Warm surface\nocean pCO2" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -3531,7 +3531,7 @@
 				<format precision="full"/>
 				<units>ppm</units>
 			</aux>
-			<aux name="Warm surface ocean temperature">
+			<aux name="Warm surface ocean temperature" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -3539,21 +3539,21 @@
 				<format precision="full"/>
 				<units>deg C</units>
 			</aux>
-			<aux name="Surface Temperature Anomaly" access="input">
+			<aux name="Surface Temperature Anomaly" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>deg C</units>
 			</aux>
-			<aux name="Warm surface ocean reference temperature">
+			<aux name="Warm surface ocean reference temperature" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>18.64</eqn>
 				<format precision="full"/>
 				<units>deg C</units>
 			</aux>
-			<aux name="Warm surface ocean temperature sensitivity to global T anomaly">
+			<aux name="Warm surface ocean temperature sensitivity to global T anomaly" ai_state="B">
 				<doc>${No Sensi,External Parameter}
 </doc>
 				<dimensions>
@@ -3862,7 +3862,7 @@
 				<format precision="full"/>
 				<units>deg C/deg C</units>
 			</aux>
-			<aux name="Cold surface ocean temperature">
+			<aux name="Cold surface ocean temperature" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -3870,14 +3870,14 @@
 				<format precision="full"/>
 				<units>deg C</units>
 			</aux>
-			<aux name="Cold surface ocean\nreference temperature">
+			<aux name="Cold surface ocean\nreference temperature" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>1.01</eqn>
 				<format precision="full"/>
 				<units>deg C</units>
 			</aux>
-			<aux name="Cold surface ocean temperature\nsensitivity to global T anomaly">
+			<aux name="Cold surface ocean temperature\nsensitivity to global T anomaly" ai_state="B">
 				<doc>${No Sensi,External Parameter}
 </doc>
 				<dimensions>
@@ -4186,7 +4186,7 @@
 				<format precision="full"/>
 				<units>deg C/deg C</units>
 			</aux>
-			<aux name="Warm surface ocean salinity unitless">
+			<aux name="Warm surface ocean salinity unitless" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -4194,14 +4194,14 @@
 				<format precision="full"/>
 				<units>1</units>
 			</aux>
-			<aux name="Warm surface ocean\nreference salinity">
+			<aux name="Warm surface ocean\nreference salinity" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>34.774</eqn>
 				<format precision="full"/>
 				<units>1</units>
 			</aux>
-			<aux name="Warm surface ocean salinity\nsensitivity to global T anomaly">
+			<aux name="Warm surface ocean salinity\nsensitivity to global T anomaly" ai_state="B">
 				<doc>${No Sensi,External Parameter}
 </doc>
 				<dimensions>
@@ -4510,7 +4510,7 @@
 				<format precision="full"/>
 				<units>1/deg C</units>
 			</aux>
-			<aux name="Cold surface ocean salinity unitless">
+			<aux name="Cold surface ocean salinity unitless" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -4518,14 +4518,14 @@
 				<format precision="full"/>
 				<units>1</units>
 			</aux>
-			<aux name="Cold surface ocean\nreference salinity">
+			<aux name="Cold surface ocean\nreference salinity" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>33.498</eqn>
 				<format precision="full"/>
 				<units>1</units>
 			</aux>
-			<aux name="Cold surface ocean salinity\nsensitivity to global T anomaly">
+			<aux name="Cold surface ocean salinity\nsensitivity to global T anomaly" ai_state="B">
 				<doc>${No Sensi,External Parameter}
 </doc>
 				<dimensions>
@@ -4834,7 +4834,7 @@
 				<format precision="full"/>
 				<units>1/deg C</units>
 			</aux>
-			<aux name="Warm surface ocean alkalinity unitless">
+			<aux name="Warm surface ocean alkalinity unitless" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -4842,14 +4842,14 @@
 				<format precision="full"/>
 				<units>1</units>
 			</aux>
-			<aux name="Warm surface ocean\nreference alkalinity">
+			<aux name="Warm surface ocean\nreference alkalinity" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>0.002285</eqn>
 				<format precision="full"/>
 				<units>1</units>
 			</aux>
-			<aux name="Warm surface ocean alkalinity\nsensitivity to global T anomaly">
+			<aux name="Warm surface ocean alkalinity\nsensitivity to global T anomaly" ai_state="B">
 				<doc>${No Sensi,External Parameter}
 </doc>
 				<dimensions>
@@ -5158,7 +5158,7 @@
 				<format precision="full"/>
 				<units>1/deg C</units>
 			</aux>
-			<aux name="Cold surface ocean alkalinity unitless">
+			<aux name="Cold surface ocean alkalinity unitless" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -5166,14 +5166,14 @@
 				<format precision="full"/>
 				<units>1</units>
 			</aux>
-			<aux name="Cold surface ocean\nreference alkalinity">
+			<aux name="Cold surface ocean\nreference alkalinity" ai_state="B">
 				<doc>${External Parameter,No Sensi}
 </doc>
 				<eqn>0.002236</eqn>
 				<format precision="full"/>
 				<units>1</units>
 			</aux>
-			<aux name="Cold surface ocean alkalinity\nsensitivity to global T anomaly">
+			<aux name="Cold surface ocean alkalinity\nsensitivity to global T anomaly" ai_state="B">
 				<doc>${No Sensi,External Parameter}
 </doc>
 				<dimensions>
@@ -5482,7 +5482,7 @@
 				<format precision="full"/>
 				<units>1/deg C</units>
 			</aux>
-			<stock name="Warm surface ocean pH">
+			<stock name="Warm surface ocean pH" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -5491,7 +5491,7 @@
 				<inflow>Change_of_warm_surface_ocean_pH</inflow>
 				<units>1</units>
 			</stock>
-			<aux name="Initial Warm\nsurface ocean pH">
+			<aux name="Initial Warm\nsurface ocean pH" ai_state="B">
 				<doc>${No Sensi,External Parameter}
 </doc>
 				<dimensions>
@@ -5799,7 +5799,7 @@
 				</element>
 				<units>1</units>
 			</aux>
-			<aux name="Initial Cold\nsurface ocean pH">
+			<aux name="Initial Cold\nsurface ocean pH" ai_state="B">
 				<doc>${No Sensi,External Parameter}
 </doc>
 				<dimensions>
@@ -6107,7 +6107,7 @@
 				</element>
 				<units>1</units>
 			</aux>
-			<aux name="Warm TK">
+			<aux name="Warm TK" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -6115,7 +6115,7 @@
 				<format precision="full"/>
 				<units>1</units>
 			</aux>
-			<aux name="Cold TK">
+			<aux name="Cold TK" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -6123,7 +6123,7 @@
 				<format precision="full"/>
 				<units>1</units>
 			</aux>
-			<aux name="bor warm">
+			<aux name="bor warm" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -6131,14 +6131,14 @@
 				<format precision="full"/>
 				<units>1</units>
 			</aux>
-			<aux name="reference salinity for boron calculation">
+			<aux name="reference salinity for boron calculation" ai_state="B">
 				<doc>${External Parameter}
 </doc>
 				<eqn>35</eqn>
 				<format precision="full"/>
 				<units>1</units>
 			</aux>
-			<aux name="bor cold">
+			<aux name="bor cold" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -6146,14 +6146,14 @@
 				<format precision="full"/>
 				<units>1</units>
 			</aux>
-			<aux name="boron sensitivity to salinity">
+			<aux name="boron sensitivity to salinity" ai_state="B">
 				<doc>${External Parameter}
 </doc>
 				<eqn>0.0004325</eqn>
 				<format precision="full"/>
 				<units>1</units>
 			</aux>
-			<aux name="kh warm">
+			<aux name="kh warm" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -6161,7 +6161,7 @@
 				<format precision="full"/>
 				<units>1</units>
 			</aux>
-			<aux name="kh cold">
+			<aux name="kh cold" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -6169,7 +6169,7 @@
 				<format precision="full"/>
 				<units>1</units>
 			</aux>
-			<aux name="k1 warm">
+			<aux name="k1 warm" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -6177,7 +6177,7 @@
 				<format precision="full"/>
 				<units>1</units>
 			</aux>
-			<aux name="k1 cold">
+			<aux name="k1 cold" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -6185,7 +6185,7 @@
 				<format precision="full"/>
 				<units>1</units>
 			</aux>
-			<aux name="k2 warm">
+			<aux name="k2 warm" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -6193,7 +6193,7 @@
 				<format precision="full"/>
 				<units>1</units>
 			</aux>
-			<aux name="k2 cold">
+			<aux name="k2 cold" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -6201,7 +6201,7 @@
 				<format precision="full"/>
 				<units>1</units>
 			</aux>
-			<aux name="kb warm">
+			<aux name="kb warm" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -6209,7 +6209,7 @@
 				<format precision="full"/>
 				<units>1</units>
 			</aux>
-			<aux name="kb cold">
+			<aux name="kb cold" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -6217,7 +6217,7 @@
 				<format precision="full"/>
 				<units>1</units>
 			</aux>
-			<aux name="kw warm">
+			<aux name="kw warm" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -6225,7 +6225,7 @@
 				<format precision="full"/>
 				<units>1</units>
 			</aux>
-			<aux name="kw cold">
+			<aux name="kw cold" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -6233,7 +6233,7 @@
 				<format precision="full"/>
 				<units>1</units>
 			</aux>
-			<aux name="old hion warm">
+			<aux name="old hion warm" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -6241,7 +6241,7 @@
 				<format precision="full"/>
 				<units>1</units>
 			</aux>
-			<aux name="bo4hg warm">
+			<aux name="bo4hg warm" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -6249,7 +6249,7 @@
 				<format precision="full"/>
 				<units>1</units>
 			</aux>
-			<aux name="fg warm">
+			<aux name="fg warm" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -6257,7 +6257,7 @@
 				<format precision="full"/>
 				<units>1</units>
 			</aux>
-			<aux name="calkg warm">
+			<aux name="calkg warm" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -6265,7 +6265,7 @@
 				<format precision="full"/>
 				<units>1</units>
 			</aux>
-			<aux name="gam warm">
+			<aux name="gam warm" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -6273,7 +6273,7 @@
 				<format precision="full"/>
 				<units>1</units>
 			</aux>
-			<aux name="DIC concentration in warm surface layer">
+			<aux name="DIC concentration in warm surface layer" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -6281,7 +6281,7 @@
 				<format precision="full"/>
 				<units>kmol/metre^3</units>
 			</aux>
-			<aux name="DIC concentration in cold surface layer">
+			<aux name="DIC concentration in cold surface layer" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -6289,7 +6289,7 @@
 				<format precision="full"/>
 				<units>kmol/metre^3</units>
 			</aux>
-			<aux name="tmp warm">
+			<aux name="tmp warm" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -6297,14 +6297,14 @@
 				<format precision="full"/>
 				<units>1</units>
 			</aux>
-			<aux name="concentration unit">
+			<aux name="concentration unit" ai_state="B">
 				<doc>${Unit}
 </doc>
 				<eqn>1</eqn>
 				<format precision="full"/>
 				<units>kmol/metre^3</units>
 			</aux>
-			<aux name="warm surface ocean DIC conentration unitless">
+			<aux name="warm surface ocean DIC conentration unitless" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -6312,7 +6312,7 @@
 				<format precision="full"/>
 				<units>1</units>
 			</aux>
-			<aux name="cold surface ocean DIC concentration unitless">
+			<aux name="cold surface ocean DIC concentration unitless" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -6320,7 +6320,7 @@
 				<format precision="full"/>
 				<units>1</units>
 			</aux>
-			<aux name="new hion warm">
+			<aux name="new hion warm" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -6328,14 +6328,14 @@
 				<format precision="full"/>
 				<units>1</units>
 			</aux>
-			<flow name="Change of warm surface ocean pH">
+			<flow name="Change of warm surface ocean pH" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(-LOG10(new_hion_warm)-Warm_surface_ocean_pH)/Ocean_surface_pH_change_time_scale</eqn>
 				<units>1/year</units>
 			</flow>
-			<aux name="Cold surface\nocean pCO2">
+			<aux name="Cold surface\nocean pCO2" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -6343,7 +6343,7 @@
 				<format precision="full"/>
 				<units>ppm</units>
 			</aux>
-			<stock name="Cold surface ocean pH">
+			<stock name="Cold surface ocean pH" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -6352,7 +6352,7 @@
 				<inflow>Change_of_cold_surface_ocean_pH</inflow>
 				<units>1</units>
 			</stock>
-			<aux name="old hion cold">
+			<aux name="old hion cold" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -6360,7 +6360,7 @@
 				<format precision="full"/>
 				<units>1</units>
 			</aux>
-			<aux name="bo4hg cold">
+			<aux name="bo4hg cold" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -6368,7 +6368,7 @@
 				<format precision="full"/>
 				<units>1</units>
 			</aux>
-			<aux name="fg cold">
+			<aux name="fg cold" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -6376,7 +6376,7 @@
 				<format precision="full"/>
 				<units>1</units>
 			</aux>
-			<aux name="calkg cold">
+			<aux name="calkg cold" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -6384,7 +6384,7 @@
 				<format precision="full"/>
 				<units>1</units>
 			</aux>
-			<aux name="gam cold">
+			<aux name="gam cold" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -6392,7 +6392,7 @@
 				<format precision="full"/>
 				<units>1</units>
 			</aux>
-			<aux name="tmp cold">
+			<aux name="tmp cold" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -6400,7 +6400,7 @@
 				<format precision="full"/>
 				<units>1</units>
 			</aux>
-			<aux name="new hion cold">
+			<aux name="new hion cold" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -6408,28 +6408,28 @@
 				<format precision="full"/>
 				<units>1</units>
 			</aux>
-			<flow name="Change of cold surface ocean pH">
+			<flow name="Change of cold surface ocean pH" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>(-LOG10(new_hion_cold)-Cold_surface_ocean_pH)/Ocean_surface_pH_change_time_scale</eqn>
 				<units>1/year</units>
 			</flow>
-			<aux name="Ocean surface pH change time scale">
+			<aux name="Ocean surface pH change time scale" ai_state="B">
 				<doc>${Unit}
 </doc>
 				<eqn>1</eqn>
 				<format precision="full"/>
 				<units>year</units>
 			</aux>
-			<aux name="Air sea gas exchange coefficient">
+			<aux name="Air sea gas exchange coefficient" ai_state="B">
 				<doc>${External Parameter}
 </doc>
 				<eqn>0.00006</eqn>
 				<format precision="full"/>
 				<units>kmol/metre^2/year/ppm</units>
 			</aux>
-			<aux name="Air sea co2 flux" access="output" isee:autocreated="true">
+			<aux name="Air sea co2 flux" ai_state="B" access="output" isee:autocreated="true">
 				<doc>${Calibrated Output}
 </doc>
 				<dimensions>
@@ -6438,7 +6438,7 @@
 				<eqn>High_latitude_ocean_air_sea_carbon_uptake+Low_latitude_ocean_air_sea_carbon_uptake</eqn>
 				<units>GtC/year</units>
 			</aux>
-			<aux name="Reference strength of biological carbon pump in high latitude ocean">
+			<aux name="Reference strength of biological carbon pump in high latitude ocean" ai_state="B">
 				<doc>${No Sensi,External Parameter}
 </doc>
 				<dimensions>
@@ -6746,7 +6746,7 @@
 				</element>
 				<units>GtC/year</units>
 			</aux>
-			<aux name="High latitude carbon\npump sensitivity to global T anomaly">
+			<aux name="High latitude carbon\npump sensitivity to global T anomaly" ai_state="B">
 				<doc>${No Sensi,External Parameter}
 </doc>
 				<dimensions>
@@ -7054,7 +7054,7 @@
 				</element>
 				<units>GtC/year/deg C</units>
 			</aux>
-			<aux name="High latitude carbon pump transfer efficiency">
+			<aux name="High latitude carbon pump transfer efficiency" ai_state="B">
 				<doc>${No Sensi,External Parameter}
 </doc>
 				<dimensions>
@@ -7362,7 +7362,7 @@
 				</element>
 				<units>1</units>
 			</aux>
-			<aux name="Reference strength of biological\ncarbon pump in low\nlatitude ocean">
+			<aux name="Reference strength of biological\ncarbon pump in low\nlatitude ocean" ai_state="B">
 				<doc>${No Sensi,External Parameter}
 </doc>
 				<dimensions>
@@ -7670,7 +7670,7 @@
 				</element>
 				<units>GtC/year</units>
 			</aux>
-			<aux name="Warm surface ocean\ncarbon export to intermediate ocean">
+			<aux name="Warm surface ocean\ncarbon export to intermediate ocean" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -7678,7 +7678,7 @@
 				<format precision="full"/>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="Cold surface ocean\ncarbon export to intermediate ocean">
+			<aux name="Cold surface ocean\ncarbon export to intermediate ocean" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -7686,7 +7686,7 @@
 				<format precision="full"/>
 				<units>GtC/Year</units>
 			</aux>
-			<aux name="Cold surface ocean\ncarbon export to\ndeep ocean">
+			<aux name="Cold surface ocean\ncarbon export to\ndeep ocean" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -7694,7 +7694,7 @@
 				<format precision="full"/>
 				<units>GtC/Year</units>
 			</aux>
-			<flow name="Biological carbon pump C\nexport to the deep ocean">
+			<flow name="Biological carbon pump C\nexport to the deep ocean" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -7702,7 +7702,7 @@
 				<format precision="full"/>
 				<units>GtC/Year</units>
 			</flow>
-			<flow name="Biological carbon pump C\nexport from warm surface to intermediate ocean">
+			<flow name="Biological carbon pump C\nexport from warm surface to intermediate ocean" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -7710,7 +7710,7 @@
 				<format precision="full"/>
 				<units>GtC/Year</units>
 			</flow>
-			<flow name="Biological carbon pump C export from cold surface to intermediate ocean">
+			<flow name="Biological carbon pump C export from cold surface to intermediate ocean" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
@@ -7718,77 +7718,77 @@
 				<format precision="full"/>
 				<units>GtC/Year</units>
 			</flow>
-			<aux name="UNIT deg C to unitless" access="input">
+			<aux name="UNIT deg C to unitless" ai_state="B" access="input">
 				<eqn>1</eqn>
 				<units>1/deg C</units>
 			</aux>
-			<aux name="UNIT Kelvin at 0 deg C unitless" access="input">
+			<aux name="UNIT Kelvin at 0 deg C unitless" ai_state="B" access="input">
 				<eqn>273.15</eqn>
 				<units>1</units>
 			</aux>
-			<aux name="UNIT fraction to ppm" access="input">
+			<aux name="UNIT fraction to ppm" ai_state="B" access="input">
 				<eqn>1000000</eqn>
 				<units>ppm</units>
 			</aux>
-			<aux name="UNIT GtC to kmol" access="input">
+			<aux name="UNIT GtC to kmol" ai_state="B" access="input">
 				<eqn>83259093974.5</eqn>
 				<units>kmol/GtC</units>
 			</aux>
-			<aux name="UNIT GtC to kmol 1" access="input">
+			<aux name="UNIT GtC to kmol 1" ai_state="B" access="input">
 				<eqn>83259093974.5</eqn>
 				<units>kmol/GtC</units>
 			</aux>
-			<aux name="UNIT Sv to Cubic metre" access="input">
+			<aux name="UNIT Sv to Cubic metre" ai_state="B" access="input">
 				<eqn>1000000</eqn>
 				<units>metre^3/Sv</units>
 			</aux>
-			<aux name="selected climate case" access="input">
+			<aux name="selected climate case" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>49</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="selected climate case 1" access="input">
+			<aux name="selected climate case 1" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>49</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="selected climate case 2" access="input">
+			<aux name="selected climate case 2" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>49</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="selected climate case 3" access="input">
+			<aux name="selected climate case 3" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>49</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="selected climate case 4" access="input">
+			<aux name="selected climate case 4" ai_state="B" access="input">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>49</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="UNIT Seconds per year 1" access="input">
+			<aux name="UNIT Seconds per year 1" ai_state="B" access="input">
 				<eqn>31557600</eqn>
 				<units>1/year</units>
 			</aux>
-			<aux name="H mix">
+			<aux name="H mix" ai_state="B">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<eqn>((10^-Warm_surface_ocean_pH)*Volume_of_warm_surface_ocean_reservoir + (10^-Cold_surface_ocean_pH)*Volume_of_cold_surface_ocean_reservoir)/(Volume_of_warm_surface_ocean_reservoir + Volume_of_cold_surface_ocean_reservoir)</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="pH">
+			<aux name="pH" ai_state="B" access="output" isee:autocreated="true">
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>

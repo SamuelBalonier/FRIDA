@@ -248,7 +248,7 @@
 				<range min="0" max="1"/>
 				<units>Dimensionless</units>
 			</aux>
-			<aux name="switch food demand\npolicy" access="output">
+			<aux name="switch food demand\npolicy" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
@@ -256,7 +256,7 @@
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="switch animal products\nfraction policy" access="output">
+			<aux name="switch animal products\nfraction policy" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
@@ -264,7 +264,7 @@
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="switch energy demand policy" access="output">
+			<aux name="switch energy demand policy" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
@@ -272,14 +272,14 @@
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="start year" access="output">
+			<aux name="start year" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>2025</eqn>
 				<format precision="full"/>
 				<units>Year</units>
 			</aux>
-			<aux name="switch aquatic animal products\nfraction policy" access="output">
+			<aux name="switch aquatic animal products\nfraction policy" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
@@ -287,7 +287,7 @@
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="aquatic animal products\nfraction policy" access="output">
+			<aux name="aquatic animal products\nfraction policy" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>TIME</eqn>
@@ -298,7 +298,7 @@
 				</gf>
 				<units>dmnl</units>
 			</aux>
-			<aux name="switch environmental\nconsciousness policy" access="output">
+			<aux name="switch environmental\nconsciousness policy" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
@@ -354,7 +354,7 @@ THREEPARM((Per_Person_use_of_energy_policy_level-Per_Person_use_of_energy_policy
 				<eqn>8.640</eqn>
 				<units>MWh/(p*year)</units>
 			</aux>
-			<aux name="food demand policy" access="output">
+			<aux name="food demand policy" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>IF use_ILE_mode = 1 THEN ILE_food_demand_policy ELSE GF_food_demand_policy</eqn>
@@ -456,7 +456,7 @@ animal_products_fraction_policy_time_to_implement))/100</eqn>
 				<eqn>19</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="additional environmental\nconsciousness policy" access="output">
+			<aux name="additional environmental\nconsciousness policy" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<eqn>IF use_ILE_mode = 1 THEN ILE_additional_environmental_consciousness_policy ELSE GF_additional_environmental_consciousness_policy</eqn>

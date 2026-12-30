@@ -5,7 +5,7 @@
 		<name>Behavior Change Policy</name>
 		<uuid>c9160462-7fda-413d-ac25-364fb4636fcf</uuid>
 		<vendor>isee systems, inc.</vendor>
-		<product version="4.2" isee:build_number="3866" isee:saved_by_v1="true" lang="en">Stella Architect</product>
+		<product version="4.4" isee:build_number="4016" isee:saved_by_v1="true" lang="en">Stella Architect</product>
 	</header>
 	<ai_information>
 		<status verified="false"/>
@@ -18,11 +18,12 @@
 	<dimensions>
 		<dim name="Run" size="1"/>
 	</dimensions>
-	<isee:prefs saved_runs="5" keep="false" show_module_prefix="true" live_update_on_drag="true" show_restore_buttons="false" layer="model" isee:design="Deluxe Prev-Next Blue Green Pastel" isee:design_custom="false" interface_secure_mode="true" interface_scale_ui="true" interface_max_page_width="10000" interface_max_page_height="10000" interface_min_page_width="0" interface_min_page_height="0" rifp="true">
+	<isee:prefs saved_runs="10" keep="false" show_module_prefix="true" live_update_on_drag="true" show_restore_buttons="false" layer="model" isee:design="Deluxe Prev-Next Blue Green Pastel" isee:design_custom="false" interface_secure_mode="true" interface_scale_ui="true" interface_max_page_width="10000" interface_max_page_height="10000" interface_min_page_width="0" interface_min_page_height="0" rifp="true">
 		<isee:tag_styles>
 			<isee:tag_style tag="Assumption"/>
 			<isee:tag_style tag="Calibrated Output"/>
 			<isee:tag_style tag="Climate Impact Parameter"/>
+			<isee:tag_style tag="Discrete Outflow"/>
 			<isee:tag_style tag="Explanatory Variable"/>
 			<isee:tag_style tag="External Parameter"/>
 			<isee:tag_style tag="Interface"/>
@@ -50,7 +51,7 @@
 		<isee:time_format name="Builtin" type="adaptive"/>
 	</isee:time_formats>
 	<isee:number_format_extenders/>
-	<default_format scale_by="1"/>
+	<default_format/>
 	<model_units>
 		<unit name="Gh">
 			<eqn>Giga*h</eqn>
@@ -243,7 +244,7 @@
 	</model_units>
 	<model name="Behavior_Change_Policy">
 		<variables>
-			<aux name="APD value shift policy\neffect multiplier">
+			<aux name="APD value shift policy\neffect multiplier" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<dimensions>
@@ -253,7 +254,7 @@
 				<range min="0.2" max="0.4"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="value shift policy\ntime to fully take effect">
+			<aux name="value shift policy\ntime to fully take effect" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<dimensions>
@@ -263,13 +264,13 @@
 				<range min="10" max="20"/>
 				<units>years</units>
 			</aux>
-			<aux name="value shift policy\nstart year">
+			<aux name="value shift policy\nstart year" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>2030</eqn>
 				<units>year</units>
 			</aux>
-			<aux name="value shift policy\nswitch">
+			<aux name="value shift policy\nswitch" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
@@ -277,7 +278,7 @@
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="APD value shift policy" access="output">
+			<aux name="APD value shift policy" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<dimensions>
@@ -290,7 +291,7 @@ ELSE
 1</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="TFD value shift policy" access="output">
+			<aux name="TFD value shift policy" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<dimensions>
@@ -303,7 +304,7 @@ ELSE
 1</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="TFD value shift policy\neffect multiplier">
+			<aux name="TFD value shift policy\neffect multiplier" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<dimensions>
@@ -313,7 +314,7 @@ ELSE
 				<range min="0.1" max="0.2"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="APD consumption risk policy\neffect multiplier">
+			<aux name="APD consumption risk policy\neffect multiplier" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<dimensions>
@@ -323,7 +324,7 @@ ELSE
 				<range min="0.2" max="0.4"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="consumption risk policy\ntime to fully take effect">
+			<aux name="consumption risk policy\ntime to fully take effect" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<dimensions>
@@ -333,13 +334,13 @@ ELSE
 				<range min="5" max="15"/>
 				<units>years</units>
 			</aux>
-			<aux name="consumption risk policy\nstart year">
+			<aux name="consumption risk policy\nstart year" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>2030</eqn>
 				<units>year</units>
 			</aux>
-			<aux name="consumption risk policy\nswitch">
+			<aux name="consumption risk policy\nswitch" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
@@ -347,7 +348,7 @@ ELSE
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="APD consumption risk policy" access="output">
+			<aux name="APD consumption risk policy" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<dimensions>
@@ -360,7 +361,7 @@ ELSE
 1</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="TFD consumption risk policy" access="output">
+			<aux name="TFD consumption risk policy" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<dimensions>
@@ -373,7 +374,7 @@ ELSE
 1</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="TFD consumption risk policy\neffect multiplier">
+			<aux name="TFD consumption risk policy\neffect multiplier" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<dimensions>
@@ -383,7 +384,7 @@ ELSE
 				<range min="0.2" max="0.4"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="APD climate attribution policy\neffect multiplier">
+			<aux name="APD climate attribution policy\neffect multiplier" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<dimensions>
@@ -393,7 +394,7 @@ ELSE
 				<range min="0.1" max="0.3"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="climate attribution policy\ntime to fully take effect">
+			<aux name="climate attribution policy\ntime to fully take effect" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<dimensions>
@@ -403,13 +404,13 @@ ELSE
 				<range min="5" max="15"/>
 				<units>years</units>
 			</aux>
-			<aux name="climate attribution policy\nstart year">
+			<aux name="climate attribution policy\nstart year" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>2030</eqn>
 				<units>year</units>
 			</aux>
-			<aux name="climate attribution policy\nswitch">
+			<aux name="climate attribution policy\nswitch" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
@@ -417,7 +418,7 @@ ELSE
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="APD climate attribution policy" access="output">
+			<aux name="APD climate attribution policy" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<dimensions>
@@ -430,7 +431,7 @@ ELSE
 1</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="TFD climate attribution policy" access="output">
+			<aux name="TFD climate attribution policy" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<dimensions>
@@ -443,7 +444,7 @@ ELSE
 1</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="TFD climate attribution policy\neffect multiplier">
+			<aux name="TFD climate attribution policy\neffect multiplier" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<dimensions>
@@ -453,7 +454,7 @@ ELSE
 				<range min="0.1" max="0.3"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="APD cultural revaluation policy\neffect multiplier">
+			<aux name="APD cultural revaluation policy\neffect multiplier" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<dimensions>
@@ -463,7 +464,7 @@ ELSE
 				<range min="0.1" max="0.3"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="cultural revaluation policy\ntime to fully take effect">
+			<aux name="cultural revaluation policy\ntime to fully take effect" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<dimensions>
@@ -473,13 +474,13 @@ ELSE
 				<range min="15" max="25"/>
 				<units>years</units>
 			</aux>
-			<aux name="cultural revaluation policy\nstart year">
+			<aux name="cultural revaluation policy\nstart year" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>2030</eqn>
 				<units>year</units>
 			</aux>
-			<aux name="cultural revaluation policy\nswitch">
+			<aux name="cultural revaluation policy\nswitch" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
@@ -487,7 +488,7 @@ ELSE
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="APD cultural\nrevaluation policy" access="output">
+			<aux name="APD cultural\nrevaluation policy" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<dimensions>
@@ -500,7 +501,7 @@ ELSE
 1</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="TFD cultural\nrevaluation policy" access="output">
+			<aux name="TFD cultural\nrevaluation policy" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<dimensions>
@@ -513,7 +514,7 @@ ELSE
 1</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="TFD cultural revaluation policy\neffect multiplier">
+			<aux name="TFD cultural revaluation policy\neffect multiplier" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<dimensions>
@@ -523,7 +524,7 @@ ELSE
 				<range min="0.1" max="0.3"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="CRP climate\nattribution policy" access="output">
+			<aux name="CRP climate\nattribution policy" ai_state="B" access="output">
 				<doc>${Policy}
 </doc>
 				<dimensions>
@@ -536,7 +537,7 @@ ELSE
 1</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="CRP climate attribution policy\neffect multiplier">
+			<aux name="CRP climate attribution policy\neffect multiplier" ai_state="B">
 				<doc>${Policy}
 </doc>
 				<dimensions>
