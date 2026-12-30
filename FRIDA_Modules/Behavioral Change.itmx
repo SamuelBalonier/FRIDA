@@ -5,7 +5,7 @@
 		<name>Behavioral Change</name>
 		<uuid>501957da-ce2e-47fe-8199-d211956b58bf</uuid>
 		<vendor>isee systems, inc.</vendor>
-		<product version="4.4" isee:build_number="4016" isee:saved_by_v1="true" lang="en">Stella Architect</product>
+		<product version="4.3.1" isee:build_number="3962" isee:saved_by_v1="true" lang="en">Stella Architect</product>
 	</header>
 	<ai_information>
 		<status verified="false"/>
@@ -55,7 +55,7 @@
 		<isee:time_format name="Builtin" type="adaptive"/>
 	</isee:time_formats>
 	<isee:number_format_extenders/>
-	<default_format/>
+	<isee:default_format/>
 	<model_units>
 		<unit name="Gh">
 			<eqn>Giga*h</eqn>
@@ -248,7 +248,7 @@
 	</model_units>
 	<model name="Behavioral_Change">
 		<variables>
-			<module name="Climate Risk\nPerception" isee:label="" ai_state="B">
+			<module name="Climate Risk\nPerception" ai_state="B" isee:label="">
 				<connect to="Animal_Products_Demand.perceived_climate_risk" from="Climate_Risk_Perception.perceived_climate_change_risk"/>
 				<connect2 to="Animal_Products_Demand.perceived_climate_risk" from="Climate_Risk_Perception.perceived_climate_change_risk"/>
 				<connect to="Total_Food_Demand.perceived_climate_risk" from="Climate_Risk_Perception.perceived_climate_change_risk"/>
@@ -278,7 +278,7 @@
 				<connect to="Climate_Risk_Perception.today" from="Climate.climate_impact_stoptime"/>
 				<connect2 to="Climate_Risk_Perception.today" from="Climate.climate_impact_stoptime"/>
 			</module>
-			<module name="Animal Products\nDemand" isee:label="" ai_state="B">
+			<module name="Animal Products\nDemand" ai_state="B" isee:label="">
 				<connect to="Food_Demand.average_yearly_demand_per_capita" from="Animal_Products_Demand.average_yearly_demand_per_capita"/>
 				<connect2 to="Food_Demand.average_yearly_demand_per_capita" from="Animal_Products_Demand.average_yearly_demand_per_capita"/>
 				<connect to="Circular_Flow.Population_2" from="Animal_Products_Demand.Population_1"/>
@@ -312,7 +312,7 @@
 				<connect to="Animal_Products_Demand.value_shift_policy_on_minimum_socioeconomic_effect" from="Behavior_Change_Policy.APD_value_shift_policy"/>
 				<connect2 to="Animal_Products_Demand.value_shift_policy_on_minimum_socioeconomic_effect" from="Behavior_Change_Policy.APD_value_shift_policy"/>
 			</module>
-			<module name="Total Food\nDemand" isee:label="" ai_state="B">
+			<module name="Total Food\nDemand" ai_state="B" isee:label="">
 				<connect to="Food_Demand.Average_Daily_Demand_Per_Capita" from="Total_Food_Demand.average_daily_demand_per_capita"/>
 				<connect2 to="Food_Demand.Average_Daily_Demand_Per_Capita" from="Total_Food_Demand.average_daily_demand_per_capita"/>
 				<connect to="Total_Food_Demand.animal_products_production_1" from="Animal_Products.animal_products_production"/>
@@ -337,7 +337,7 @@
 			<isee:placeholder name="behavior change\ncalibration data" ai_state="B">
 				<eqn>Animal_Products.animal_products_production[1] + Animal_Products_Demand.average_daily_demand_per_capita[1] + Crop.crop_production[1] + Food_Demand.direct_food_demand_per_person_per_day[1] + Food_Demand.crop_demand_for_food[1] + Food_Demand.animal_products_demand[1]</eqn>
 			</isee:placeholder>
-			<module name="Transportation\nEnergy Demand" isee:label="" ai_state="B">
+			<module name="Transportation\nEnergy Demand" ai_state="B" isee:label="">
 				<connect to="Energy_demand.average_yearly_demand_per_capita" from="Transportation_Energy_Demand.average_yearly_demand_per_capita"/>
 				<connect2 to="Energy_demand.average_yearly_demand_per_capita" from="Transportation_Energy_Demand.average_yearly_demand_per_capita"/>
 				<connect to="Transportation_Energy_Demand.Clean_energy_Output_share" from="Energy_supply.Clean_energy_Output_share"/>
@@ -353,7 +353,7 @@
 				<connect to="Transportation_Energy_Demand.real_GDP_per_person_1" from="Food_Demand.real_GDP_per_person"/>
 				<connect2 to="Transportation_Energy_Demand.real_GDP_per_person_1" from="Food_Demand.real_GDP_per_person"/>
 			</module>
-			<module name="Fertilizer\nDemand" isee:label="" ai_state="B">
+			<module name="Fertilizer\nDemand" ai_state="B" isee:label="">
 				<connect to="Land_Nutrients.total_yearly_demand" from="Fertilizer_Demand.total_yearly_demand"/>
 				<connect2 to="Land_Nutrients.total_yearly_demand" from="Fertilizer_Demand.total_yearly_demand"/>
 				<connect to="Fertilizer_Demand.Cropland" from="Land_Use.Cropland"/>
@@ -362,12 +362,14 @@
 				<connect2 to="Fertilizer_Demand.Fossil_Fuel_Extraction_Productivity" from="Fossil_energy_gas.Fossil_Fuel_Extraction_Productivity"/>
 				<connect to="Fertilizer_Demand.Fossil_Fuel_Extraction_Carbon" from="Fossil_energy_gas.Fossil_Fuel_Extraction_Carbon"/>
 				<connect2 to="Fertilizer_Demand.Fossil_Fuel_Extraction_Carbon" from="Fossil_energy_gas.Fossil_Fuel_Extraction_Carbon"/>
+				<connect to="Fertilizer_Demand.manure_fertilizer_use" from="Land_Nutrients.manure_fertilizer_use"/>
+				<connect2 to="Fertilizer_Demand.manure_fertilizer_use" from="Land_Nutrients.manure_fertilizer_use"/>
 				<connect to="Fertilizer_Demand.real_GDP_per_person_1" from="Food_Demand.real_GDP_per_person"/>
 				<connect2 to="Fertilizer_Demand.real_GDP_per_person_1" from="Food_Demand.real_GDP_per_person"/>
 				<connect to="Fertilizer_Demand.share_of_man_made_fertilizer" from="Land_Nutrients.share_of_man_made_fertilizer"/>
 				<connect2 to="Fertilizer_Demand.share_of_man_made_fertilizer" from="Land_Nutrients.share_of_man_made_fertilizer"/>
 			</module>
-			<module name="Behavior Change\nPolicy" isee:label="" ai_state="B" url="/Users/samuel/Desktop/MA/Git/FRIDA/FRIDA_Modules/Behavior Change Policy.itmx">
+			<module name="Behavior Change\nPolicy" ai_state="B" isee:label="" url="/Users/samuel/Desktop/MA/Git/FRIDA/FRIDA_Modules/Behavior Change Policy.itmx">
 				<connect to="Animal_Products_Demand.APD_climate_attribution_policy" from="Behavior_Change_Policy.APD_climate_attribution_policy"/>
 				<connect2 to="Animal_Products_Demand.APD_climate_attribution_policy" from="Behavior_Change_Policy.APD_climate_attribution_policy"/>
 				<connect to="Animal_Products_Demand.APD_consumption_risk_policy_on_sensitivity_of_personal_norms" from="Behavior_Change_Policy.APD_consumption_risk_policy"/>
@@ -1086,7 +1088,7 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>minimum_socioeconomic_effect + (maximum_socioeconomic_effect-minimum_socioeconomic_effect)/(1+EXP(growth_rate_of_socioeconomic_effect*(inflection_point_of_relative_GDP-relative_GDP_per_person)))</eqn>
+				<eqn>minimum_socioeconomic_effect + (maximum_socioeconomic_effect-minimum_socioeconomic_effect)/(1+EXP(MIN(700, growth_rate_of_socioeconomic_effect*(inflection_point_of_relative_GDP-relative_GDP_per_person))))</eqn>
 				<units>dmnl</units>
 			</aux>
 			<aux name="real GDP per person 1" ai_state="B" access="input">
@@ -2052,7 +2054,7 @@ Magalhães SdS, Miranda DK, Miranda DMd, Malloy-Diniz LF, Romano-Silva MA (2018)
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>relative_perceived_temperature_anomaly_information^(sensitivity_to_climate_information*CRP_climate_attribution_policy)</eqn>
+				<eqn>MAX(0.01, relative_perceived_temperature_anomaly_information)^(sensitivity_to_climate_information*CRP_climate_attribution_policy)</eqn>
 				<units>dmnl</units>
 			</aux>
 			<aux name="sensitivity to climate information" ai_state="B">
@@ -2090,7 +2092,7 @@ normal_sensitivity_to_climate_information</eqn>
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>(relative_perceived_climate_extremes_exposure +
+				<eqn>MAX(0.01, relative_perceived_climate_extremes_exposure +
 relative_perceived_SLR_exposure)^(sensitivity_to_climatic_events_exposure*CRP_climate_attribution_policy)</eqn>
 				<units>dmnl</units>
 			</aux>
@@ -3069,7 +3071,7 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>initial_fertilizer_demand_in_1980*effect_of_GDP_per_capita_on_demand*effect_of_scarcity_on_demand*effect_of_cost_of_natural_gas_on_demand*effect_of_natural_gas_scarcity_on_accessibility</eqn>
+				<eqn>MAX(manure_fertilizer_use, initial_fertilizer_demand_in_1980*effect_of_GDP_per_capita_on_demand*effect_of_scarcity_on_demand*effect_of_cost_of_natural_gas_on_demand*effect_of_natural_gas_scarcity_on_accessibility)</eqn>
 				<units>MtN/year</units>
 			</aux>
 			<flow name="change in desired\ndemand from accessibility" ai_state="B">
@@ -3194,7 +3196,7 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>minimum_socioeconomic_effect + (maximum_socioeconomic_effect-minimum_socioeconomic_effect)/(1+EXP(growth_rate_of_socioeconomic_effect*(inflection_point_of_relative_GDP-relative_GDP_per_person)))</eqn>
+				<eqn>minimum_socioeconomic_effect + (maximum_socioeconomic_effect-minimum_socioeconomic_effect)/(1+EXP(MIN(700, growth_rate_of_socioeconomic_effect*(inflection_point_of_relative_GDP-relative_GDP_per_person))))</eqn>
 				<units>dmnl</units>
 			</aux>
 			<aux name="reference weight\nof accessibility" ai_state="B">
@@ -3478,7 +3480,7 @@ Synthesis Gas reformers https://www.owlnet.rice.edu/~ceng403/nh3ref97.html
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>1-Ratio_of_natural_gas_needed_for_fertilizer_over_natural_gas_production</eqn>
+				<eqn>MAX(0, 1-Ratio_of_natural_gas_needed_for_fertilizer_over_natural_gas_production)</eqn>
 				<units>Dimensionless</units>
 			</aux>
 			<aux name="share of man made fertilizer" ai_state="B" access="input">
@@ -3487,6 +3489,13 @@ Synthesis Gas reformers https://www.owlnet.rice.edu/~ceng403/nh3ref97.html
 				</dimensions>
 				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
 				<units>dmnl</units>
+			</aux>
+			<aux name="manure fertilizer use" access="input">
+				<dimensions>
+					<dim name="Run"/>
+				</dimensions>
+				<eqn>{Enter equation for use when not hooked up to other models}</eqn>
+				<units>MtN/year</units>
 			</aux>
 		</variables>
 		<views>
@@ -4130,6 +4139,11 @@ Synthesis Gas reformers https://www.owlnet.rice.edu/~ceng403/nh3ref97.html
 				<alias font_style="italic" uid="137" x="397.025" y="1516" width="18" height="18">
 					<of>total_yearly_consumption</of>
 				</alias>
+				<aux font_style="italic" font_weight="bold" x="469" y="860" name="manure fertilizer use"/>
+				<connector uid="150" angle="131.938">
+					<from>manure_fertilizer_use</from>
+					<to>indicated_demand_from_accessibility</to>
+				</connector>
 			</view>
 		</views>
 	</model>
@@ -4682,7 +4696,7 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>minimum_socioeconomic_effect + (maximum_socioeconomic_effect-minimum_socioeconomic_effect)/(1+EXP(growth_rate_of_socioeconomic_effect*(inflection_point_of_relative_GDP-relative_GDP_per_person)))</eqn>
+				<eqn>minimum_socioeconomic_effect + (maximum_socioeconomic_effect-minimum_socioeconomic_effect)/(1+EXP(MIN(700, growth_rate_of_socioeconomic_effect*(inflection_point_of_relative_GDP-relative_GDP_per_person))))</eqn>
 				<units>dmnl</units>
 			</aux>
 			<aux name="reference weight\nof accessibility" ai_state="B">
@@ -5754,15 +5768,16 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<units>c$/bc$</units>
 			</aux>
 			<aux name="sensitivity of demand\nto scarcity" ai_state="B">
-				<doc>${Internal Calibration Parameter}
+				<doc>${Assumption}
+Assumed to be similar to food demand, as the historical data does not constrain it.
 </doc>
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
 				<element subscript="1">
-					<eqn>-1</eqn>
+					<eqn>0.4</eqn>
 				</element>
-				<range min="-1" max="1"/>
+				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
 			<aux name="effect of\nenergy scarcity\non demand" ai_state="B">
@@ -5922,7 +5937,7 @@ Calibration Parameter: fertilizer use &amp; crop production</doc>
 				<dimensions>
 					<dim name="Run"/>
 				</dimensions>
-				<eqn>minimum_socioeconomic_effect + (maximum_socioeconomic_effect-minimum_socioeconomic_effect)/(1+EXP(growth_rate_of_socioeconomic_effect*(inflection_point_of_relative_GDP-relative_GDP_per_person)))</eqn>
+				<eqn>minimum_socioeconomic_effect + (maximum_socioeconomic_effect-minimum_socioeconomic_effect)/(1+EXP(MIN(700, growth_rate_of_socioeconomic_effect*(inflection_point_of_relative_GDP-relative_GDP_per_person))))</eqn>
 				<units>dmnl</units>
 			</aux>
 			<aux name="reference weight\nof accessibility" ai_state="B">

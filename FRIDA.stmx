@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<xmile version="1.0" xmlns="http://docs.oasis-open.org/xmile/ns/XMILE/v1.0" xmlns:isee="http://iseesystems.com/XMILE">
+<xmile version="1.2" xmlns="http://docs.oasis-open.org/xmile/ns/XMILE/v1.0" xmlns:isee="http://iseesystems.com/XMILE">
 	<header>
-		<smile version="1.0" namespace="std, isee" uses_arrays="3" uses_conveyor="" uses_submodels=""/>
+		<options namespace="std, isee">
+			<uses_arrays maximum_dimensions="3"/>
+			<uses_conveyors/>
+			<uses_submodels/>
+		</options>
 		<name>FRIDA</name>
 		<uuid>fe807591-4e3d-4e2c-b464-70ec4fb12094</uuid>
 		<vendor>isee systems, inc.</vendor>
-		<product version="4.4" isee:build_number="4016" isee:saved_by_v1="true" lang="en">Stella Architect</product>
+		<product version="4.5" isee:build_number="4109" isee:saved_by_v1="true" lang="en">Stella Architect</product>
 	</header>
 	<ai_information>
 		<status verified="false" mixed="true" trusted="false" tampered="false" uses="true" analyzed="false" log_truncated="false" timestamp="1797952381" algorithm="ed25519" keyurl="https://iseesystems.com/keys/stella01.txt" want_var_info="true" want_var_status="true" want_log="true" sampling="10" signature="l97YbqNKXLGVGwjhD+gEVX9L76yioRqJBSNhOLWwLNRJIcRlLviDMtLv5L9GaqwW+RwYY2QjjdX12Sn8+5igDQ=="/>
@@ -126,7 +130,7 @@
 		<isee:time_format name="Builtin" type="adaptive"/>
 	</isee:time_formats>
 	<isee:number_format_extenders/>
-	<default_format/>
+	<isee:default_format/>
 	<data>
 		<import isee:overwrite="false" isee:timevarying="true" resource="r../Data/frida_input_data.csv"/>
 		<import isee:overwrite="false" isee:timevarying="true" orientation="horizontal" resource="r../Data/sdg_data.csv"/>
@@ -1832,7 +1836,7 @@
 	</model_units>
 	<model>
 		<variables>
-			<module name="Energy" isee:label="" ai_state="B" url="r../FRIDA_Modules/Energy.itmx">
+			<module name="Energy" ai_state="B" isee:label="" url="r../FRIDA_Modules/Energy.itmx">
 				<connect to="Inflation.average_marginal_net_cost_of_energy_with_historical_cost_adjustment" from="Energy_demand.average_marginal_net_cost_of_energy_with_historical_cost_adjustment"/>
 				<connect2 to="Inflation.average_marginal_net_cost_of_energy_with_historical_cost_adjustment" from="Energy_demand.average_marginal_net_cost_of_energy_with_historical_cost_adjustment"/>
 				<connect to="Emissions.CDD" from="Energy_demand.CDD"/>
@@ -1919,6 +1923,8 @@
 				<connect2 to="Energy_investments.expenditure_on_subsidies_for_investments_in_Solar_energy_capacity" from="Government.expenditure_on_subsidies_for_investments_in_solar_energy_capacity"/>
 				<connect to="Energy_investments.expenditure_on_subsidies_for_investments_in_wind_energy_capacity" from="Government.expenditure_on_subsidies_for_investments_in_wind_energy_capacity"/>
 				<connect2 to="Energy_investments.expenditure_on_subsidies_for_investments_in_wind_energy_capacity" from="Government.expenditure_on_subsidies_for_investments_in_wind_energy_capacity"/>
+				<connect to="Energy_investments.Fraction_of_crop_production_for_energy" from="Crop.Fraction_of_crop_production_for_energy"/>
+				<connect2 to="Energy_investments.Fraction_of_crop_production_for_energy" from="Crop.Fraction_of_crop_production_for_energy"/>
 				<connect to="Energy_investments.Moratorium_on_fossil_energy_year" from="Government_Regulations.Moratorium_on_fossil_energy_year"/>
 				<connect2 to="Energy_investments.Moratorium_on_fossil_energy_year" from="Government_Regulations.Moratorium_on_fossil_energy_year"/>
 				<connect to='Energy_investments."Real_GDP_in_2021c$"' from='GDP."Real_GDP_in_2021c$"'/>
@@ -2267,7 +2273,7 @@
 			<isee:placeholder name="Calibrated Variables" ai_state="B">
 				<eqn>GDP.Nominal_GDP[1] + GDP.nominal_GDP_growth_rate[1] + GDP.nominal_gdp_growth_rate_deviation_from_average_in_calibration_period_summed[1] + GDP.&quot;Real_GDP_in_2021c$&quot;[1] + GDP.real_GDP_growth_rate[1] + GDP.real_gdp_growth_rate_deviation_from_average_in_calibration_period_summed[1] + Inflation.gdp_difference[1] + Government.debt_to_GDP_ratio[1] + Government.government_consumption[1] + Finance.total_investment[1] + Circular_Flow.private_consumption[1] + Circular_Flow.Labour_share_of_GDP[1] + Employment.annual_aggregate_wages[1] + Employment.Employed[1] + Employment.Unemployed[1] + Employment.unemployment_rate[1] + Employment.share_of_employment_in_agriculture[1] + Employment.share_of_employment_in_industry[1] + Employment.share_of_employment_in_services[1] + Inflation.agriculture_percentage_of_GDP[1] + Demographics.nominal_GDP_per_person[1] + Demographics.real_GDP_per_person[1] + Demographics.Aged_0_years[1] + Demographics.Aged_1_to_20_years[1] + Demographics.Aged_20_to_40_years[1] + Demographics.Aged_40_to_60_years[1] + Demographics.Aged_60_to_65_years[1] + Demographics.Aged_65_to_75_years[1] + Demographics.Aged_Over_75_years[1] + Demographics.deaths_0_years[1] + Demographics.deaths_1_to_20_years[1] + Demographics.deaths_20_to_40_years[1] + Demographics.deaths_40_to_60_years[1] + Demographics.deaths_60_to_65_years[1] + Demographics.deaths_65_to_75_years[1] + Demographics.deaths_Over_75_years[1] + Demographics.Population[1] + Demographics.fertility[1] + Demographics.Births[1] + Demographics.total_deaths[1] + Demographics.female_population_literacy_percentage[1] + Land_Use.Forest_Land[1] + Crop.crop_production[1] + Crop.cropland_net_primary_production[1] + Food_Demand.crop_demand_for_food[1] + Food_Demand.Crops_used_for_Seed_or_Lost[1] + Food_Demand.feed_production[1] + Land_Use.Cropland[1] + Animal_Products.animal_products_production[1] + Animal_Products_Demand.average_daily_demand_per_capita[1] + Food_Demand.animal_products_demand[1] + Food_Demand.vegetal_product_demand_per_person_per_day[1] + Food_Demand.direct_food_demand_per_person_per_day[1] + Freshwater.total_water_withdrawal[1] + Freshwater.fraction_of_water_withdrawal_for_agriculture[1] + Freshwater.available_water_supply[1] + Freshwater.irrigated_cropland[1] + Animal_Products.aquatic_animal_product_share[1] + Land_Nutrients.man_made_fertilizer_use[1] + Land_Nutrients.manure_fertilizer_use[1] + Fossil_energy.Secondary_Fossil_Energy_Output[1] + Fossil_energy_coal.Secondary_Fossil_Energy_Output[1] + Fossil_energy_oil.Secondary_Fossil_Energy_Output[1] + Fossil_energy_gas.Secondary_Fossil_Energy_Output[1] + Renewable_energy.Renewable_Energy_Output[1] + Wind_energy.Wind_Energy_Output[1] + Solar_energy.Solar_Energy_Output[1] + Hydropower_energy.Hydropower_Energy_Output[1] + Nuclear_energy.Nuclear_Energy_Output[1] + Bio_fuel_energy.bio_fuel_primary_energy[1] + Bio_fuel_energy.bio_fuel_secondary_energy_output[1] + Energy_supply.Total_Energy_Output[1] + Renewable_energy.Total_Renewable_Energy_Capacity[1] + Solar_energy.Solar_Energy_Capacity[1] + Wind_energy.Wind_Energy_Capacity[1] + Hydropower_energy.Hydropower_Energy_Capacity[1] + Bio_fuel_energy.bio_fuel_production[1] + Nuclear_energy.Nuclear_Energy_Capacity[1] + Fossil_energy.Primary_Fossil_Energy_FUEL[1] + Fossil_energy_coal.Primary_Fossil_Energy_FUEL[1] + Fossil_energy_oil.Primary_Fossil_Energy_FUEL[1] + Fossil_energy_gas.Primary_Fossil_Energy_FUEL[1] + Energy_demand.demand_for_energy[1] + Energy_investments.Gross_Investment_in_Fossil_Fuel_Extraction_Capital[1] + Energy_investments.Coal_Gross_Investments_in_Fossil_Fuel_Extraction_Capital[1] + Energy_investments.Oil_Gross_Investments_in_Fossil_Fuel_Extraction_Capital[1] + Energy_investments.Gas_Gross_Investments_in_Fossil_Fuel_Extraction_Capital[1] + Energy_investments.Gross_Investments_in_Fossil_Energy_Capital[1] + Energy_investments.Coal_Gross_Investments_in_Fossil_Energy_Capital[1] + Energy_investments.Oil_and_Gas_Gross_Investments_in_Fossil_Energy_Capital[1] + Energy_investments.Gross_Investments_in_Renewable_Energy_Capacity[1] + Energy_investments.Nuclear_Gross_Investments_in_Energy_Capacity[1] + Energy_investments.Hydropower_Gross_Investments_in_Energy_Capacity[1] + Energy_investments.Solar_Gross_Investments_in_Energy_Capacity[1] + Energy_investments.Wind_Gross_Investments_in_Energy_Capacity[1] + Energy_investments.Biofuel_Gross_Investments_in_Energy_Capacity[1] + Wind_energy.Installation_Cost_of_Wind_capacity[1] + Solar_energy.Installation_Cost_of_Solar_capacity[1] + Hydropower_energy.Hydropower_Installation_Costs[1] + Nuclear_energy.Nuclear_Installation_Costs[1] + Energy_investments.share_of_GDP_invested_in_fuel_extraction[1] + Energy_investments.share_of_GDP_invested_in_Energy_without_fuel[1] + Fossil_energy_coal.Fossil_Fuel_Extraction_Carbon[1] + Fossil_energy_oil.Fossil_Fuel_Extraction_Carbon[1] + Fossil_energy_gas.Fossil_Fuel_Extraction_Carbon[1] + Fossil_energy.conversion_efficiency_of_fossil_fuels_to_secondary_fossil_energy[1] + Fossil_energy_coal.conversion_efficiency_of_fossil_fuels_to_secondary_fossil_energy[1] + Fossil_energy_oil.conversion_efficiency_of_fossil_fuels_to_secondary_fossil_energy[1] + Fossil_energy_gas.conversion_efficiency_of_fossil_fuels_to_secondary_fossil_energy[1] + Sea_Level.Sea_level_anomaly_from_thermal_expansion[1] + Sea_Level.Sea_level_anomaly_from_mountain_glaciers[1] + Sea_Level.Sea_level_anomaly_from_Greenland_Ice_Sheet[1] + Sea_Level.Sea_level_anomaly_from_Antarctic_Ice_Sheet[1] + Sea_Level.Sea_level_anomaly_from_LWS[1] + Sea_Level.Total_global_sea_level_anomaly[1] + Sea_Level.Land_water_storage_from_water_impoundment[1] + Ocean.Air_sea_co2_flux[1] + Emissions.land_carbon_sink[1] + Terrestrial_Carbon_Balance.Terrestrial_carbon_balance[1] + Terrestrial_Carbon_Balance.Terrestrial_net_primary_production[1] + Terrestrial_Carbon_Balance.deforestation_carbon_loss[1] + Terrestrial_Carbon_Balance.forest_regrowth_carbon_uptake[1] + Concrete.total_yearly_concrete_use[1] + Concrete.residential_concrete_stock_in_use[1] + Concrete.Infrastructure_concrete_stock_in_use[1] + Concrete.In_use_concrete_stock[1] + Concrete.concrete_waste_generation[1] + Concrete.new_RS_construction[1] + Concrete.CO2_emissions[1] + Emissions.CO2_emissions_from_Energy[1] + Emissions.CO2_Emissions_from_Food_and_Land_Use[1] + Emissions.N2O_Emissions_from_Food_and_Land_Use[1] + Emissions.N2O_Emissions_from_Other[1] + Emissions.N2O_Emissions_from_Energy[1] + Emissions.CH4_Emissions_from_Energy[1] + Emissions.CH4_Emissions_from_Food_and_Land_Use[1] + Emissions.CH4_Emissions_from_Other[1] + Emissions.SO2_Emissions_from_Energy[1] + Emissions.SO2_Emissions_from_Food_and_Land_Use[1] + Emissions.CO_Emissions[1] + Emissions.VOC_Emissions[1] + Emissions.NOx_non_AFOLU_Emissions[1] + Emissions.NOx_AFOLU_Emissions[1] + Emissions.HFC134a_eq_Emissions[1] + Emissions.Total_CH4_Emissions[1] + Emissions.Total_CO2_Emissions[1] + Emissions.Total_SO2_Emissions[1] + Emissions.Total_N2O_Emissions[1] + Emissions.Total_NOx_Emissions[1] + CO2_Forcing.CO2_Effective_Radiative_Forcing[1] + CH4_Forcing.CH4_Effective_Radiative_Forcing[1] + N2O_Forcing.N2O_Effective_Radiative_Forcing[1] + CO2_Forcing.Atmospheric_CO2_Concentration[1] + N2O_Forcing.Atmospheric_N2O_Concentration[1] + CH4_Forcing.Atmospheric_CH4_Concentration[1] + Energy_Balance_Model.Surface_Temperature_Anomaly[1]</eqn>
 			</isee:placeholder>
-			<module name="Demographics" isee:label="" ai_state="B" url="r../FRIDA_Modules/Demographics.itmx">
+			<module name="Demographics" ai_state="B" isee:label="" url="r../FRIDA_Modules/Demographics.itmx">
 				<connect to="Employment.Aged_1_to_20_years" from="Demographics.Aged_1_to_20_years"/>
 				<connect2 to="Employment.Aged_1_to_20_years" from="Demographics.Aged_1_to_20_years"/>
 				<connect to="Employment.Aged_1_to_20_years_1" from="Demographics.Aged_1_to_20_years"/>
@@ -2381,7 +2387,7 @@
 				<connect to="Demographics.today" from="Climate.climate_impact_stoptime"/>
 				<connect2 to="Demographics.today" from="Climate.climate_impact_stoptime"/>
 			</module>
-			<module name="Climate" isee:label="" ai_state="B" url="r../FRIDA_Modules/Climate.itmx">
+			<module name="Climate" ai_state="B" isee:label="" url="r../FRIDA_Modules/Climate.itmx">
 				<connect to="Climate_Risk_Perception.today" from="Climate.climate_impact_stoptime"/>
 				<connect2 to="Climate_Risk_Perception.today" from="Climate.climate_impact_stoptime"/>
 				<connect to="Coastal_sea_level_rise.today" from="Climate.climate_impact_stoptime"/>
@@ -2877,7 +2883,7 @@
 				<connect to="Grassland_carbon_balance.soil_carbon_emissions_grassland_GtC" from="grassland_soil_carbon.soil_carbon_emissions_grassland_GtC"/>
 				<connect2 to="Grassland_carbon_balance.soil_carbon_emissions_grassland_GtC" from="grassland_soil_carbon.soil_carbon_emissions_grassland_GtC"/>
 			</module>
-			<module name="Land Use\nand\nAgriculture" isee:label="" ai_state="B" url="r../FRIDA_Modules/Land Use and Agriculture.itmx">
+			<module name="Land Use\nand\nAgriculture" ai_state="B" isee:label="" url="r../FRIDA_Modules/Land Use and Agriculture.itmx">
 				<connect to="Land_Use_Forcing.Albedo" from="Land_Use_and_Agriculture.Albedo"/>
 				<connect2 to="Land_Use_Forcing.Albedo" from="Land_Use_and_Agriculture.Albedo"/>
 				<connect to="Animal_Products_Demand.animal_products_production_1" from="Animal_Products.animal_products_production"/>
@@ -2950,6 +2956,8 @@
 				<connect2 to="Inflation.fertilizer_used_per_unit_of_crop_production" from="Crop.fertilizer_used_per_unit_of_crop_production"/>
 				<connect to="Bio_fuel_energy.Fraction_of_crop_production_for_energy" from="Crop.Fraction_of_crop_production_for_energy"/>
 				<connect2 to="Bio_fuel_energy.Fraction_of_crop_production_for_energy" from="Crop.Fraction_of_crop_production_for_energy"/>
+				<connect to="Energy_investments.Fraction_of_crop_production_for_energy" from="Crop.Fraction_of_crop_production_for_energy"/>
+				<connect2 to="Energy_investments.Fraction_of_crop_production_for_energy" from="Crop.Fraction_of_crop_production_for_energy"/>
 				<connect to="Inflation.irrigation_water_used_per_unit_of_crop_production" from="Crop.irrigation_water_used_per_unit_of_crop_production"/>
 				<connect2 to="Inflation.irrigation_water_used_per_unit_of_crop_production" from="Crop.irrigation_water_used_per_unit_of_crop_production"/>
 				<connect to="Cropland_Carbon_Balance.UNIT_GtC_per_PCal_1" from="Crop.UNIT_GtC_per_PCal_crop"/>
@@ -3118,6 +3126,8 @@
 				<connect2 to="Grass.today" from="Climate.climate_impact_stoptime"/>
 				<connect to="Emissions.man_made_fertilizer_use" from="Land_Nutrients.man_made_fertilizer_use"/>
 				<connect2 to="Emissions.man_made_fertilizer_use" from="Land_Nutrients.man_made_fertilizer_use"/>
+				<connect to="Fertilizer_Demand.manure_fertilizer_use" from="Land_Nutrients.manure_fertilizer_use"/>
+				<connect2 to="Fertilizer_Demand.manure_fertilizer_use" from="Land_Nutrients.manure_fertilizer_use"/>
 				<connect to="Fertilizer_Demand.share_of_man_made_fertilizer" from="Land_Nutrients.share_of_man_made_fertilizer"/>
 				<connect2 to="Fertilizer_Demand.share_of_man_made_fertilizer" from="Land_Nutrients.share_of_man_made_fertilizer"/>
 				<connect to="Land_Nutrients.total_yearly_demand" from="Fertilizer_Demand.total_yearly_demand"/>
@@ -3271,7 +3281,7 @@
 				<connect to="Terrestrial_Carbon_Balance.litter_emissions_GtC" from="soil_carbon_emissions.litter_emissions_GtC"/>
 				<connect2 to="Terrestrial_Carbon_Balance.litter_emissions_GtC" from="soil_carbon_emissions.litter_emissions_GtC"/>
 			</module>
-			<module name="Behavioral\nChoices" isee:label="" ai_state="B" url="r../FRIDA_Modules/Behavioral Choices.itmx">
+			<module name="Behavioral\nChoices" ai_state="B" isee:label="" url="r../FRIDA_Modules/Behavioral Choices.itmx">
 				<connect to="Animal_Products_Demand.additional_environmental_consciousness_policy" from="Behavioral_Choices.additional_environmental_consciousness_policy"/>
 				<connect2 to="Animal_Products_Demand.additional_environmental_consciousness_policy" from="Behavioral_Choices.additional_environmental_consciousness_policy"/>
 				<connect to="Climate_Risk_Perception.additional_environmental_consciousness_policy" from="Behavioral_Choices.additional_environmental_consciousness_policy"/>
@@ -3306,8 +3316,10 @@
 				<connect2 to="Climate_Risk_Perception.switch_environmental_consciousness_policy" from="Behavioral_Choices.switch_environmental_consciousness_policy"/>
 				<connect to="Food_Demand.switch_food_demand_policy" from="Behavioral_Choices.switch_food_demand_policy"/>
 				<connect2 to="Food_Demand.switch_food_demand_policy" from="Behavioral_Choices.switch_food_demand_policy"/>
+				<connect to="Behavioral_Choices.use_ILE_mode" from="Government_Regulations.use_ILE_mode"/>
+				<connect2 to="Behavioral_Choices.use_ILE_mode" from="Government_Regulations.use_ILE_mode"/>
 			</module>
-			<module name="Government\nRegulations" isee:label="" ai_state="B" url="r../FRIDA_Modules/Government Regulations.itmx">
+			<module name="Government\nRegulations" ai_state="B" isee:label="" url="r../FRIDA_Modules/Government Regulations.itmx">
 				<connect to="Government.inflation_goal_policy" from="Government_Regulations.actual_inflation_goal"/>
 				<connect2 to="Government.inflation_goal_policy" from="Government_Regulations.actual_inflation_goal"/>
 				<connect to="Government.unemployment_goal_policy" from="Government_Regulations.actual_unemployment_goal"/>
@@ -3562,6 +3574,8 @@
 				<connect2 to="Circular_Flow.time_to_implement_wage_tax_policy" from="Government_Regulations.time_to_implement_wage_tax_policy"/>
 				<connect to="Circular_Flow.time_to_implement_wealth_tax_policy" from="Government_Regulations.time_to_implement_wealth_tax_policy"/>
 				<connect2 to="Circular_Flow.time_to_implement_wealth_tax_policy" from="Government_Regulations.time_to_implement_wealth_tax_policy"/>
+				<connect to="Behavioral_Choices.use_ILE_mode" from="Government_Regulations.use_ILE_mode"/>
+				<connect2 to="Behavioral_Choices.use_ILE_mode" from="Government_Regulations.use_ILE_mode"/>
 				<connect to="Circular_Flow.wage_tax_policy" from="Government_Regulations.wage_tax_policy"/>
 				<connect2 to="Circular_Flow.wage_tax_policy" from="Government_Regulations.wage_tax_policy"/>
 				<connect to="Circular_Flow.start_year" from="Government_Regulations.wage_tax_policy_start_year"/>
@@ -3571,7 +3585,7 @@
 				<connect to="Circular_Flow.wealth_tax_policy_start_year" from="Government_Regulations.wealth_tax_policy_start_year"/>
 				<connect2 to="Circular_Flow.wealth_tax_policy_start_year" from="Government_Regulations.wealth_tax_policy_start_year"/>
 			</module>
-			<module name="Behavioral\nChange" isee:label="" ai_state="B" url="r../FRIDA_Modules/Behavioral Change.itmx">
+			<module name="Behavioral\nChange" ai_state="B" isee:label="" url="r../FRIDA_Modules/Behavioral Change.itmx">
 				<connect to="Food_Demand.average_yearly_demand_per_capita" from="Animal_Products_Demand.average_yearly_demand_per_capita"/>
 				<connect2 to="Food_Demand.average_yearly_demand_per_capita" from="Animal_Products_Demand.average_yearly_demand_per_capita"/>
 				<connect to="Circular_Flow.Population_2" from="Animal_Products_Demand.Population_1"/>
@@ -3618,6 +3632,8 @@
 				<connect2 to="Fertilizer_Demand.Fossil_Fuel_Extraction_Productivity" from="Fossil_energy_gas.Fossil_Fuel_Extraction_Productivity"/>
 				<connect to="Fertilizer_Demand.Fossil_Fuel_Extraction_Carbon" from="Fossil_energy_gas.Fossil_Fuel_Extraction_Carbon"/>
 				<connect2 to="Fertilizer_Demand.Fossil_Fuel_Extraction_Carbon" from="Fossil_energy_gas.Fossil_Fuel_Extraction_Carbon"/>
+				<connect to="Fertilizer_Demand.manure_fertilizer_use" from="Land_Nutrients.manure_fertilizer_use"/>
+				<connect2 to="Fertilizer_Demand.manure_fertilizer_use" from="Land_Nutrients.manure_fertilizer_use"/>
 				<connect to="Fertilizer_Demand.real_GDP_per_person_1" from="Food_Demand.real_GDP_per_person"/>
 				<connect2 to="Fertilizer_Demand.real_GDP_per_person_1" from="Food_Demand.real_GDP_per_person"/>
 				<connect to="Fertilizer_Demand.share_of_man_made_fertilizer" from="Land_Nutrients.share_of_man_made_fertilizer"/>
@@ -3645,7 +3661,7 @@
 				<connect to="Transportation_Energy_Demand.real_GDP_per_person_1" from="Food_Demand.real_GDP_per_person"/>
 				<connect2 to="Transportation_Energy_Demand.real_GDP_per_person_1" from="Food_Demand.real_GDP_per_person"/>
 			</module>
-			<module name="Resources" isee:label="" ai_state="B" url="r../FRIDA_Modules/Resources.itmx">
+			<module name="Resources" ai_state="B" isee:label="" url="r../FRIDA_Modules/Resources.itmx">
 				<connect to="Energy_investments.change_in_DACC_CO2_captured" from="CCS.change_in_DACC_CO2_captured"/>
 				<connect2 to="Energy_investments.change_in_DACC_CO2_captured" from="CCS.change_in_DACC_CO2_captured"/>
 				<connect to="Emissions.Leakage" from="CCS.CO2_Emissions_from_Leakage"/>
@@ -3767,7 +3783,7 @@
 				<connect to="Concrete.today" from="Climate.climate_impact_stoptime"/>
 				<connect2 to="Concrete.today" from="Climate.climate_impact_stoptime"/>
 			</module>
-			<module name="Economy" isee:label="" ai_state="B" url="r../FRIDA_Modules/Economy.itmx">
+			<module name="Economy" ai_state="B" isee:label="" url="r../FRIDA_Modules/Economy.itmx">
 				<connect to="Central_Bank_Policies.central_bank_investment_policy_start_year" from="Government_Regulations.central_bank_led_investment_policy_start_year"/>
 				<connect2 to="Central_Bank_Policies.central_bank_investment_policy_start_year" from="Government_Regulations.central_bank_led_investment_policy_start_year"/>
 				<connect to="Central_Bank_Policies.fraction_of_default_covered_central_bank_insurance" from="Government_Regulations.fraction_of_default_covered_by_central_bank_insurance"/>
@@ -4213,7 +4229,7 @@ This is what determines when the model stops calculating</doc>
 				</dimensions>
 				<eqn>Energy_Balance_Model.Surface_Temperature_Anomaly[Run] + Demographics.real_GDP_per_capita[Run] + Animal_Products_Demand.Desired_Demand_from_Accessibility[Run] + Animal_Products_Demand.desired_demand_from_descriptive_norm[Run] + Animal_Products_Demand.desired_demand_from_personal_norm[Run] + Animal_Products_Demand.perceived_consumption_risk[Run] + Animal_Products_Demand.Perceived_Social_Value[Run] + Animal_Products_Demand.weight_of_accessibility[Run] + Animal_Products.animal_products_production[Run] + Animal_Products.aquatic_animal_product_share[Run] + Animal_Products_Demand.Desired_Average_Daily_Demand_Per_Capita[Run] + Animal_Products.animal_products_balance[Run] + Bio_fuel_energy.bio_fuel_primary_energy[Run] + Bio_fuel_energy.bio_fuel_production[Run] + Bio_fuel_energy.bio_fuel_secondary_energy_output[Run] + CH4_Forcing.Atmospheric_CH4_Concentration[Run] + CH4_Forcing.CH4_Effective_Radiative_Forcing[Run] + Circular_Flow.&quot;bank_profits_in_2021c$&quot;[Run] + Circular_Flow.bottom_40_share_of_real_income[Run] + Circular_Flow.growth_rates_of_income_per_capita_among_the_bottom_40_per_cent_of_the_total_population[Run] + Circular_Flow.income_inequality[Run] + Circular_Flow.Labour_share_of_GDP[Run] + Circular_Flow.&quot;non_bank_profits_in_2021c$&quot;[Run] + Circular_Flow.&quot;owner_savings_interest_in_2021c$&quot;[Run] + Circular_Flow.private_consumption[Run] + Circular_Flow.&quot;profit_tax_in_2021c$&quot;[Run] + Circular_Flow.Redistributive_impact_of_fiscal_policy[Run] + Circular_Flow.&quot;rent_in_in_2021c$&quot;[Run] + Circular_Flow.&quot;rent_tax_in_2021c$&quot;[Run] + Circular_Flow.&quot;transfers_in_2021c$&quot;[Run] + Circular_Flow.&quot;wage_tax_in_2021c$&quot;[Run] + Circular_Flow.&quot;wages_in_2021c$&quot;[Run] + Circular_Flow.&quot;worker_savings_interest_in_2021c$&quot;[Run] + Circular_Flow.worker_share_of_net_income[Run] + Climate_Risk_Perception.perceived_climate_change_risk[Run] + Climate_Risk_Perception.Perceived_Climate_Extremes_Exposure[Run] + Climate_Risk_Perception.Perceived_SLR_Flooding_Exposure[Run] + Climate_Risk_Perception.Perceived_Temperature_Anomaly[Run] + Climate_Risk_Perception.Reference_Climate_Extremes_Exposure[Run] + Climate_Risk_Perception.Reference_SLR_Flooding_Exposure[Run] + Climate_Risk_Perception.Reference_Temperature_Anomaly[Run] + CO2_Forcing.Atmospheric_CO2_Concentration[Run] + CO2_Forcing.Atmospheric_CO2_growth_GtC[Run] + CO2_Forcing.CO2_Effective_Radiative_Forcing[Run] + Coastal_Assets.Coastal_assets[Run,insufficient] + Coastal_Assets.Coastal_assets[Run,well_protected] + Coastal_population.Coastal_population[Run,insufficient] + Coastal_population.Coastal_population[Run,well_protected] + Concrete.CO2_emissions[Run] + Concrete.concrete_waste_generation[Run] + Concrete.In_use_concrete_stock[Run] + Concrete.Infrastructure_concrete_stock_in_use[Run] + Concrete.new_RS_construction[Run] + Concrete.residential_concrete_stock_in_use[Run] + Concrete.total_yearly_concrete_use[Run] + Crop.crop_production[Run] + Crop.crop_balance[Run] + Crop.cropland_net_primary_production[Run] + degraded_land_soil_carbon.degraded_land_litter[Run] + Demographics.Aged_0_years[Run] + Demographics.Aged_1_to_20_years[Run] + Demographics.Aged_20_to_40_years[Run] + Demographics.Aged_40_to_60_years[Run] + Demographics.Aged_60_to_65_years[Run] + Demographics.Aged_65_to_75_years[Run] + Demographics.Aged_Over_75_years[Run] + Demographics.Births[Run] + Demographics.deaths_0_years[Run] + Demographics.deaths_1_to_20_years[Run] + Demographics.deaths_20_to_40_years[Run] + Demographics.deaths_40_to_60_years[Run] + Demographics.deaths_60_to_65_years[Run] + Demographics.deaths_65_to_75_years[Run] + Demographics.deaths_Over_75_years[Run] + Demographics.female_population_literacy_percentage[Run] + Demographics.fertility[Run] + Demographics.nominal_GDP_per_person[Run] + Demographics.Population[Run] + Demographics.real_GDP_per_person[Run] + Demographics.total_deaths[Run] + Emissions.CH4_Emissions_from_Energy[Run] + Emissions.CH4_Emissions_from_Food_and_Land_Use[Run] + Emissions.CH4_Emissions_from_Other[Run] + Emissions.CO_Emissions[Run] + Emissions.CO2_emissions_from_Energy[Run] + Emissions.CO2_Emissions_from_Food_and_Land_Use_GtC[Run] + Emissions.CO2_Emissions_from_Food_and_Land_Use[Run] + Emissions.CO2_Emissions_from_Other_GtC[Run] + Emissions.HFC134a_eq_Emissions[Run] + Emissions.land_carbon_sink[Run] + Emissions.N2O_Emissions_from_Energy[Run] + Emissions.N2O_Emissions_from_Food_and_Land_Use[Run] + Emissions.N2O_Emissions_from_Other[Run] + Emissions.NOx_AFOLU_Emissions[Run] + Emissions.NOx_non_AFOLU_Emissions[Run] + Emissions.Realized_CO2_Emissions_from_Energy_GtC[Run] + Emissions.SO2_Emissions_from_Energy[Run] + Emissions.SO2_Emissions_from_Food_and_Land_Use[Run] + Emissions.Total_CH4_Emissions[Run] + Emissions.Total_CO2_Emissions_GtC[Run] + Emissions.Total_CO2_Emissions[Run] + Emissions.Total_N2O_Emissions[Run] + Emissions.Total_NOx_Emissions[Run] + Emissions.Total_SO2_Emissions[Run] + Emissions.VOC_Emissions[Run] + Employment.annual_aggregate_wages[Run] + Employment.Employed[Run] + Employment.Productivity[Run] + Employment.share_of_employment_in_agriculture[Run] + Employment.share_of_employment_in_industry[Run] + Employment.share_of_employment_in_services[Run] + Employment.Unemployed[Run] + Employment.unemployment_rate[Run] + Employment.Wage_Rate[Run] + Energy_Balance_Model.Surface_Temperature_Anomaly[Run] + Energy_demand.demand_for_energy[Run] + Energy_investments.Coal_Gross_Investments_in_Fossil_Energy_Capital[Run] + Energy_investments.Coal_Gross_Investments_in_Fossil_Fuel_Extraction_Capital[Run] + Energy_investments.Gas_Gross_Investments_in_Fossil_Energy_Capital[Run] + Energy_investments.Gas_Gross_Investments_in_Fossil_Fuel_Extraction_Capital[Run] + Energy_investments.Biofuel_Gross_Investments_in_Energy_Capacity[Run] + Energy_investments.Oil_and_Gas_Gross_Investments_in_Fossil_Energy_Capital[Run] + Energy_investments.Gross_Investments_in_Fossil_Energy_Capital[Run] + Energy_investments.Gross_Investment_in_Fossil_Fuel_Extraction_Capital[Run] + Energy_investments.Hydropower_Gross_Investments_in_Energy_Capacity[Run] + Energy_investments.Gross_Investments_in_Renewable_Energy_Capacity[Run] + Energy_investments.Solar_Gross_Investments_in_Energy_Capacity[Run] + Energy_investments.Wind_Gross_Investments_in_Energy_Capacity[Run] + Energy_investments.Investments_in_Fossil_Energy[Run] + Energy_investments.Nuclear_Gross_Investments_in_Energy_Capacity[Run] + Energy_investments.Oil_Gross_Investments_in_Fossil_Energy_Capital[Run] + Energy_investments.Oil_Gross_Investments_in_Fossil_Fuel_Extraction_Capital[Run] + Energy_investments.share_of_GDP_invested_in_Energy_without_fuel[Run] + Energy_investments.share_of_GDP_invested_in_fuel_extraction[Run] + Energy_supply.Total_Energy_Output[Run] + Energy_supply.Renewable_Energy_Output_Share[Run] + Finance.Non_performing_loans_net_of_provisions_to_capital[Run] + Finance.Non_performing_loans_to_total_gross_loans[Run] + Finance.Regulatory_Tier_1_capital_to_assets[Run] + Finance.Return_on_assets_to_short_term_liabilities[Run] + Finance.total_investment[Run] + Food_Demand.animal_product_demand_per_person_per_day[Run] + Food_Demand.animal_products_demand[Run] + Food_Demand.crop_demand_for_food[Run] + Food_Demand.crop_used_for_non_energy_other[Run] + Food_Demand.crops_for_energy[Run] + Food_Demand.Crops_used_for_Seed_or_Lost[Run] + Food_Demand.direct_food_demand_per_person_per_day[Run] + Food_Demand.feed_production[Run] + Food_Demand.vegetal_product_demand_per_person_per_day[Run] + Forcing.Anthropogenic_Effective_Radiative_Forcing[Run] + Forcing.Total_Effective_Radiative_Forcing[Run] + Forest.mature_forest_net_primary_production[Run] + Forest.young_forest_net_primary_production[Run] + Fossil_energy_coal.conversion_efficiency_of_fossil_fuels_to_secondary_fossil_energy[Run] + Fossil_energy_coal.Fossil_Fuel_Extraction_Carbon[Run] + Fossil_energy_coal.Primary_Fossil_Energy_FUEL[Run] + Fossil_energy_coal.Secondary_Fossil_Energy_Output[Run] + Fossil_energy_gas.conversion_efficiency_of_fossil_fuels_to_secondary_fossil_energy[Run] + Fossil_energy_gas.Fossil_Fuel_Extraction_Carbon[Run] + Fossil_energy_gas.Primary_Fossil_Energy_FUEL[Run] + Fossil_energy_gas.Secondary_Fossil_Energy_Output[Run] + Fossil_energy_oil.conversion_efficiency_of_fossil_fuels_to_secondary_fossil_energy[Run] + Fossil_energy_oil.Fossil_Fuel_Extraction_Carbon[Run] + Fossil_energy_oil.Primary_Fossil_Energy_FUEL[Run] + Fossil_energy_oil.Secondary_Fossil_Energy_Output[Run] + Fossil_energy.conversion_efficiency_of_fossil_fuels_to_secondary_fossil_energy[Run] + Fossil_energy.Primary_Fossil_Energy_FUEL[Run] + Fossil_energy.Secondary_Fossil_Energy_Output[Run] + Freshwater.agricultural_water_withdrawal[Run] + Freshwater.available_water_supply[Run] + Freshwater.fraction_of_water_withdrawal_for_agriculture[Run] + Freshwater.irrigated_cropland[Run] + Freshwater.non_agricultural_water_withdrawl[Run] + Freshwater.total_water_withdrawal[Run] + GDP.future_recession_counter[Run] + GDP.future_time_in_recession[Run] + GDP.&quot;government_transfers_in_2021c$&quot;[Run] + GDP.nominal_GDP_growth_rate[Run] + GDP.Nominal_GDP[Run] + GDP.&quot;owner_consumption_in_2021c$&quot;[Run] + GDP.&quot;private_investment_in_in_2021c$&quot;[Run] + GDP.&quot;public_investment_in_2021c$&quot;[Run] + GDP.real_GDP_growth_rate[Run] + GDP.&quot;Real_GDP_in_2021c$&quot;[Run] + GDP.&quot;worker_consumption_excluding_transfers_in_2021c$&quot;[Run] + Government.debt_to_GDP_ratio[Run] + Government.government_consumption[Run] + Government.&quot;government_spending_because_of_climate_in_2021c$&quot;[Run] + Government.&quot;government_spending_without_climate_impact_in_2021c$&quot;[Run] + Government.public_expenditure[Run] + Government.total_public_tax_income[Run] + Grass.grassland_net_primary_production[Run] + Hydropower_energy.Hydropower_Energy_Capacity[Run] + Hydropower_energy.Hydropower_Energy_Output[Run] + Hydropower_energy.Hydropower_Installation_Costs[Run] + Inflation.agriculture_percentage_of_GDP[Run] + Inflation.gdp_difference[Run] + Inflation.Inflation_Rate[Run] + Inflation.Inflation_Index[Run] + Land_Nutrients.man_made_fertilizer_use[Run] + Land_Nutrients.manure_fertilizer_use[Run] + Land_Use.Cropland[Run] + Land_Use.Degraded_Land[Run] + Land_Use.Forest_Land[Run] + Land_Use.Grassland[Run] + Land_Use.Mature_Forest[Run] + Land_Use.Young_Forest[Run] + N2O_Forcing.Atmospheric_N2O_Concentration[Run] + N2O_Forcing.N2O_Effective_Radiative_Forcing[Run] + Nuclear_energy.Nuclear_Energy_Capacity[Run] + Nuclear_energy.Nuclear_Energy_Output[Run] + Nuclear_energy.Nuclear_Installation_Costs[Run] + Ocean.Air_sea_co2_flux[Run] + Ocean.Cold_surface_ocean_pH[Run] + Ocean.Warm_surface_ocean_pH[Run] + Renewable_energy.Renewable_Energy_Output[Run] + Renewable_energy.Total_Renewable_Energy_Capacity[Run] + Sea_level_rise_costs_and_impacts.Productivity_reduction_factor_from_coastal_flooding[Run] + Sea_level_rise_costs_and_impacts.Total_fatalities_due_to_coastal_floods[Run] + Sea_level_rise_costs_and_impacts.Total_nominal_loss_of_assets_from_SLR[Run] + Sea_level_rise_costs_and_impacts.Total_nominal_people_retreat_costs[Run] + Sea_level_rise_costs_and_impacts.Total_nominal_SLR_protection_cost[Run] + Sea_level_rise_costs_and_impacts.Total_number_of_people_flooded[Run] + Sea_Level.Land_water_storage_from_water_impoundment[Run] + Sea_Level.Sea_level_anomaly_from_Antarctic_Ice_Sheet[Run] + Sea_Level.Sea_level_anomaly_from_Greenland_Ice_Sheet[Run] + Sea_Level.Sea_level_anomaly_from_LWS[Run] + Sea_Level.Sea_level_anomaly_from_mountain_glaciers[Run] + Sea_Level.Sea_level_anomaly_from_thermal_expansion[Run] + Sea_Level.Total_global_sea_level_anomaly[Run] + Solar_energy.Installation_Cost_of_Solar_capacity[Run] + Solar_energy.Solar_Energy_Capacity[Run] + Solar_energy.Solar_Energy_Output[Run] + Terrestrial_Carbon_Balance.Annual_carbon_uptake_in_peatlands[Run] + Terrestrial_Carbon_Balance.deforestation_carbon_loss[Run] + Terrestrial_Carbon_Balance.forest_regrowth_carbon_uptake[Run] + Terrestrial_Carbon_Balance.Terrestrial_carbon_balance[Run] + Terrestrial_Carbon_Balance.Terrestrial_net_primary_production[Run] + Total_Food_Demand.Desired_Demand_from_Accessibility[Run] + Total_Food_Demand.desired_demand_from_descriptive_norm[Run] + Total_Food_Demand.desired_demand_from_personal_norm[Run] + Total_Food_Demand.perceived_consumption_risk[Run] + Total_Food_Demand.Perceived_Social_Value[Run] + Total_Food_Demand.weight_of_accessibility[Run] + Wind_energy.Installation_Cost_of_Wind_capacity[Run] + Wind_energy.Wind_Energy_Capacity[Run] + Wind_energy.Wind_Energy_Output[Run] + Biosphere_Indicators.HANPP_as_fraction_of_Holocene_net_primary_production[Run] + Biosphere_Indicators.Fraction_forest_removed[Run] + Biosphere_Indicators.Maximum_amount_of_consumptive_blue_water_use[Run] + Biosphere_Indicators.Intentionally_fixed_N_applied_to_the_agricultural_system[Run] + Biosphere_Indicators.P_flow_from_fertilizers_to_erodible_soils[Run]</eqn>
 			</isee:placeholder>
-			<module name="SDG\nIndicators" isee:label="" ai_state="B">
+			<module name="SDG\nIndicators" ai_state="B" isee:label="">
 				<connect to="SDG_Indicators.available_water_supply" from="Freshwater.available_water_supply"/>
 				<connect2 to="SDG_Indicators.available_water_supply" from="Freshwater.available_water_supply"/>
 				<connect to="SDG_Indicators.crop_residue_litter_1" from="Crop.crop_residue_litter"/>
@@ -4295,74 +4311,26 @@ This is what determines when the model stops calculating</doc>
 			</module>
 		</variables>
 		<views>
-			<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
-				<text_box color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
-				<isee:loop_indicator color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
-				<numeric_display color="white" background="white" font_size="12pt" border_width="thin" border_style="solid" isee:transparent="false" isee:show_divider="true" isee:show_bounding_box="true" label_side="left"/>
-				<graph color="black" background="white" font_size="12pt" axis_color="#666666" grid_color="#C8C8C8" isee:graph_area_color="white" legend_position="bottom" isee:transparent="false" isee:hide_border="false" axis_title_font_style="normal" axis_title_font_weight="normal" axis_title_text_decoration="none" axis_title_text_align="center" axis_title_vertical_text_align="center" axis_title_font_color="black" axis_title_font_family="Arial" axis_title_font_size="12pt" axis_title_text_padding="2" axis_title_text_border_color="black" axis_title_text_border_width="thin" axis_title_text_border_style="none" axis_label_font_style="normal" axis_label_font_weight="normal" axis_label_text_decoration="none" axis_label_text_align="center" axis_label_vertical_text_align="center" axis_label_font_color="black" axis_label_font_family="Arial" axis_label_font_size="9pt" axis_label_text_padding="2" axis_label_text_border_color="black" axis_label_text_border_width="thin" axis_label_text_border_style="none">
-					<isee:series_styles>
-						<isee:series_style color="blue" thickness="1"/>
-						<isee:series_style color="red" thickness="1" pen_style="dot_dashed"/>
-						<isee:series_style color="fuchsia" thickness="1" pen_style="dotted"/>
-						<isee:series_style color="#008F44" thickness="1" pen_style="dashed"/>
-						<isee:series_style color="#FF7F00" thickness="1"/>
-						<isee:series_style color="#7F00FF" thickness="1" pen_style="dot_dashed"/>
-						<isee:series_style color="#0CA0FF" thickness="1" pen_style="dotted"/>
-						<isee:series_style color="lime" thickness="1" pen_style="dashed"/>
-						<isee:series_style color="#FF007F" thickness="1"/>
-						<isee:series_style color="aqua" thickness="1" pen_style="dot_dashed"/>
-						<isee:series_style color="#F586FF" thickness="1" pen_style="dotted"/>
-						<isee:series_style color="black" thickness="1" pen_style="dashed"/>
-						<isee:series_style color="#C8C8C8" thickness="1"/>
-					</isee:series_styles>
-				</graph>
-				<table color="black" background="#E0E0E0" text_align="right" font_size="12pt" orientation="vertical" wrap_text="false" isee:auto_fit="true" isee:use_alternate_row_colors="false" isee:unlimited_table_length="false" blank_column_width="80" column_width="160" interval="1" report_balances="beginning" report_flows="instantaneous" header_font_style="normal" header_font_weight="normal" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="12pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
-				<button color="black" background="#E0E0E0" font_size="12pt" border_width="thin" border_style="solid" transparent="false" corner_radius="0" isee:flat="false" icon_side="top" isee:highlight_on_hover="false" isee:highlight_color="#959595"/>
-				<isee:annotation color="black" background="#E0E0E0" font_size="12pt" border_width="thin" border_style="solid" transparent="false" corner_radius="0" isee:flat="false" icon_side="top" isee:highlight_on_hover="false" isee:highlight_color="#959595" popup_corner_radius="0" popup_background_color="#FFFECF"/>
-				<slider color="#0075FF" background="#E0E0E0" font_size="12pt" num_ticks="3" label_side="top" wrap_title="true" vertical="false" isee:fancy_appearance="false" isee:show_hover_tip="when_deciding" input_expands="true" input_width="100"/>
-				<isee:stacked_container color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" padding="6 8" border_color="#999999" border_width="thin" border_style="solid" item_spacing="0" corner_radius="4" selected_item_color="black" selected_item_background="white" item_background="#DDDDDD" transparent_bg="false"/>
-				<isee:dual_slider color="#66CC66" background="silver" font_size="12pt" num_ticks="3" label_side="top" wrap_title="true" isee:show_hover_tip="when_deciding" input_expands="true" input_width="100"/>
-				<isee:sim_speed_slider color="black" background="white"/>
-				<isee:time_slider color="#E95F74" background="silver"/>
-				<isee:pie_input color="black" background="white" font_size="12pt" legend_position="bottom" isee:transparent="false"/>
-				<knob color="#66CC66" background="#E0E0E0" font_size="12pt" label_side="bottom" wrap_title="true"/>
-				<numeric_input color="black" background="#E0E0E0" font_size="12pt" label_side="left" wrap_title="true" input_expands="false" input_width="100"/>
-				<isee:dropdown_input color="black" background="white" font_size="12pt" label_side="left" wrap_title="true" input_expands="false" input_width="100"/>
-				<switch color="black" background="#E0E0E0" font_size="12pt" label_side="top" wrap_title="true" isee:appearance="switch" isee:on_color="green"/>
-				<options color="black" background="white" appearance="radio-buttons" arrangement="vertical"/>
-				<graphical_input color="black" background="#E0E0E0" font_size="12pt" isee:show_hover_tip="true"/>
-				<group_input color="black" background="#E0E0E0" font_size="12pt"/>
-				<lamp color="black" background="white" font_size="9pt"/>
-				<gauge color="black" background="white" font_size="9pt" needle_color="#F09F72" bar_color="#EEEEEE" bar_progress_color="black" appearance="radial" num_major_ticks="11" num_minor_ticks="11" show_numeric_value="true"/>
-				<isee:spatial_map color="black" background="white" font_size="12pt"/>
-				<isee:animation_object color="black" background="white" font_size="12pt"/>
-				<isee:navigation_widget color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" padding="6 8" border_color="#999999" border_width="thin" border_style="solid" item_spacing="6" appearance="tabs" corner_radius="4" selected_item_color="black" selected_item_background="white" item_background="#DDDDDD" transparent_bg="false"/>
-				<isee:shape color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid" opacity="1" transparent_background="true" corner_radius="1"/>
-				<isee:selector color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
-				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
-				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
+			<style>
+				<isee:loop_indicator text_align="left"/>
+				<isee:date_time_input background="white" font_size="10pt"/>
+				<isee:dropdown_input background="white"/>
+				<isee:data_manager_widget background="white" font_size="10pt"/>
+				<isee:chat_bot_widget background="white" font_size="10pt"/>
+				<gauge num_minor_ticks="11"/>
 			</style>
 			<view isee:show_pages="false" background="white" page_width="824" page_height="577" isee:page_cols="5" isee:page_rows="9" isee:scroll_x="182" isee:scroll_y="2" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
-				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
-					<stock color="blue" background="white" font_color="blue" font_size="11pt" label_side="top">
-						<shape type="rectangle" width="45" height="35"/>
-					</stock>
-					<flow color="blue" background="white" font_color="blue" font_size="11pt" label_side="bottom">
-						<shape type="circle" radius="18"/>
-					</flow>
-					<isee:placeholder color="#228B22" background="white" font_color="#228B22" font_size="11pt" label_side="bottom"/>
-					<module color="blue" background="white" font_color="blue" font_size="11pt" label_side="top">
+				<style>
+					<stock font_size="11pt"/>
+					<flow font_size="11pt"/>
+					<isee:placeholder font_size="11pt"/>
+					<module font_size="11pt">
 						<shape type="rectangle" width="67" height="55"/>
 					</module>
-					<aux color="blue" background="white" font_color="blue" font_size="11pt" label_side="bottom">
-						<shape type="circle" radius="18"/>
-					</aux>
-					<group color="red" background="white" font_color="red" font_size="11pt"/>
-					<connector color="#FF007F" background="white" font_color="#FF007F" font_size="9pt" isee:thickness="1"/>
-					<text_box color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
-					<isee:loop_indicator color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
-					<numeric_display color="white" background="white" font_size="12pt" border_width="thin" border_style="solid" isee:transparent="false" isee:show_divider="true" isee:show_bounding_box="true" label_side="left"/>
-					<graph color="black" background="white" font_size="12pt" axis_color="#666666" grid_color="#C8C8C8" isee:graph_area_color="white" legend_position="bottom" isee:transparent="false" isee:hide_border="false" axis_title_font_style="normal" axis_title_font_weight="normal" axis_title_text_decoration="none" axis_title_text_align="center" axis_title_vertical_text_align="center" axis_title_font_color="black" axis_title_font_family="Arial" axis_title_font_size="12pt" axis_title_text_padding="2" axis_title_text_border_color="black" axis_title_text_border_width="thin" axis_title_text_border_style="none" axis_label_font_style="normal" axis_label_font_weight="normal" axis_label_text_decoration="none" axis_label_text_align="center" axis_label_vertical_text_align="center" axis_label_font_color="black" axis_label_font_family="Arial" axis_label_font_size="9pt" axis_label_text_padding="2" axis_label_text_border_color="black" axis_label_text_border_width="thin" axis_label_text_border_style="none">
+					<aux font_size="11pt"/>
+					<group font_size="11pt"/>
+					<isee:loop_indicator text_align="left"/>
+					<graph>
 						<isee:series_styles>
 							<isee:series_style color="blue" thickness="1"/>
 							<isee:series_style color="red" thickness="1"/>
@@ -4378,7 +4346,6 @@ This is what determines when the model stops calculating</doc>
 							<isee:series_style color="#C8C8C8" thickness="1"/>
 						</isee:series_styles>
 					</graph>
-					<table color="black" background="#E0E0E0" text_align="right" font_size="12pt" orientation="vertical" wrap_text="false" isee:auto_fit="true" isee:use_alternate_row_colors="false" isee:unlimited_table_length="false" blank_column_width="80" column_width="160" interval="1" report_balances="beginning" report_flows="instantaneous" header_font_style="normal" header_font_weight="normal" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="12pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
 				</style>
 				<module label_side="center" x="570.25" y="377" width="67" height="52.5" name="Energy"/>
 				<stacked_container uid="58" x="67.5833" y="543.833" width="751" height="735">
@@ -4648,6 +4615,10 @@ This is what determines when the model stops calculating</doc>
 				</connector>
 				<module label_side="center" x="724" y="72.75" name="Behavioral\nChoices"/>
 				<module label_side="center" x="779" y="169.5" name="Government\nRegulations"/>
+				<connector uid="177" color="#666666" font_color="#666666" isee:thickness="2" angle="119.6">
+					<from>Government_Regulations</from>
+					<to>Behavioral_Choices</to>
+				</connector>
 				<connector uid="119" color="#666666" font_color="#666666" isee:thickness="2" angle="163.322" isee:autocreated="true">
 					<from>Government_Regulations</from>
 					<to>Land_Use_and_Agriculture</to>
@@ -5203,7 +5174,7 @@ This is what determines when the model stops calculating</doc>
 					<to>Resources</to>
 				</connector>
 				<module label_side="center" x="767.379" y="302.766" name="SDG\nIndicators"/>
-				<connector uid="177" isee:thickness="2" angle="34.8493" isee:autocreated="true">
+				<connector uid="274" isee:thickness="2" angle="34.8493" isee:autocreated="true">
 					<from>Economy</from>
 					<to>SDG_Indicators</to>
 				</connector>
@@ -5233,9 +5204,7 @@ This is what determines when the model stops calculating</doc>
 				</connector>
 			</view>
 			<view isee:template_view="template:1" isee:name="Landing Page without image" isee:original_design="Deluxe Prev-Next Blue Green Pastel" background="white" page_width="1066" page_height="600" home_view="true" type="interface">
-				<style>
-					<isee:stacked_container item_spacing="0" corner_radius="4" selected_item_color="black" selected_item_background="white" item_background="#DDDDDD" transparent_bg="false"/>
-				</style>
+				<style/>
 				<text_box z_index="3" font_color="#284B63" font_size="16pt" appearance="transparent" x="62.9484" y="334.573" width="472.088" height="64.3478">Insert subtitle here, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</text_box>
 				<button z_index="3" background="#3D405B" font_color="#F4F1DE" font_family="Arial Rounded MT Bold" font_size="18pt" border_width="thin" border_style="none" corner_radius="26" isee:flat="false" isee:highlight_on_hover="true" label="LET'S GO!" isee:tooltip="" x="212.447" y="423.409" width="173.091" height="44.5455">
 					<actions>
@@ -5249,9 +5218,7 @@ Lorem ipsum dolor sit amet</text_box>
 			</view>
 			<isee:templates>
 				<view isee:name="Plain base" isee:original_design="Deluxe Prev-Next Blue Green Pastel" background="white" page_width="1066" page_height="600" type="template">
-					<style>
-						<isee:stacked_container item_spacing="0" corner_radius="4" selected_item_color="black" selected_item_background="white" item_background="#DDDDDD" transparent_bg="false"/>
-					</style>
+					<style/>
 					<isee:shape background="#F7F7F7" border_width="thin" border_style="none" transparent_background="false" x="0" y="0" width="1066" height="600" kind="rectangle"/>
 					<graphics_frame z_index="2" fill="none" x="12.4806" y="16.9825" width="166" height="34">
 						<image width="121" height="20" size_to_parent="false" isee:transparency="0" isee:fixed_aspect_ratio="true">/Applications/Stella Architect.app/Contents/Resources/designs/Deluxe Prev-Next Blue Green Pastel_Graphics/Your logo dark.png</image>
